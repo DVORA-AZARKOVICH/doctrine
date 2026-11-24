@@ -2292,5 +2292,442 @@
       }
     ],
     "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "t0_mett_tc",
+    "set": "platoon",
+    "split": "test",
+    "question": "Which six factors does a tank platoon leader analyze after receiving a warning order, summarized as METT-TC?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      18,
+      19,
+      20
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 1: Tactical Fundamentals > SECTION V – PLANNING CONSIDERATIONS > MISSION VARIABLES (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t1_hazard_process",
+    "set": "platoon",
+    "split": "test",
+    "question": "What is the Army's primary decision-making process for identifying hazards and controlling dangers across all operations, and at what level must those decisions be made?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      22,
+      23
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 1: Tactical Fundamentals > SECTION V – PLANNING CONSIDERATIONS > RISK MANAGEMENT (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t2_ammo_crewman",
+    "set": "platoon",
+    "split": "test",
+    "question": "Which tank crewman stows ammunition and keeps the main gun fed, and why do leaders put their second most experienced soldier in that seat?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      35
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 2: Tank Platoon > SECTION IV – DUTIES AND RESPONSIBILITIES OFKEY PERSONNEL > LOADER (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t3_defensive_locations",
+    "set": "platoon",
+    "split": "test",
+    "question": "What are the five kinds of defensive locations a platoon leader can designate, oriented on a likely enemy avenue of approach, and which one must always be designated?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      59,
+      60,
+      61
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 4: Defense > SECTION II – FUNDAMENTALS OF THE DEFENSE > BATTLE POSITIONS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t4_isolate_target_area",
+    "set": "platoon",
+    "split": "test",
+    "question": "How does a tank platoon help isolate a target area so that insurgents and contraband can be found and captured?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      88,
+      89
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 5: Stability > SECTION V – EXECUTE/ASSESS > SUPPORT CORDON AND SEARCH OPERATIONS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t5_obstruction_categories",
+    "set": "platoon",
+    "split": "test",
+    "question": "What distinguishes existing from reinforcing battlefield obstructions, and how wide must a ravine or ditch be to count as a natural one?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      118,
+      119,
+      120
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 6: Enabling Operations > SECTION XI – BREACHING > TYPES OF OBSTACLES (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t6_sector_drawing",
+    "set": "platoon",
+    "split": "test",
+    "question": "How do tank commanders and gunners prepare the drawing of each position's sector and reference points that they turn in to the platoon leader for the fire plan?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      138,
+      139
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 7: Direct Fire Planning and Control > SECTION IV – FIRE CONTROL PROCESS > SKETCH CARD (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t7_engagement_distance",
+    "set": "platoon",
+    "split": "test",
+    "question": "How does a platoon leader decide the distance at which his tanks begin engaging enemy armor, given probability of hit and probability of kill?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      142,
+      143
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 7: Direct Fire Planning and Control > SECTION IV – FIRE CONTROL PROCESS > WEAPONS PLANNING RANGES (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t8_drones_he",
+    "set": "platoon",
+    "split": "test",
+    "question": "מה תורמים כלי טיס בלתי מאוישים (רחפנים) ללחימת מחלקת הטנקים, וכיצד הם מאורגנים לפי דרגים מהגדוד ומטה ועד האוגדה?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      159,
+      160
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 8: Augmenting Combat Power > SECTION III – AIR GROUND INTEGRATION > UNMANNED AIRCRAFT SYSTEMS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t9_supply_quantity",
+    "set": "platoon",
+    "split": "test",
+    "question": "How is the quantity of Class I through V and VIII supplies a platoon keeps on hand determined, and who specifies the ammunition quantity?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      176,
+      177
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 9: Sustainment > SECTION IV – UNIT BASIC AND COMBAT LOADS > BASIC LOAD (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t10_fallen_he",
+    "set": "platoon",
+    "split": "test",
+    "question": "כיצד המחלקה מטפלת בגופות ובחפצים האישיים של חללים, והאם מותר לפנות אותם באותו רכב עם הפצועים?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      182
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 9: Sustainment > SECTION V – FUNCTIONS OF SUSTAINMENT > SOLDIERS KILLED IN ACTION (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t11_fire_distribution",
+    "set": "platoon",
+    "split": "test",
+    "question": "When should a tank platoon use simultaneous, alternating, or observed fire to distribute its direct fires?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      136,
+      137
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 7: Direct Fire Planning and Control > SECTION IV – FIRE CONTROL PROCESS > FIRING TECHNIQUES (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t12_35f_soldier",
+    "set": "company",
+    "split": "test",
+    "question": "What does the MOS 35F soldier who joins the company once the COIST is formed do for the company commander?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      22,
+      23,
+      24
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 1: Organization and Capabilities > SECTION II – COMPANY TEAM OPERATIONS > COMPANY INTELLIGENCE ANALYST (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t13_dispersed_enemy_mtc",
+    "set": "company",
+    "split": "test",
+    "question": "Which movement-to-contact technique does a company use against a small, dispersed enemy, and what are its purposes?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      47,
+      48,
+      49
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 2: Offense > SECTION II – MOVEMENT TO CONTACT > SEARCH AND ATTACK (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t14_river_line",
+    "set": "company",
+    "split": "test",
+    "question": "How should a company team commander defend behind a river or along a mountain range, and why does such terrain favor a forward posture?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      69,
+      70
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 3: Defense > SECTION I – BASICS OF THE DEFENSE > DEFENSE OF A LINEAR OBSTACLE (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t15_opposing_routes",
+    "set": "company",
+    "split": "test",
+    "question": "When building an engagement area, what procedures help the commander and COIST figure out which routes the opposing force will probably use to reach the sector?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      78,
+      79
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 3: Defense > SECTION III – ENGAGEMENT AREA DEVELOPMENT > IDENTIFY LIKELY ENEMY AVENUES OF APPROACH (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t16_position_vehicles",
+    "set": "company",
+    "split": "test",
+    "question": "What steps does the company commander follow to select, reconnoiter and confirm platoon fighting positions and to site vehicles and crew-served guns in the kill zone?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      82,
+      83
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 3: Defense > SECTION III – ENGAGEMENT AREA DEVELOPMENT > EMPLACE WEAPON SYSTEMS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t17_defense_prep_order_he",
+    "set": "company",
+    "split": "test",
+    "question": "באיזה סדר צריך צוות פלוגתי להכין עמדת הגנה — אבטחה, תצפית, מיקום רכבים, אש הגנה סופית וחפירה?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      85
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 3: Defense > SECTION III – ENGAGEMENT AREA DEVELOPMENT > PRIORITY OF WORK (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t18_secure_stage",
+    "set": "company",
+    "split": "test",
+    "question": "At which stage of stability efforts are stabilization, reconstruction and capacity-building carried out in a relatively secure environment?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      87,
+      88
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 4: Stability > SECTION I – STABILITY OVERVIEW > TRANSFORMATION PHASE (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t19_accountable_to_laws",
+    "set": "company",
+    "split": "test",
+    "question": "What principle holds that everyone, including the state itself, is accountable to publicly promulgated, equally enforced laws, and how must the CAB incorporate it?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      88,
+      89
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 4: Stability > SECTION II – STABILITY PRINCIPLES > RULE OF LAW (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t20_withdraw_through_unit",
+    "set": "company",
+    "split": "test",
+    "question": "When a company team withdraws back through a stationary friendly unit, why is fratricide risk higher and what coordination is critical?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      109,
+      110,
+      111
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 5: Enabling Tasks and Activities > SECTION IV – PASSAGE OF LINES > REARWARD PASSAGE OF LINES (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t21_meet_up_ways",
+    "set": "company",
+    "split": "test",
+    "question": "What are the preferred and least preferred ways for two friendly forces to meet up on the battlefield?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      113
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 5: Enabling Tasks and Activities > SECTION VI – LINKUP > TWO LINKUP METHODS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t22_foot_movement_vehicles",
+    "set": "company",
+    "split": "test",
+    "question": "When soldiers are trucked to a drop-off point before moving on foot through an area, what are the options for the vehicles and what factors decide between them?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      112,
+      113
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 5: Enabling Tasks and Activities > SECTION V – PATROLS > PLANNING CONSIDERATIONS FOR MOUNTED PATROLS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t23_helicopter_restock",
+    "set": "company",
+    "split": "test",
+    "question": "What planning factors apply when a company team in a distant hide position must be restocked by helicopter, including choosing the pickup and landing zones?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      171,
+      172
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 7: Augmenting Combat Power > SECTION IV – AVIATION > AIR RESUPPLY (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t24_unit_replacement",
+    "set": "company",
+    "split": "test",
+    "question": "When one company replaces another in place, who holds responsibility for the area during the handover, and how does the sequential method work?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      107,
+      108
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 5: Enabling Tasks and Activities > SECTION III – RELIEF IN PLACE > CONDUCTING THE RELIEF (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t25_accident_prevention_he",
+    "set": "company",
+    "split": "test",
+    "question": "מה צריכים מפקדים לשקול בתכנון מבצעים כדי לצמצם תאונות ופגיעה בכוחות ידידותיים בצוות הפלוגתי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      163,
+      164
+    ],
+    "notes": "atp3_90x1.pdf: Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > EMPLOY SAFETY TECHNIQUES, INCLUDING FRATRICIDE AVOIDANCE (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t26_x_lethal_response",
+    "set": "cross",
+    "split": "test",
+    "question": "In what different ways can a tank platoon and a company team encounter a situation requiring a lethal or nonlethal response to the enemy, and do the two manuals' lists differ?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          43,
+          44
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          41
+        ]
+      }
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 3: Offense > SECTION V – EXECUTE/ASSESS > FORMS OF CONTACT | atp3_90x1.pdf: Chapter 2: Offense > SECTION I – CHARACTERISTICS OF THE OFFENSE > FORMS OF CONTACT (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t27_x_second_in_command",
+    "set": "cross",
+    "split": "test",
+    "question": "Compare how the tank platoon and company team manuals describe the platoon's second in command and his duties.",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          33,
+          34
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          25,
+          26
+        ]
+      }
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 2: Tank Platoon > SECTION IV – DUTIES AND RESPONSIBILITIES OFKEY PERSONNEL > PLATOON SERGEANT | atp3_90x1.pdf: Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > PLATOON SERGEANT (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t28_x_advance_group",
+    "set": "cross",
+    "split": "test",
+    "question": "Compare the advance group that prepares an assembly area in the tank platoon manual and in the company team manual: who leads it and what are its responsibilities?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          105
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          114,
+          115
+        ]
+      }
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 6: Enabling Operations > SECTION VI – ASSEMBLY AREA > QUARTERING PARTY ACTIONS | atp3_90x1.pdf: Chapter 5: Enabling Tasks and Activities > SECTION VII – ASSEMBLY AREAS > QUARTERING PARTY OPERATIONS (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "t29_x_own_troops",
+    "set": "cross",
+    "split": "test",
+    "question": "How do the tank platoon and company team manuals address preventing friendly forces from accidentally killing their own troops?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          23,
+          24,
+          25,
+          26,
+          27
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          163,
+          164
+        ]
+      }
+    ],
+    "notes": "atp3-20-15.pdf: Chapter 1: Tactical Fundamentals > SECTION V – PLANNING CONSIDERATIONS > FRATRICIDE AVOIDANCE | atp3_90x1.pdf: Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > EMPLOY SAFETY TECHNIQUES, INCLUDING FRATRICIDE AVOIDANCE (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
   }
 ]

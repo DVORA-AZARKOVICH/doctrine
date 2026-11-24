@@ -95,8 +95,8 @@ def main():
     parser.add_argument("--boot", type=int, default=10000)
     parser.add_argument("--perm", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--split", choices=["dev", "heldout"],
-                        help="only questions of this split (heldout = written after the search fixes)")
+    parser.add_argument("--split", choices=["dev", "heldout", "test"],
+                        help="only questions of this split (heldout = written after the search fixes; test = written before Stage 2.5 code)")
     args = parser.parse_args()
 
     runs = {m: r for m in MODES if (r := latest_run(m))}
