@@ -19,5 +19,53 @@
     "branch": "armor",
     "echelon": "battalion",
     "language": "en"
+  },
+  {
+    "file": "fm3-04.pdf",
+    "title": "Army Aviation",
+    "branch": "aviation",
+    "echelon": "branch",
+    "echelons_covered": [
+      "brigade",
+      "battalion",
+      "company",
+      "platoon"
+    ],
+    "language": "en"
+  },
+  {
+    "file": "fm3-04-111.pdf",
+    "title": "Aviation Brigades",
+    "branch": "aviation",
+    "echelon": "brigade",
+    "echelons_covered": [
+      "brigade",
+      "battalion"
+    ],
+    "language": "en"
+  },
+  {
+    "file": "fm3-04-126.pdf",
+    "title": "Attack Reconnaissance Helicopter Operations",
+    "branch": "aviation",
+    "echelon": "battalion",
+    "echelons_covered": [
+      "battalion",
+      "company",
+      "platoon"
+    ],
+    "language": "en"
+  },
+  {
+    "file": "fm3-04-113.pdf",
+    "title": "Utility and Cargo Helicopter Operations",
+    "branch": "aviation",
+    "echelon": "battalion",
+    "echelons_covered": [
+      "battalion",
+      "company",
+      "platoon"
+    ],
+    "language": "en"
   }
 ]

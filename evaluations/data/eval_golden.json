@@ -3140,5 +3140,557 @@
       }
     ],
     "notes": "atp3_90x5.pdf SEARCH AND ATTACK | atp3_90x1.pdf SEARCH AND ATTACK (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "av1_ab_task_force",
+    "set": "aviation",
+    "split": "avn",
+    "question": "What does a mission-tailored aviation squadron or battalion task force usually consist of, and how is it placed under the supported unit?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          43,
+          44,
+          45
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 2 > SECTION V – AVIATION SQUADRON/BATTALION TASK FORCES (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av2_bae_tasks",
+    "set": "aviation",
+    "split": "avn",
+    "question": "מה תפקידו של תא התעופה החטיבתי (BAE) בצוות הקרב החטיבתי ואילו משימות הוא מבצע כדי לשלב את התעופה בתמרון?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          49,
+          50
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 2 > SECTION IX – BRIGADE AVIATION ELEMENT (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av3_maritime_ops",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How can Army helicopters operate from Navy ships or project combat power from the sea?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          26,
+          27,
+          28
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 1 > SECTION IV – OPERATIONAL ENVIRONMENT > MARITIME OPERATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av4_downed_acft_team",
+    "set": "aviation",
+    "split": "avn",
+    "question": "Who is responsible for recovering a downed helicopter, and who manages the team that assesses, repairs and recovers it?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          88,
+          89
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 4 > SECTION II – LOGISTICS > DOWNED AIRCRAFT RECOVERY TEAM (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av5_farp_purpose",
+    "set": "aviation",
+    "split": "avn",
+    "question": "מהי נקודת חימוש ותדלוק קדמית (FARP), מה היא מאפשרת למסוקים ואיזו יחידה בגדוד התעופה מפעילה אותה?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          95
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 4 > SECTION V – OPERATIONAL IMPACTS > FORWARD ARMING AND REFUELING POINT (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av6_sling_loads",
+    "set": "aviation",
+    "split": "avn",
+    "question": "Who rigs and weighs a sling load for helicopter lift, and which Army aircraft is the only one that can carry a 155-mm towed howitzer?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          80
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 3 > SECTION VII – AIR MOVEMENT > EXTERNAL LOADS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av7_brigade_tac_cp",
+    "set": "aviation",
+    "split": "avn",
+    "question": "In an aviation brigade, what does the forward command post that controls current operations do, and who staffs it?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          35,
+          36
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 2 > SECTION V – AVIATION BRIGADE COMMAND POSTS > TACTICAL COMMAND POST (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av8_split_base",
+    "set": "aviation",
+    "split": "avn",
+    "question": "What does it mean for an aviation brigade to divide its logistics, staff and command functions across two or more areas of operations, and how many battalion task forces can it realistically produce?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          85
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 4 > SECTION I – GENERAL > SPLIT-BASED OPERATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av9_cargo_plt_tasks",
+    "set": "aviation",
+    "split": "avn",
+    "question": "What missions and special tasks does the CH-47 platoon in an aviation battalion task force perform?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          91,
+          92
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 4 > SECTION II – ORGANIZATION AND MISSION > HEAVY HELICOPTER PLATOON (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av10_flight_co_depend",
+    "set": "aviation",
+    "split": "avn",
+    "question": "Why can't a flight company inside a battalion task force operate on its own, and which elements does it rely on for maintenance, logistics and intelligence?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          100,
+          101
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 4 > SECTION V – UNIT CONSIDERATIONS > COMPANY AND BELOW (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av11_mountain_ops",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How do mountains and high altitude affect helicopter performance, crews and tactics?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          76
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 3 > SECTION VI – SPECIAL ENVIRONMENTS > MOUNTAINS AND HIGH ALTITUDES (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av12_cannibalize",
+    "set": "aviation",
+    "split": "avn",
+    "question": "When may a damaged aircraft be stripped for parts at a field site, and how is recovering it coordinated with personnel recovery?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-111.pdf",
+        "pages": [
+          121
+        ]
+      }
+    ],
+    "notes": "fm3-04-111.pdf Chapter 5 > SECTION III – MAINTENANCE > BATTLEFIELD MANAGEMENT OF DAMAGED AIRCRAFT (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av13_trail_vs_spread",
+    "set": "aviation",
+    "split": "avn",
+    "question": "מתי מוביל מבנה של מסוקי תובלה יבחר במבנה טור קרבי (combat trail) ומתי במבנה פריסה קרבית (combat spread)?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          65,
+          66
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 3 > SECTION I – FUNDAMENTALS > MANEUVERING FORMATIONS > COMBAT TRAIL / COMBAT SPREAD (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av14_no_land_insertion",
+    "set": "aviation",
+    "split": "avn",
+    "question": "What methods can a utility helicopter use to insert or extract a team when it cannot land, and what are their limits?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          89,
+          90
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 3 > SECTION II – AIR ASSAULT > INSERTION AND EXTRACTION OPERATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av15_medevac_launch",
+    "set": "aviation",
+    "split": "avn",
+    "question": "מי מאשר שיגור מסוק פינוי רפואי, ומהן קטגוריות הדחיפות לפינוי נפגעים?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          105,
+          106
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 3 > SECTION V – AEROMEDICAL EVACUATION > PLANNING CONSIDERATIONS > AIR AMBULANCE LAUNCH DECISION (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av16_volcano_caps",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How many mines does each helicopter carry with the air-delivered Volcano system, and what self-destruct times can be set?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          124,
+          125
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 3 > SECTION IX – OTHER OPERATIONS > AERIAL MINE DELIVERY OPERATIONS > CAPABILITIES AND LIMITATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av17_air_assault_leaders",
+    "set": "aviation",
+    "split": "avn",
+    "question": "In an air assault, who is the overall task force commander, who controls the aviation elements, and who commands the ground force?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          72,
+          73
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 3 > SECTION II – AIR ASSAULT > AIR ASSAULT ELEMENTS ROLES AND RESPONSIBILITIES > KEY PERSONNEL (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av18_rehearsal_script",
+    "set": "aviation",
+    "split": "avn",
+    "question": "What should the script of an aviation mission rehearsal include, what must it cover, and who has to attend?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-113.pdf",
+        "pages": [
+          58,
+          59
+        ]
+      }
+    ],
+    "notes": "fm3-04-113.pdf Chapter 2 > SECTION V – REHEARSALS > REHEARSAL SEQUENCE AND ATTENDANCE (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av19_swt_lead_wing",
+    "set": "aviation",
+    "split": "avn",
+    "question": "In a two-ship attack helicopter team, what are the roles of the lead and the wingman, and who is usually the air mission commander?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          64,
+          65
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION II – TEAM EMPLOYMENT > SCOUT WEAPONS TEAM EMPLOYMENT (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av20_holding_area",
+    "set": "aviation",
+    "split": "avn",
+    "question": "היכן ממוקם אזור ההמתנה של מסוקי הקרב לפני עמדת הירי, ומה הכללים לשהייה בו (גובה, סל\"ד, שקט אלחוטי)?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          146,
+          147
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION V – ATTACK OPERATIONS > HOLDING AREA OPERATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av21_abf_set_hot",
+    "set": "aviation",
+    "split": "avn",
+    "question": "Once attack helicopter teams occupy their firing positions, what do 'set hot' and 'set cold' mean, how is fire distributed, and how long should they stay in one position?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          147,
+          148,
+          149
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION V – ATTACK OPERATIONS > ATTACK BY FIRE/BATTLE POSITION OPERATIONS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av22_screen_rotation",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How do you work out the team rotation between observation posts and the FARP to keep an 8-12 hour aerial screen manned?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          118,
+          119
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION IV – SECURITY OPERATIONS > SCREEN PLANNING CALCULATIONS (8-12 HOURS) (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av23_urban_lasers",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How should attack helicopter crews use IR pointers to show targets to ground troops in a built-up area?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          175,
+          176
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION IX – URBAN OPERATIONS > EMPLOYMENT OF LASERS (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "av24_feint_demo",
+    "set": "aviation",
+    "split": "avn",
+    "question": "How does an attack reconnaissance company support a ground demonstration, and how is that different from a feint?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          182,
+          183
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION XIII – DECEPTION OPERATIONS > FEINT / DEMONSTRATION (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx1_cca_company_team",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "איך מתבצעת תקיפת סיוע קרוב של מסוקי קרב (CCA) לטובת פלוגה משוריינת בקרב מגע — מה מעביר הכוח הקרקעי למסוקים ואיך מתאמים איתם?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          121,
+          122,
+          123,
+          124,
+          125
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          170,
+          171
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION V – ATTACK OPERATIONS > ATTACK MISSIONS > CLOSE COMBAT ATTACK | atp3_90x1.pdf Chapter 7 > SECTION IV – AVIATION > CLOSE COMBAT ATTACK (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx2_bho_info",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "What is passed between units during a battle handover, both between attack helicopter teams and between a stationary and a passing combined arms battalion?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          180,
+          181
+        ]
+      },
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          274,
+          275
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION XI – PASSAGE OF LINES AND BATTLE HANDOVER > BATTLE HANDOVER | atp3_90x5.pdf Chapter 7 > SECTION V – BATTLE HANDOVER (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx3_search_attack",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "How are the reconnaissance, fixing and finishing forces used in a search and attack, from the attack helicopter battalion's view and from the company team's?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          149,
+          150
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          47,
+          48,
+          49
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION VI – MOVEMENT TO CONTACT > SEARCH AND ATTACK | atp3_90x1.pdf Chapter 2 > SECTION II – MOVEMENT TO CONTACT > SEARCH AND ATTACK (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx4_pol_support",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "How can attack helicopters help a ground unit pass through friendly lines, and what does a stationary tank platoon do to assist that passage?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04-126.pdf",
+        "pages": [
+          180
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          112,
+          113
+        ]
+      }
+    ],
+    "notes": "fm3-04-126.pdf Chapter 3 > SECTION XI – PASSAGE OF LINES AND BATTLE HANDOVER > AVIATION SUPPORT OF GROUND UNIT PASSAGE OF LINES | atp3-20-15.pdf Chapter 6 > SECTION IX – PASSAGE OF LINES > ASSISTING A PASSAGE OF LINES (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx5_attack_avn_cff",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "What does a ground commander send in the 5-line call for fire to attack helicopters, and what must a combined arms battalion plan and coordinate when attack aviation supports it?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          111,
+          112
+        ]
+      },
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          283,
+          284
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Appendix A > ATTACK AVIATION CALL FOR FIRE | atp3_90x5.pdf Chapter 8 > SECTION II – AVIATION > ARMY ATTACK AVIATION (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
+  },
+  {
+    "id": "cx6_screen_when",
+    "set": "cross_avn",
+    "split": "avn",
+    "question": "When is a screen the right security task, and what is expected of an aviation screening force compared with a company team on a screen?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "fm3-04.pdf",
+        "pages": [
+          72,
+          73
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          99
+        ]
+      }
+    ],
+    "notes": "fm3-04.pdf Chapter 3 > SECTION V – SECURITY > SCREEN | atp3_90x1.pdf Chapter 5 > SECTION I – SECURITY > SCREEN (printed-TOC span; avn split written 2026-11-24 before any retrieval on the aviation manuals)"
   }
 ]

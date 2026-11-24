@@ -18,3 +18,6 @@ evaluations/results/*.json
 
 # Paid contextual-retrieval checkpoints (regenerable, but cost API credit)
 cache/
+
+# session bridge queue (server/bridge.py)
+bridge/

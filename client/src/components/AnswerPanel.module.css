@@ -1,0 +1,193 @@
+.page {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-card);
+  padding: clamp(20px, 4vw, 40px) clamp(18px, 4vw, 48px) 40px;
+  min-height: 360px;
+}
+
+/* ruled margin like a ledger page */
+.page::before {
+  content: "";
+  position: absolute;
+  inset-block: 24px;
+  inset-inline-start: 22px;
+  width: 1px;
+  background: color-mix(in srgb, var(--ech-battalion) 30%, transparent);
+}
+
+.header {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kicker {
+  margin: 0;
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.question {
+  font-size: clamp(22px, 3vw, 30px);
+  text-wrap: balance;
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.body {
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 68ch;
+}
+
+.body h2 {
+  font-size: 21px;
+  margin: 28px 0 8px;
+  color: var(--accent);
+}
+
+.body p {
+  margin: 0 0 10px;
+}
+
+.body em {
+  display: inline-block;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-family: var(--font-body);
+}
+
+.body blockquote {
+  margin: 0 0 16px;
+  padding: 8px 14px;
+  border-radius: var(--radius-s);
+  background: var(--brass-soft);
+  font-size: 14px;
+}
+
+.body blockquote p {
+  margin: 0;
+}
+
+.body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-inline-start: 2px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  to { opacity: 0; }
+}
+
+.skeleton {
+  display: grid;
+  gap: 12px;
+}
+
+.skeleton span {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--paper-2), var(--rule), var(--paper-2));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton span:nth-child(2) { width: 86%; }
+.skeleton span:nth-child(3) { width: 64%; }
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* retrieval mode: passages as the reading */
+.digest {
+  display: grid;
+  gap: 22px;
+  max-width: 68ch;
+}
+
+.note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.echelon {
+  margin: 0 0 8px;
+  font-size: 21px;
+  color: var(--binding);
+}
+
+.passages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.passages li {
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid color-mix(in srgb, var(--binding) 50%, transparent);
+}
+
+.passages li[data-graph] {
+  border-inline-start: 2px dashed var(--brass);
+}
+
+.cite {
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: start;
+}
+
+.how {
+  margin-inline-start: 8px;
+  font-family: var(--font-mono);
+}
+
+.passages li[data-graph] .how {
+  color: var(--brass);
+  font-weight: 700;
+}
+
+.excerpt {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.sessionNote {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  background: var(--brass-soft);
+  font-size: 13px;
+  color: var(--ink-2);
+}

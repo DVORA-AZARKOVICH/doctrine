@@ -80,6 +80,30 @@ def test_battalion_chunk_count_is_stable(battalion_chunks):
                 if c["metadata"]["chapter"].startswith(("Glossary", "References", "Index"))]
 
 
+# Aviation manuals: chunk count and a fingerprint of the chunk-id sequence. The
+# contexts and entities in cache/ were written for exactly these ids
+# (cache/PROVENANCE_<file>.json), so a chunking change must fail here first.
+AVIATION_CHUNKS = {
+    "fm3-04.pdf": (200, "abc3fc7e961961e950a38f3897c57d7e03342805"),
+    "fm3-04-111.pdf": (473, "6f65d1d1bc63d333625228f56821c56e7a3703ad"),
+    "fm3-04-126.pdf": (537, "76ef4213eaae079d5de3c6f58fe598706e907f34"),
+    "fm3-04-113.pdf": (444, "e5f93e4c1e8106f3c8d49d24b46f30ee36f5e296"),
+}
+
+
+@pytest.mark.parametrize("file", sorted(AVIATION_CHUNKS))
+def test_aviation_chunk_ids_are_stable(file):
+    import hashlib
+    count, sha1 = AVIATION_CHUNKS[file]
+    chunks = _chunks({"file": file, "title": file, "branch": "aviation",
+                      "echelon": "battalion", "language": "en"})
+    ids = [c["metadata"]["chunk_id"] for c in chunks]
+    assert len(ids) == count
+    assert hashlib.sha1("\n".join(ids).encode()).hexdigest() == sha1
+    assert not [c for c in chunks
+                if c["metadata"]["chapter"].startswith(("Glossary", "References", "Index"))]
+
+
 def test_company_flat_outline_is_rebuilt_from_printed_contents():
     """The company PDF has 15 chapter-only bookmarks; the tree must come from
     its printed Contents instead (8 chapters / 39 sections / 137 subsections)."""

@@ -1,0 +1,185 @@
+{
+  "groups": [
+    {
+      "echelon": "company",
+      "documents": [
+        "Armor and Mechanized Infantry Company Team"
+      ],
+      "hits": [
+        {
+          "text": "27 January 2016 \nATP 3-90.1 \n2-1 \nChapter 2 \nOffense \nOffensive tasks are aimed at destroying or defeating an enemy. Offensive tasks impose \nU.S. will on the enemy and achieve decisive victory. A commander may conduct \noffensive tasks to deprive the enemy of resources, seize decisive terrain, deceive or \ndivert the enemy, develop intelligence, or hold an enemy in position. Offensive action \nenables the company team to create and maintain the initiative and choose the time and \nplace that the enemy does not expect or in a manner that the enemy is unprepared for. \nArmor and mechanized Infantry company teams can perform a variety of critical \noffensive tasks because of their ability to move qui",
+          "breadcrumb": "Chapter 2: Offense > SECTION I – CHARACTERISTICS OF THE OFFENSE",
+          "document": "Armor and Mechanized Infantry Company Team",
+          "source_file": "atp3_90x1.pdf",
+          "page_number": 29,
+          "branch": "armor",
+          "echelon": "company",
+          "content_type": "general",
+          "score": 0.71
+        },
+        {
+          "text": "Offense \n27 January 2016 \nATP 3-90.1 \n2-11 \nFigure 2-5. Company team in echelon right with platoons in echelon right \nCoil and Herringbone \n2-40. The coil and herringbone are platoon-level formations, employed when elements of the company team \nare stationary and must maintain 360- degree security. \n2-41. Combat formations allow a unit to move on the battlefield in a posture suited to the commander’s intent \nand mission. A unit may employ a series of combat formations during an attack; each has its advantages and \ndisadvantages. Subordinate units within a combat formation can employ their own combat formations, \nconsistent with their particular situation. The commander considers the advantag",
+          "breadcrumb": "Chapter 2: Offense > SECTION I – CHARACTERISTICS OF THE OFFENSE > COMMON PLANNING CONSIDERATIONS",
+          "document": "Armor and Mechanized Infantry Company Team",
+          "source_file": "atp3_90x1.pdf",
+          "page_number": 39,
+          "branch": "armor",
+          "echelon": "company",
+          "content_type": "battle_drill",
+          "score": 0.67
+        }
+      ]
+    },
+    {
+      "echelon": "platoon",
+      "documents": [
+        "Tank Platoon"
+      ],
+      "hits": [
+        {
+          "text": "SEQUENCE OF THE OFFENSE \n3-18. This manual discusses executing all offensive tasks in a five-step sequence. \nThis sequence is for discussion purposes only and is not the only way of conducting \nthese offensive tasks. The reader should understand that these sequences overlap \nduring the conduct of the offense. (Refer to FM 3-90 for more information.) The \nsequence of the offense is— \n \nGain and maintain enemy contact. \n \nDisrupt the enemy.  \n \nFix the enemy.  \n \nManeuver.  \n \nFollow through.  \nSECTION III – PLAN \n3-19. The planning phase begins when the platoon receives the WARNORD or \nOPORD from the commander. During this phase, the PL conducts troop-leading \nprocedures as outlined in C",
+          "breadcrumb": "Chapter 3: Offense > SECTION II – FUNDAMENTALS OF THE OFFENSE > SEQUENCE OF THE OFFENSE",
+          "document": "Tank Platoon",
+          "source_file": "atp3-20-15.pdf",
+          "page_number": 40,
+          "branch": "armor",
+          "echelon": "platoon",
+          "content_type": "tactical_procedure",
+          "score": 0.71
+        },
+        {
+          "text": "MOVEMENT AND MANEUVER \n3-22. The PL develops the platoon maneuver plan so that it matches the \ncommander’s intent and supports the company scheme of maneuver. If working with \nInfantry, the PL must understand their abilities and be able to explain his capabilities \nto the Infantry commander. The PL determines the platoon’s route, movement \ntechnique, and formation based on the mission variables, the company scheme of \nmaneuver, and the likelihood of contact with the adversary. He pays particular \nattention to fields of observation and fire; these factors can help him to define \npotential engagement areas (EA). The PL must anticipate actions on contact and \nexecution of essential tasks. He al",
+          "breadcrumb": "Chapter 3: Offense > SECTION III – PLAN > MOVEMENT AND MANEUVER",
+          "document": "Tank Platoon",
+          "source_file": "atp3-20-15.pdf",
+          "page_number": 41,
+          "branch": "armor",
+          "echelon": "platoon",
+          "content_type": "general",
+          "score": 0.67
+        },
+        {
+          "text": "13 December 2012 \nATP 3-20.15 \n2-1 \nChapter 2 \nTank Platoon \nThe tank platoon is a unified team; all tanks crews work together to \nachieve mission success. A single tank can be vulnerable in the \nface of diverse battlefield hazards, such as enemy forces or \nunfavorable terrain and situations. These vulnerabilities are \nsignificantly reduced when tanks are employed as platoons or \nsections. The platoon mission accomplishment is dependent upon \nbeing properly trained to conduct decisive actions, receiving sound \nleadership, and the motivation of its Soldiers. Crews must be \naggressive, and their tactics must reflect the tempo and intensity of \nmaneuver warfare. The tank platoon provides capabi",
+          "breadcrumb": "Chapter 2: Tank Platoon > SECTION II – ROLE OF THE TANK PLATOON",
+          "document": "Tank Platoon",
+          "source_file": "atp3-20-15.pdf",
+          "page_number": 27,
+          "branch": "armor",
+          "echelon": "platoon",
+          "content_type": "general",
+          "score": null,
+          "graph_added": true
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "entity": "offensive task",
+    "related": [
+      {
+        "entity": "offensive task",
+        "document": "atp3-20-15.pdf",
+        "relation": "conducts",
+        "confidence": 1.0,
+        "other": "tank platoon",
+        "other_type": "echelon",
+        "evidence": "The platoon conducts a movement to contact (MTC)."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3-20-15.pdf",
+        "relation": "is a type of",
+        "confidence": 1.0,
+        "other": "attack",
+        "other_type": "task",
+        "evidence": "The four primary types of offensive tasks are movement to contact, attack, exploitation, and pursuit."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3-20-15.pdf",
+        "relation": "is a type of",
+        "confidence": 1.0,
+        "other": "movement to contact",
+        "other_type": "operation",
+        "evidence": "The four primary types of offensive tasks are movement to contact, attack, exploitation, and pursuit."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3-20-15.pdf",
+        "relation": "is a type of",
+        "confidence": 1.0,
+        "other": "exploitation",
+        "other_type": "task",
+        "evidence": "The four primary types of offensive tasks are movement to contact, attack, exploitation, and pursuit."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3-20-15.pdf",
+        "relation": "is a type of",
+        "confidence": 1.0,
+        "other": "pursuit",
+        "other_type": "task",
+        "evidence": "The four primary types of offensive tasks are movement to contact, attack, exploitation, and pursuit."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3_90x1.pdf",
+        "relation": "includes",
+        "confidence": 1.0,
+        "other": "movement to contact",
+        "other_type": "operation",
+        "evidence": "The four offensive tasks are MTC, attack, exploitation, and pursuit."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3_90x1.pdf",
+        "relation": "is optimized to conduct",
+        "confidence": 1.0,
+        "other": "company team",
+        "other_type": "echelon",
+        "evidence": "Company teams are optimized to conduct offensive, defensive and stability tasks."
+      },
+      {
+        "entity": "offensive task",
+        "document": "atp3_90x1.pdf",
+        "relation": "is designed to conduct",
+        "confidence": 1.0,
+        "other": "armor company",
+        "other_type": "echelon",
+        "evidence": "the Armor company is designed to conduct offensive and defensive tasks"
+      }
+    ],
+    "defined_in": [
+      {
+        "chunk_id": "atp3_90x1.pdf::p11::c1",
+        "page_number": 11,
+        "breadcrumb": "Chapter 1: Organization and Capabilities > SECTION I – ROLE OF THE ARMOR AND MECHANIZED INFANTRY COMPANY TEAM > TASK ORGANIZATION",
+        "document": "atp3_90x1.pdf"
+      },
+      {
+        "chunk_id": "atp3-20-15.pdf::p11::c0",
+        "page_number": 11,
+        "breadcrumb": "Chapter 1: Tactical Fundamentals > SECTION II – OVERVIEW > OPERATIONAL ENVIRONMENT",
+        "document": "atp3-20-15.pdf"
+      },
+      {
+        "chunk_id": "atp3-20-15.pdf::p12::c3",
+        "page_number": 12,
+        "breadcrumb": "Chapter 1: Tactical Fundamentals > SECTION II – OVERVIEW > UNIFIED LAND OPERATIONS",
+        "document": "atp3-20-15.pdf"
+      },
+      {
+        "chunk_id": "atp3_90x1.pdf::p12::c3",
+        "page_number": 12,
+        "breadcrumb": "Chapter 1: Organization and Capabilities > SECTION I – ROLE OF THE ARMOR AND MECHANIZED INFANTRY COMPANY TEAM > TASK ORGANIZATION",
+        "document": "atp3_90x1.pdf"
+      },
+      {
+        "chunk_id": "atp3_90x1.pdf::p13::c4",
+        "page_number": 13,
+        "breadcrumb": "Chapter 1: Organization and Capabilities > SECTION I – ROLE OF THE ARMOR AND MECHANIZED INFANTRY COMPANY TEAM > TASK ORGANIZATION",
+        "document": "atp3_90x1.pdf"
+      }
+    ]
+  }
+}

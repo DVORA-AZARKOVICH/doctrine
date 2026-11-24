@@ -62,7 +62,10 @@ def _echelon_rank():
     import json
     from config import MANIFEST_PATH, ECHELON_ORDER
     with open(MANIFEST_PATH, encoding="utf-8") as f:
-        return {d["file"]: ECHELON_ORDER.index(d["echelon"]) for d in json.load(f)}
+        # Manuals above the order (aviation brigade / branch-wide) get no rank;
+        # a link touching one of them fails the lookup below, as it should.
+        return {d["file"]: ECHELON_ORDER.index(d["echelon"]) for d in json.load(f)
+                if d["echelon"] in ECHELON_ORDER}
 
 
 def test_subordinate_echelon_goes_one_level_down(graph):

@@ -117,7 +117,7 @@ def main():
                         help="full = graph incl. Claude entities; hierarchy = "
                              "graph without the entity route; semantic = hierarchy "
                              "with the Stage 2.5 heading route; vector = Stage 1")
-    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat"],
+    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat", "avn"],
                         help="only retrieve questions of this split (tuning uses dev)")
     parser.add_argument("--route", choices=["replace", "augment"],
                         help="semantic mode: override HEADING_ROUTE")

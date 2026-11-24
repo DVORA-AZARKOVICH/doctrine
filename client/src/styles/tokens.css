@@ -1,0 +1,101 @@
+/*
+ * Design tokens — "reading room": paper and ink, library-green, brass.
+ * Echelons are bindings on the shelf: oxblood battalion, green company,
+ * navy platoon. Everything else reads these variables; a theme is a new block.
+ */
+:root {
+  --paper: #f3eee4;
+  --paper-2: #ebe4d6;
+  --card: #fbf8f2;
+  --ink: #1e2622;
+  --ink-2: #474f49;
+  --ink-3: #5f645d;
+  --rule: #d9d0bf;
+  --rule-strong: #bfb39c;
+  --accent: #2f5446;
+  --accent-ink: #f6f2ea;
+  --accent-soft: #dfe7df;
+  --brass: #94702d;
+  --brass-soft: #efe2c4;
+  --danger: #9b3324;
+
+  --ech-battalion: #8a3a2c;
+  --ech-company: #2f6150;
+  --ech-platoon: #2d4e78;
+  --ech-tank: #5b4a6e;
+
+  --kg-query: #1e2622;
+  --kg-entity: #94702d;
+  --kg-reference: #7a6f5f;
+  --kg-link: #8d8471;
+
+  --font-display: "Frank Ruhl Libre", "David Libre", Georgia, serif;
+  --font-body: "Assistant", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --shadow-card: 0 1px 0 rgb(30 38 34 / 0.04), 0 8px 24px -12px rgb(30 38 34 / 0.18);
+  --shadow-lift: 0 18px 40px -18px rgb(30 38 34 / 0.35);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141819;
+    --paper-2: #1a1f20;
+    --card: #1f2527;
+    --ink: #ece5d6;
+    --ink-2: #bdb6a8;
+    --ink-3: #9a9487;
+    --rule: #30383a;
+    --rule-strong: #475052;
+    --accent: #8cc2a8;
+    --accent-ink: #10201a;
+    --accent-soft: #22332c;
+    --brass: #d6b066;
+    --brass-soft: #3a3120;
+    --danger: #ef8a78;
+    --ech-battalion: #e3907c;
+    --ech-company: #82c6a9;
+    --ech-platoon: #93b5e6;
+    --ech-tank: #bba6d6;
+    --kg-query: #ece5d6;
+    --kg-entity: #d6b066;
+    --kg-reference: #a99f8d;
+    --kg-link: #6f7a77;
+    --shadow-card: 0 1px 0 rgb(0 0 0 / 0.2), 0 10px 28px -14px rgb(0 0 0 / 0.6);
+    --shadow-lift: 0 20px 44px -18px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #141819;
+  --paper-2: #1a1f20;
+  --card: #1f2527;
+  --ink: #ece5d6;
+  --ink-2: #bdb6a8;
+  --ink-3: #9a9487;
+  --rule: #30383a;
+  --rule-strong: #475052;
+  --accent: #8cc2a8;
+  --accent-ink: #10201a;
+  --accent-soft: #22332c;
+  --brass: #d6b066;
+  --brass-soft: #3a3120;
+  --danger: #ef8a78;
+  --ech-battalion: #e3907c;
+  --ech-company: #82c6a9;
+  --ech-platoon: #93b5e6;
+  --ech-tank: #bba6d6;
+  --kg-query: #ece5d6;
+  --kg-entity: #d6b066;
+  --kg-reference: #a99f8d;
+  --kg-link: #6f7a77;
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.2), 0 10px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 20px 44px -18px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}

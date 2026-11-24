@@ -545,6 +545,25 @@ class GraphStore:
         )
         return [dict(r) for r in rows]
 
+    def entities_in_text(self, text, min_len=5, limit=3):
+        """Entity names that occur verbatim in ``text`` (case-insensitive) and
+        have at least one RELATES_TO edge, longest first. String-match entity
+        linking for the no-LLM retrieval mode; English names only, so a Hebrew
+        question usually links nothing."""
+        rows = self._run(
+            """
+            MATCH (e:Entity)
+            WHERE size(e.name) >= $minlen
+              AND toLower($text) CONTAINS toLower(e.name)
+              AND EXISTS { (e)-[:RELATES_TO]-() }
+            RETURN DISTINCT e.name AS name
+            ORDER BY size(name) DESC
+            LIMIT $limit
+            """,
+            text=text, minlen=min_len, limit=limit,
+        )
+        return [r["name"] for r in rows]
+
     def related_entities(self, entity_name, min_confidence=0.0):
         """query_graph: RELATES_TO neighbors of an entity (both directions)."""
         rows = self._run(

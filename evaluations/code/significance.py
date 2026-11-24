@@ -105,7 +105,7 @@ def main():
     parser.add_argument("--boot", type=int, default=10000)
     parser.add_argument("--perm", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat"],
+    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat", "avn"],
                         help="only questions of this split (heldout = written after the search fixes; test = written before Stage 2.5 code)")
     args = parser.parse_args()
 
@@ -115,7 +115,8 @@ def main():
     rng = random.Random(args.seed)
     results = []
     present = {r["set"] for run in runs.values() for r in run["rows"]}
-    for sets in ([], ["platoon"], ["company"], ["cross"], ["battalion"], ["cross_bat"]):
+    for sets in ([], ["platoon"], ["company"], ["cross"], ["battalion"], ["cross_bat"],
+                 ["aviation"], ["cross_avn"]):
         if sets and sets[0] not in present:
             continue
         results += compare(runs, args.metric, sets, rng, args.boot, args.perm, args.split)

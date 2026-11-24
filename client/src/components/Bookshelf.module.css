@@ -1,0 +1,148 @@
+.shelf {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  perspective: 900px;
+  perspective-origin: 50% 20%;
+}
+
+.row {
+  list-style: none;
+  margin: 0;
+  padding: 0 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 196px;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg);
+}
+
+.book {
+  --w: 54px;
+  --d: 34px;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease);
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.spine,
+.side,
+.top {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.spine {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / 2));
+  border-radius: 3px 3px 2px 2px;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.22), transparent 18%, transparent 80%, rgb(0 0 0 / 0.28)),
+    repeating-linear-gradient(180deg, transparent 0 22px, rgb(255 255 255 / 0.07) 22px 23px, transparent 23px 100%),
+    var(--binding);
+  color: #f7f1e4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px 10px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* gilt bands near the head and foot of the spine */
+.spine::before,
+.spine::after {
+  content: "";
+  position: absolute;
+  inset-inline: 6px;
+  height: 2px;
+  background: color-mix(in srgb, var(--brass) 80%, white);
+  opacity: 0.8;
+}
+.spine::before { top: 34px; }
+.spine::after { bottom: 30px; }
+
+.echelon {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.1;
+  max-height: calc(var(--h) - 92px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.side {
+  top: 0;
+  height: 100%;
+  width: var(--d);
+  inset-inline-start: calc(var(--w) - var(--d) / 2);
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(180deg, #efe6d2 0 2px, #e2d7bf 2px 3px);
+}
+
+.top {
+  width: var(--w);
+  height: var(--d);
+  top: calc(var(--d) / -2);
+  transform: rotateX(90deg);
+  background: color-mix(in srgb, var(--binding) 70%, black);
+}
+
+.book[data-pulled] {
+  transform: translateZ(46px) translateY(-6px) rotateY(-8deg);
+}
+.book[data-pulled] .spine {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 0 0 2px var(--brass);
+}
+
+.shelf[data-searching] .book:not([data-pulled]) .spine {
+  animation: glow 1.6s var(--ease) infinite;
+  animation-delay: calc(var(--i) * 220ms);
+}
+
+@keyframes glow {
+  0%, 100% { filter: brightness(1); }
+  45% { filter: brightness(1.28); }
+}
+
+.plank {
+  width: min(100%, 420px);
+  height: 14px;
+  margin-top: -2px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brass) 55%, var(--paper-2)), color-mix(in srgb, var(--brass) 35%, var(--ink)));
+  box-shadow: var(--shadow-lift);
+}
+
+.caption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-3);
+}

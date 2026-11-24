@@ -21,6 +21,12 @@ Read this first, then `README.md` (full architecture + measured results) and
   in-corpus, set `battalion`). Update README only after the battalion build
   and re-eval.
 
+**Aviation branch added, 2026-11-24 evening (UNCOMMITTED — see "Aviation
+manuals addition").** Corpus is now 7 manuals / 2 branches: ChromaDB
+`doctrine` 3118 chunks, `doctrine_headings` 780; Neo4j Document=7,
+Chunk=3118, Entity=1709, Concept=1052. pytest 41/41. PDFs now live in
+`docs/armored/` and `docs/aviation/` (found via `config.doc_path`).
+
 ## Who you are working for
 
 - Owner: Dvora Rosenfeld (דבורה רוזנפלד), MSc research project; advisor Avigail
@@ -141,6 +147,75 @@ New baseline, NOT comparable to the 2-manual tables below. Nothing re-tuned.
   `significance_recall_at_k_{dev,heldout,test}.json` (overwritten).
 - Battalion golden questions now exist (`bat` split, see "Stage 3 result").
   Judge not re-run: the agent itself needs Anthropic API credit.
+
+## Aviation manuals addition (2026-11-24, BUILD DONE + golden run)
+
+**Manuals** (`docs/aviation/`, all Distribution A; armypubs does not resolve
+from here, FAS is bot-walled): FM 3-04 *Army Aviation* (Jul 2015, 200
+chunks), FM 3-04.111 *Aviation Brigades* (Dec 2007, archive.org, 473),
+FM 3-04.126 *Attack Reconnaissance Helicopter Operations* (Feb 2007, 537),
+FM 3-04.113 *Utility and Cargo Helicopter Operations* (Dec 2007, 444); the
+three from globalsecurity.org. Current ATP 3-04.1 could not be fetched.
+
+**Echelon model.** One manual ≠ one echelon here. Manifest: `echelon` =
+primary level (`branch` for FM 3-04, `brigade` for 3-04.111, `battalion` for
+3-04.126/.113) plus a new `echelons_covered` list. `rag_agent._files_for`
+turns branch/echelon/source filters into one `source_file $in` filter; a
+manual matches every echelon it covers. For the armor manuals this equals
+the old per-chunk echelon filter (tested). A `branch` filter now keeps graph
+expansion (before: vector only). `search_echelon_hierarchy` / `echelons_from`
+take `branch`; each level searches only manuals whose PRIMARY echelon it is.
+Deliberately NOT changed: `brigade` is not in `ECHELON_ORDER` (would move
+`trace_echelon`'s default top and Stage-3 pairs) and not in the query
+echelon-word map ("brigade combat team" is common in armor questions).
+
+**Build, zero Anthropic API calls** (same method as the battalion; record in
+`cache/PROVENANCE_<file>.json`): 1642 contexts by 23 Claude Code subagents
+(Opus 5.5, exact `CONTEXT_SYSTEM`; 12 chunks with no chapter text get none);
+entities for 36 chapters by 10 subagents (exact `EXTRACT_SYSTEM`, 60000-char
+cut, plus an instruction to score confidence strictly: 96% of 1015 relations
+>= 0.7, vs 100% for the battalion); drills: none (all battle_drill chunks
+are keyword false positives). Then `build_drill_index --from-file` (no
+change), `ingest --contextual`, `build_graph --only <file>` x4,
+`build_heading_index`. Chunk ids pinned by `test_aviation_chunk_ids_are_stable`.
+Concept bridge: 96 concepts shared by armor and aviation (close air support,
+screen, movement to contact, battle position, ...).
+
+**Methodology caveat:** the context pilot (`design/context_authoring_pilot.md`)
+found Claude Code contexts −0.031 recall@5 vs API (p=0.058). All aviation
+contexts are Claude Code-written, so aviation recall may be slightly
+understated relative to an API build.
+
+**Golden set:** new split `avn` (30 Qs: 24 set `aviation`, 6 set `cross_avn`
+needing one aviation + one armor page; 6 Hebrew), written before any
+retrieval on the aviation manuals; gold = physical pages of the heading span.
+All 6 modes re-run together on 251 Qs (k=5; semantic = frozen augment/m=1/τ=0.50):
+
+| recall@5 | vector | hierarchy | full | semantic | decompose | sem_dec |
+|---|---|---|---|---|---|---|
+| dev (61) | 0.547 | 0.673 | 0.665 | 0.658 | 0.670 | 0.652 |
+| heldout (102) | 0.680 | 0.632 | 0.627 | 0.688 | 0.638 | 0.690 |
+| test (30) | 0.648 | 0.663 | 0.663 | 0.731 | 0.663 | 0.731 |
+| bat (28) | 0.523 | 0.516 | 0.516 | 0.667 | 0.516 | 0.667 |
+| avn (30) | 0.725 | 0.629 | 0.612 | 0.662 | 0.629 | 0.662 |
+| all (251) | 0.632 | 0.632 | 0.626 | 0.680 | 0.634 | 0.680 |
+
+- **Adding aviation hurts the armor questions** (same 221 ids, unfiltered
+  search as in the eval): vector 0.665 → 0.619, Δ −0.046, CI [−0.070, −0.025],
+  p<0.001 (23 worse / 1 better); semantic 0.746 → 0.683, Δ −0.063,
+  CI [−0.095, −0.035], p<0.001. Cause: ~15% of top-5 slots for armor
+  questions are now aviation pages. The eval passes no branch filter, so this
+  is the worst case; the agent is told to pass `branch`.
+- avn: vector best (0.725); hierarchy −0.096 (p=0.10), full −0.113
+  (p=0.038), semantic −0.063 (p=0.30). The graph routes (tuned on armor)
+  do not help on aviation. n=30, so treat as indicative.
+- Overall: semantic − vector +0.048, CI [+0.011, +0.086], p=0.016;
+  semantic − hierarchy +0.048, p=0.001. decompose ≈ hierarchy (no aviation
+  DECOMPOSES_INTO links were built — that needs paid verification).
+- Logs: `golden_ctx_{vector,hierarchy,full}_2026-11-24T1[23]-*.json`,
+  `golden_ctx_{decompose,semantic,semantic_decompose}_2026-11-24T21-5*.json`
+  (two batches 9 h apart because of a network outage; stores and code
+  verified identical), `significance_recall_at_k[_<split>].json` (overwritten).
 
 ## Stage 3 result (2026-11-24)
 
