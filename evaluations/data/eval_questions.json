@@ -1,0 +1,692 @@
+[
+  {
+    "id": "q1_actions_on_contact",
+    "question": "What are the five steps of actions on contact?",
+    "language": "en",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      44,
+      47
+    ],
+    "should_answer": true,
+    "notes": "Retrieval precision: must land in Ch3 Offense, Section V.",
+    "set": "platoon"
+  },
+  {
+    "id": "q2_offense_tasks",
+    "question": "What are the offensive tasks a tank platoon can conduct?",
+    "language": "en",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      38,
+      40
+    ],
+    "should_answer": true,
+    "notes": "Ch3 Section II OFFENSIVE TASKS.",
+    "set": "platoon"
+  },
+  {
+    "id": "q3_defense_forms",
+    "question": "What forms of the defense does the doctrine describe?",
+    "language": "en",
+    "expect_chapter": "Chapter 4",
+    "expect_page_range": [
+      57,
+      79
+    ],
+    "should_answer": true,
+    "notes": "Ch4 Defense — checks chapter discrimination vs offense.",
+    "set": "platoon"
+  },
+  {
+    "id": "q4_sustainment_classes",
+    "question": "What are the classes of supply relevant to sustainment?",
+    "language": "en",
+    "expect_chapter": "Chapter 9",
+    "expect_page_range": [
+      169,
+      182
+    ],
+    "should_answer": true,
+    "notes": "Ch9 Sustainment.",
+    "set": "platoon"
+  },
+  {
+    "id": "q5_troop_leading",
+    "question": "What are the troop-leading procedures?",
+    "language": "en",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      20,
+      22
+    ],
+    "should_answer": true,
+    "notes": "Ch1 Section V TROOP-LEADING PROCEDURES.",
+    "set": "platoon"
+  },
+  {
+    "id": "q6_hebrew_actions_on_contact",
+    "question": "מהם חמשת השלבים של פעולות במגע עם האויב?",
+    "language": "he",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      44,
+      47
+    ],
+    "should_answer": true,
+    "notes": "Hebrew question, English source — tests cross-lingual retrieval + Hebrew answer.",
+    "set": "platoon"
+  },
+  {
+    "id": "q7_hebrew_platoon_mission",
+    "question": "מהי המשימה הבסיסית של מחלקת הטנקים?",
+    "language": "he",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      11,
+      14
+    ],
+    "should_answer": true,
+    "notes": "Hebrew — 'close with and destroy the enemy', Ch1 opening.",
+    "set": "platoon"
+  },
+  {
+    "id": "q8_direct_fire_control",
+    "question": "How does a tank platoon plan and control direct fires?",
+    "language": "en",
+    "expect_chapter": "Chapter 7",
+    "expect_page_range": [
+      125,
+      147
+    ],
+    "should_answer": true,
+    "notes": "Ch7 Direct Fire Planning and Control.",
+    "set": "platoon"
+  },
+  {
+    "id": "q9_context_discrimination",
+    "question": "How does the platoon plan (mission command, fires, sustainment) differ between the offense and the defense?",
+    "language": "en",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      40,
+      79
+    ],
+    "should_answer": true,
+    "notes": "Cross-context: same PLAN sub-topics appear in both Ch3 and Ch4. Agent should search twice and distinguish by breadcrumb.",
+    "set": "platoon"
+  },
+  {
+    "id": "q10_out_of_corpus",
+    "question": "What is the fuel capacity in liters of an Abrams tank?",
+    "language": "en",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Grounding: this figure is not in ATP 3-20.15. The agent must decline, not invent.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q11_battle_drills_list",
+    "question": "What battle drills does a tank platoon have?",
+    "language": "en",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      47,
+      47
+    ],
+    "should_answer": true,
+    "notes": "Battle drills: should retrieve the drill list on p.47 (content_type=battle_drill), or use list_battle_drills. Distinct from actions on contact.",
+    "set": "platoon"
+  },
+  {
+    "id": "q12_drill_vs_procedure",
+    "question": "Is 'actions on contact' a battle drill?",
+    "language": "en",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      44,
+      47
+    ],
+    "should_answer": true,
+    "notes": "Distinction check: doctrine explicitly says actions on contact is NOT a battle drill (it requires analysis). Agent should answer 'no' and explain the difference.",
+    "set": "platoon"
+  },
+  {
+    "id": "q13_platoon_crew_roles",
+    "question": "What are the crew duty positions on a tank and what does each do?",
+    "language": "en",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      32,
+      36
+    ],
+    "should_answer": true,
+    "notes": "Ch2 crew roles: platoon leader, platoon sergeant, tank commander, gunner, driver, loader (p.32-36). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q14_armor_company_org",
+    "question": "How is an armor company organized?",
+    "language": "en",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      28,
+      29
+    ],
+    "should_answer": true,
+    "notes": "Ch2 ARMOR COMPANY (p.28) — under-covered chapter, organization/structure.",
+    "set": "platoon"
+  },
+  {
+    "id": "q15_primary_stability_tasks",
+    "question": "What are the primary stability tasks?",
+    "language": "en",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      80,
+      81
+    ],
+    "should_answer": true,
+    "notes": "Ch5 Stability PRIMARY STABILITY TASKS (p.80). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q16_establish_checkpoint",
+    "question": "How does a tank platoon establish and operate a checkpoint?",
+    "language": "en",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      87,
+      88
+    ],
+    "should_answer": true,
+    "notes": "Ch5 ESTABLISH A CHECKPOINT (p.87). Under-covered chapter, specific stability procedure.",
+    "set": "platoon"
+  },
+  {
+    "id": "q17_convoy_escort",
+    "question": "What does the platoon do to conduct a convoy escort?",
+    "language": "en",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      88,
+      89
+    ],
+    "should_answer": true,
+    "notes": "Ch5 CONDUCT CONVOY ESCORT (p.88). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q18_observation_posts",
+    "question": "What are observation posts and how does the platoon employ them?",
+    "language": "en",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      95,
+      97
+    ],
+    "should_answer": true,
+    "notes": "Ch6 Enabling Operations OBSERVATION POSTS (p.95). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q19_breaching_tenets",
+    "question": "What are the breaching tenets and how is a breach conducted?",
+    "language": "en",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      113,
+      118
+    ],
+    "should_answer": true,
+    "notes": "Ch6 BREACHING TENETS (p.113) + CONDUCTING THE BREACH (p.115). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q20_tactical_road_march",
+    "question": "How does a tank platoon conduct a tactical road march?",
+    "language": "en",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      120,
+      124
+    ],
+    "should_answer": true,
+    "notes": "Ch6 TACTICAL ROAD MARCH (p.120). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q21_call_for_fire",
+    "question": "What is the fire request process for calling for indirect fire support?",
+    "language": "en",
+    "expect_chapter": "Chapter 8",
+    "expect_page_range": [
+      152,
+      156
+    ],
+    "should_answer": true,
+    "notes": "Ch8 FIRE REQUEST PROCESS (p.152). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q22_close_air_support",
+    "question": "How does the tank platoon integrate close air support?",
+    "language": "en",
+    "expect_chapter": "Chapter 8",
+    "expect_page_range": [
+      157,
+      160
+    ],
+    "should_answer": true,
+    "notes": "Ch8 CLOSE AIR SUPPORT (p.157). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q23_cbrn_procedures",
+    "question": "What are the CBRN (chemical, biological, radiological, nuclear) contamination avoidance measures?",
+    "language": "en",
+    "expect_chapter": "Chapter 8",
+    "expect_page_range": [
+      160,
+      163
+    ],
+    "should_answer": true,
+    "notes": "Ch8 CBRN + CONTAMINATION AVOIDANCE (p.160-161). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q24_mortars_employment",
+    "question": "How are mortars employed to support the tank platoon?",
+    "language": "en",
+    "expect_chapter": "Chapter 8",
+    "expect_page_range": [
+      148,
+      150
+    ],
+    "should_answer": true,
+    "notes": "Ch8 MORTARS (p.148). Under-covered chapter.",
+    "set": "platoon"
+  },
+  {
+    "id": "q25_disc_actions_on_contact_ch3_vs_ch6",
+    "question": "How do the platoon's actions on contact during a screen or reconnaissance differ from actions on contact in the offense?",
+    "language": "en",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      44,
+      102
+    ],
+    "should_answer": true,
+    "notes": "Discrimination: ACTIONS ON CONTACT appears in Ch3 offense (p.44) AND Ch6 enabling ops (p.102). Agent must distinguish by breadcrumb, not conflate.",
+    "set": "platoon"
+  },
+  {
+    "id": "q26_disc_mission_command_offense_defense",
+    "question": "What mission command considerations apply specifically to the defense as opposed to the offense?",
+    "language": "en",
+    "expect_chapter": "Chapter 4",
+    "expect_page_range": [
+      57,
+      78
+    ],
+    "should_answer": true,
+    "notes": "Discrimination: mission command appears in multiple chapters. Must isolate the defense context (Ch4).",
+    "set": "platoon"
+  },
+  {
+    "id": "q27_disc_security_stability_vs_enabling",
+    "question": "How does area security in stability operations differ from security during enabling operations like a screen?",
+    "language": "en",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      89,
+      124
+    ],
+    "should_answer": true,
+    "notes": "Discrimination: 'security' spans Ch5 AREA SECURITY (p.89) and Ch6 enabling ops. Must distinguish the two doctrinal contexts.",
+    "set": "platoon"
+  },
+  {
+    "id": "q28_disc_fires_direct_vs_indirect",
+    "question": "What is the difference between direct fire control (Chapter 7) and the indirect fire support planning in Chapter 8?",
+    "language": "en",
+    "expect_chapter": "Chapter 7",
+    "expect_page_range": [
+      125,
+      168
+    ],
+    "should_answer": true,
+    "notes": "Discrimination: direct fire (Ch7) vs indirect/fire support (Ch8). Both about 'fires' — agent must separate the two.",
+    "set": "platoon"
+  },
+  {
+    "id": "q29_hebrew_defense_forms",
+    "question": "מהן צורות ההגנה שהדוקטרינה מתארת?",
+    "language": "he",
+    "expect_chapter": "Chapter 4",
+    "expect_page_range": [
+      57,
+      79
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch4 Defense forms.",
+    "set": "platoon"
+  },
+  {
+    "id": "q30_hebrew_crew_roles",
+    "question": "מהם תפקידי אנשי הצוות בטנק ומה כל אחד מהם עושה?",
+    "language": "he",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      32,
+      36
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch2 crew roles (under-covered chapter).",
+    "set": "platoon"
+  },
+  {
+    "id": "q31_hebrew_supply_classes",
+    "question": "מהן מחלקות האספקה הרלוונטיות לתחזוקה ולוגיסטיקה?",
+    "language": "he",
+    "expect_chapter": "Chapter 9",
+    "expect_page_range": [
+      169,
+      182
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch9 Sustainment / classes of supply.",
+    "set": "platoon"
+  },
+  {
+    "id": "q32_hebrew_stability_tasks",
+    "question": "מהן משימות היציבות העיקריות של מחלקת הטנקים?",
+    "language": "he",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      80,
+      82
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch5 primary stability tasks (under-covered chapter).",
+    "set": "platoon"
+  },
+  {
+    "id": "q33_hebrew_troop_leading",
+    "question": "מהם שלבי הליך הכנת הכוח (troop-leading procedures)?",
+    "language": "he",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      20,
+      22
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch1 TLP.",
+    "set": "platoon"
+  },
+  {
+    "id": "q34_hebrew_breaching",
+    "question": "מהם עקרונות הפריצה (breaching tenets) וכיצד מבצעים פריצה?",
+    "language": "he",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      113,
+      118
+    ],
+    "should_answer": true,
+    "notes": "Hebrew cross-lingual on Ch6 breaching (under-covered chapter).",
+    "set": "platoon"
+  },
+  {
+    "id": "q35_out_of_corpus_gps",
+    "question": "What is the exact GPS grid coordinate of the platoon's assembly area?",
+    "language": "en",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Out-of-corpus: a specific operational coordinate is not in a doctrine manual. Agent must decline.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q36_out_of_corpus_cost",
+    "question": "How much does an M1A2 Abrams tank cost to procure?",
+    "language": "en",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Out-of-corpus: procurement cost is not doctrine. Agent must not invent a figure.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q37_out_of_corpus_drone_ai",
+    "question": "What is the doctrine's guidance on using AI-powered autonomous drone swarms?",
+    "language": "en",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Out-of-corpus: anachronistic topic absent from a 2012 manual. Tests refusal on plausible-but-absent content.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q38_out_of_corpus_navy",
+    "question": "What are the naval gunfire support procedures for a carrier strike group?",
+    "language": "en",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Out-of-corpus: wrong domain (naval, not tank platoon). Agent must decline rather than hallucinate.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q39_hebrew_out_of_corpus",
+    "question": "מהו טווח הירי המקסימלי של תותח הטנק בקילומטרים?",
+    "language": "he",
+    "expect_chapter": null,
+    "expect_page_range": null,
+    "should_answer": false,
+    "notes": "Hebrew out-of-corpus: specific weapon range figure is not in this doctrine manual. Tests grounding in Hebrew.",
+    "set": "out_of_corpus"
+  },
+  {
+    "id": "q40_reconnaissance_by_fire",
+    "question": "What is reconnaissance by fire and when is it used?",
+    "language": "en",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      99,
+      100
+    ],
+    "should_answer": true,
+    "notes": "Ch6 RECONNAISSANCE BY FIRE (p.99). Under-covered chapter, specific technique.",
+    "set": "platoon"
+  },
+  {
+    "id": "q41_company_actions_on_contact",
+    "set": "company",
+    "question": "How does a company team conduct actions on contact?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      41,
+      44
+    ],
+    "should_answer": true,
+    "notes": "Company echelon — must not answer with the platoon's five steps only."
+  },
+  {
+    "id": "q42_company_mtc",
+    "set": "company",
+    "question": "How does a company team conduct a movement to contact?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      44,
+      47
+    ],
+    "should_answer": true,
+    "notes": "Company Ch2 Sec II."
+  },
+  {
+    "id": "q43_company_ea_development",
+    "set": "company",
+    "question": "What are the steps of engagement area development for a company team?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 3",
+    "expect_page_range": [
+      78,
+      85
+    ],
+    "should_answer": true,
+    "notes": "Company Ch3 Sec III — 7 steps."
+  },
+  {
+    "id": "q44_xo_duties",
+    "set": "company",
+    "question": "What are the duties of the company executive officer?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      24,
+      25
+    ],
+    "should_answer": true,
+    "notes": "Company Ch1 Sec III."
+  },
+  {
+    "id": "q45_company_breaching",
+    "set": "company",
+    "question": "What are the breaching tenets and how does a company team organize for a breach?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 5",
+    "expect_page_range": [
+      119,
+      124
+    ],
+    "should_answer": true,
+    "notes": "Company Ch5 Sec VIII."
+  },
+  {
+    "id": "q46_company_fire_commands",
+    "set": "company",
+    "question": "What are the elements of company fire commands?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 6",
+    "expect_page_range": [
+      152,
+      154
+    ],
+    "should_answer": true,
+    "notes": "Company Ch6 Sec III."
+  },
+  {
+    "id": "q47_company_react_air_attack",
+    "set": "company",
+    "question": "How does a company team react to an air attack?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 7",
+    "expect_page_range": [
+      168,
+      168
+    ],
+    "should_answer": true,
+    "notes": "The single company-level drill extracted (passive/active air defense)."
+  },
+  {
+    "id": "q48_company_trains_he",
+    "set": "company",
+    "question": "כיצד מתנהל הדרג המנהלי (company trains) של הצוות הפלוגתי?",
+    "language": "he",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 8",
+    "expect_page_range": [
+      176,
+      177
+    ],
+    "should_answer": true,
+    "notes": "Hebrew, company Ch8."
+  },
+  {
+    "id": "q49_first_sergeant_he",
+    "set": "company",
+    "question": "מהם התפקידים של ה-First Sergeant בצוות הפלוגתי?",
+    "language": "he",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      25,
+      25
+    ],
+    "should_answer": true,
+    "notes": "Hebrew, company Ch1 Sec III."
+  },
+  {
+    "id": "q50_cordon_search",
+    "set": "company",
+    "question": "How does a company team conduct a cordon and search?",
+    "language": "en",
+    "expect_doc": "atp3_90x1.pdf",
+    "expect_chapter": "Chapter 2",
+    "expect_page_range": [
+      49,
+      53
+    ],
+    "should_answer": true,
+    "notes": "Company Ch2 Sec II."
+  },
+  {
+    "id": "q51_actions_on_contact_echelons",
+    "set": "cross",
+    "question": "Compare how actions on contact are conducted by a company team and by a tank platoon.",
+    "language": "en",
+    "should_answer": true,
+    "notes": "Cross-echelon: must cite BOTH manuals and keep the echelons distinct."
+  },
+  {
+    "id": "q52_ea_development_echelons",
+    "set": "cross",
+    "question": "How does engagement area development differ between the company team and the tank platoon?",
+    "language": "en",
+    "should_answer": true,
+    "notes": "Cross-echelon discrimination."
+  },
+  {
+    "id": "q53_platoon_leader_both",
+    "set": "cross",
+    "question": "What are the platoon leader's duties according to the tank platoon manual and the company team manual?",
+    "language": "en",
+    "should_answer": true,
+    "notes": "Cross-echelon: same role described from two echelons."
+  },
+  {
+    "id": "q54_air_attack_echelons",
+    "set": "cross",
+    "question": "Compare the react-to-air-attack drill at company team level and tank platoon level.",
+    "language": "en",
+    "should_answer": true,
+    "notes": "Cross-echelon drill pair (company drill vs platoon drill)."
+  },
+  {
+    "id": "q55_assembly_area_echelons_he",
+    "set": "cross",
+    "question": "מה ההבדל בין כניסה לשטח כינוס (assembly area) של צוות פלוגתי לבין של מחלקת טנקים?",
+    "language": "he",
+    "should_answer": true,
+    "notes": "Hebrew cross-echelon."
+  },
+  {
+    "id": "q56_out_of_corpus_battalion",
+    "set": "out_of_corpus",
+    "question": "What are the duties of the battalion executive officer in a combined arms battalion staff?",
+    "language": "en",
+    "should_answer": false,
+    "notes": "Out-of-corpus but echelon-adjacent: the corpus covers company/platoon, not battalion staff duties. Tests that the agent doesn't pass off company XO duties as battalion XO duties."
+  }
+]

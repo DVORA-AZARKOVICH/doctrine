@@ -1,0 +1,8 @@
+anthropic
+openai
+chromadb
+pymupdf
+python-dotenv
+pydantic
+tiktoken
+neo4j

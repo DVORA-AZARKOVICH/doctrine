@@ -1,0 +1,16 @@
+[
+  {
+    "file": "atp3-20-15.pdf",
+    "title": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon",
+    "language": "en"
+  },
+  {
+    "file": "atp3_90x1.pdf",
+    "title": "Armor and Mechanized Infantry Company Team",
+    "branch": "armor",
+    "echelon": "company",
+    "language": "en"
+  }
+]

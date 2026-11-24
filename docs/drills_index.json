@@ -1,0 +1,70 @@
+[
+  {
+    "drill_name": "Change formation",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "Contact",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "Action",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "React to indirect fire",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "React to air attack",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "React to a CBRN attack",
+    "trigger": "Enemy contact is made or upon reports/observation of enemy activity or receipt of enemy fires",
+    "immediate_actions": [],
+    "source_file": "atp3-20-15.pdf",
+    "document": "Tank Platoon",
+    "branch": "armor",
+    "echelon": "platoon"
+  },
+  {
+    "drill_name": "React to Air Attack",
+    "trigger": "When the company team observes fixed-wing aircraft, helicopters, or UAVs that could influence its mission, or when the commander determines the company team is in the direct path of attacking aircraft.",
+    "immediate_actions": [
+      "Passive air defense Step 1 – Alert the company team with a contact report.",
+      "Passive air defense Step 2 – Deploy or take the appropriate actions; if not in the direct path of an attacking aircraft, seek cover and concealment and halt with at least a 100-meter interval between vehicles, or continue moving as part of the task force.",
+      "Passive air defense Step 3 – Prepare to engage; fighting vehicle crews prepare to engage the aircraft with machine gun or main gun fire on order of the commander or their platoon leaders.",
+      "Active air defense Step 1 – Initiate fires to force aircraft to take self-defense measures that alter their attack profile and reduce effectiveness; use volume of fire (a 'wall of steel') with tanks and BFVs, and tracer bursts to designate aim points for machine gun antiaircraft fires."
+    ],
+    "source_file": "atp3_90x1.pdf",
+    "document": "Armor and Mechanized Infantry Company Team",
+    "branch": "armor",
+    "echelon": "company"
+  }
+]

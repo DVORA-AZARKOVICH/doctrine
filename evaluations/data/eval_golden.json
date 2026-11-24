@@ -1,0 +1,2296 @@
+[
+  {
+    "id": "g1_actions_on_contact",
+    "question": "What are the five steps of actions on contact?",
+    "language": "en",
+    "gold_pages": [
+      44,
+      45,
+      46
+    ],
+    "notes": "Ch3 Sec V — the five-step process spans p.44-46.",
+    "split": "dev"
+  },
+  {
+    "id": "g2_battle_drills_list",
+    "question": "What battle drills does a tank platoon have?",
+    "language": "en",
+    "gold_pages": [
+      47
+    ],
+    "notes": "The explicit drill list is on p.47.",
+    "split": "dev"
+  },
+  {
+    "id": "g3_forms_of_contact",
+    "question": "What are the forms of contact?",
+    "language": "en",
+    "gold_pages": [
+      43,
+      44
+    ],
+    "notes": "Ambiguous-in-isolation chunk — the case contextual RAG should help most.",
+    "split": "dev"
+  },
+  {
+    "id": "g4_offensive_tasks",
+    "question": "What offensive tasks can a tank platoon conduct?",
+    "language": "en",
+    "gold_pages": [
+      38,
+      39,
+      40
+    ],
+    "notes": "Ch3 Sec II OFFENSIVE TASKS.",
+    "split": "dev"
+  },
+  {
+    "id": "g5_defense_forms",
+    "question": "What are the forms of the defense?",
+    "language": "en",
+    "gold_pages": [
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "notes": "Ch4 Defense fundamentals.",
+    "split": "dev"
+  },
+  {
+    "id": "g6_troop_leading",
+    "question": "What are the troop-leading procedures?",
+    "language": "en",
+    "gold_pages": [
+      20,
+      21,
+      22
+    ],
+    "notes": "Ch1 Sec V TLP.",
+    "split": "dev"
+  },
+  {
+    "id": "g7_sustainment_supply",
+    "question": "What are the classes of supply and resupply methods?",
+    "language": "en",
+    "gold_pages": [
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182
+    ],
+    "notes": "Ch9 Sustainment (whole chapter is relevant).",
+    "split": "dev"
+  },
+  {
+    "id": "g8_direct_fire_control",
+    "question": "How does the platoon plan and control direct fires?",
+    "language": "en",
+    "gold_pages": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "notes": "Ch7 Direct Fire Planning and Control.",
+    "split": "dev"
+  },
+  {
+    "id": "g9_hebrew_actions_on_contact",
+    "question": "מהם חמשת השלבים של פעולות במגע עם האויב?",
+    "language": "he",
+    "gold_pages": [
+      44,
+      45,
+      46
+    ],
+    "notes": "Cross-lingual: Hebrew query, English source. Contextual should help retrieval.",
+    "split": "dev"
+  },
+  {
+    "id": "g10_hebrew_platoon_mission",
+    "question": "מהי המשימה הבסיסית של מחלקת הטנקים?",
+    "language": "he",
+    "gold_pages": [
+      11,
+      27,
+      28
+    ],
+    "notes": "Cross-lingual: 'close with and destroy the enemy' (Ch1 p.11 + Ch2 role p.27-28).",
+    "split": "dev"
+  },
+  {
+    "id": "g11_crew_roles",
+    "question": "What are the crew duty positions on a tank and what does each do?",
+    "language": "en",
+    "gold_pages": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "notes": "Ch2 DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL (p.31-36). Under-covered chapter.",
+    "split": "dev"
+  },
+  {
+    "id": "g12_armor_company_org",
+    "question": "How is an armor company organized?",
+    "language": "en",
+    "gold_pages": [
+      28,
+      29
+    ],
+    "notes": "Ch2 ARMOR COMPANY (p.28) + TANK PLATOON (p.29).",
+    "split": "dev"
+  },
+  {
+    "id": "g13_primary_stability_tasks",
+    "question": "What are the primary stability tasks?",
+    "language": "en",
+    "gold_pages": [
+      79,
+      80,
+      81
+    ],
+    "notes": "Ch5 PRIMARY STABILITY TASKS (p.80, spans surrounding pages).",
+    "split": "dev"
+  },
+  {
+    "id": "g14_establish_checkpoint",
+    "question": "How does a tank platoon establish and operate a checkpoint?",
+    "language": "en",
+    "gold_pages": [
+      87
+    ],
+    "notes": "Ch5 ESTABLISH A CHECKPOINT (p.87).",
+    "split": "dev"
+  },
+  {
+    "id": "g15_convoy_escort",
+    "question": "What does the platoon do to conduct a convoy escort?",
+    "language": "en",
+    "gold_pages": [
+      88
+    ],
+    "notes": "Ch5 CONDUCT CONVOY ESCORT (p.88).",
+    "split": "dev"
+  },
+  {
+    "id": "g16_observation_posts",
+    "question": "What are observation posts and how does the platoon employ them?",
+    "language": "en",
+    "gold_pages": [
+      95,
+      96
+    ],
+    "notes": "Ch6 OBSERVATION POSTS (p.95-96).",
+    "split": "dev"
+  },
+  {
+    "id": "g17_breaching",
+    "question": "What are the breaching tenets and how is a breach conducted?",
+    "language": "en",
+    "gold_pages": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "notes": "Ch6 BREACHING TENETS + CONDUCTING THE BREACH (p.113-119).",
+    "split": "dev"
+  },
+  {
+    "id": "g18_tactical_road_march",
+    "question": "How does a tank platoon conduct a tactical road march?",
+    "language": "en",
+    "gold_pages": [
+      120,
+      121,
+      122,
+      123,
+      124
+    ],
+    "notes": "Ch6 TACTICAL ROAD MARCH (p.120-124).",
+    "split": "dev"
+  },
+  {
+    "id": "g19_fire_request",
+    "question": "What is the fire request process for calling for indirect fire support?",
+    "language": "en",
+    "gold_pages": [
+      152,
+      153
+    ],
+    "notes": "Ch8 FIRE REQUEST PROCESS (p.152) + fire direction (p.153).",
+    "split": "dev"
+  },
+  {
+    "id": "g20_close_air_support",
+    "question": "How does the tank platoon integrate close air support?",
+    "language": "en",
+    "gold_pages": [
+      157,
+      158
+    ],
+    "notes": "Ch8 CLOSE AIR SUPPORT (p.157-158).",
+    "split": "dev"
+  },
+  {
+    "id": "g21_cbrn",
+    "question": "What are the CBRN contamination avoidance measures?",
+    "language": "en",
+    "gold_pages": [
+      160,
+      161
+    ],
+    "notes": "Ch8 CBRN (p.160) + CONTAMINATION AVOIDANCE (p.161).",
+    "split": "dev"
+  },
+  {
+    "id": "g22_mortars",
+    "question": "How are mortars employed to support the tank platoon?",
+    "language": "en",
+    "gold_pages": [
+      148,
+      149
+    ],
+    "notes": "Ch8 MORTARS (p.148-149).",
+    "split": "dev"
+  },
+  {
+    "id": "g23_reconnaissance_by_fire",
+    "question": "What is reconnaissance by fire and when is it used?",
+    "language": "en",
+    "gold_pages": [
+      99
+    ],
+    "notes": "Ch6 RECONNAISSANCE BY FIRE (p.99).",
+    "split": "dev"
+  },
+  {
+    "id": "g24_disc_actions_on_contact_ch6",
+    "question": "How do the platoon's actions on contact during a screen or reconnaissance differ from actions on contact in the offense?",
+    "language": "en",
+    "gold_pages": [
+      44,
+      45,
+      46,
+      102,
+      103
+    ],
+    "notes": "Discrimination: actions on contact in Ch3 offense (p.44-46) AND Ch6 enabling ops (p.102-103). Must surface both contexts.",
+    "split": "dev"
+  },
+  {
+    "id": "g25_disc_mission_command_defense",
+    "question": "What mission command considerations apply specifically to the defense?",
+    "language": "en",
+    "gold_pages": [
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "notes": "Discrimination: mission command in the defense context (Ch4).",
+    "split": "dev"
+  },
+  {
+    "id": "g26_disc_area_security_stability",
+    "question": "How does area security in stability operations work?",
+    "language": "en",
+    "gold_pages": [
+      89
+    ],
+    "notes": "Discrimination: AREA SECURITY in Ch5 stability (p.89), distinct from enabling-ops security.",
+    "split": "dev"
+  },
+  {
+    "id": "g27_disc_indirect_fire_ch8",
+    "question": "How does the platoon plan and request indirect fire support?",
+    "language": "en",
+    "gold_pages": [
+      150,
+      151,
+      152,
+      153,
+      156
+    ],
+    "notes": "Discrimination: indirect/fire-support planning (Ch8), distinct from direct fire control (Ch7).",
+    "split": "dev"
+  },
+  {
+    "id": "g28_hebrew_defense_forms",
+    "question": "מהן צורות ההגנה שהדוקטרינה מתארת?",
+    "language": "he",
+    "gold_pages": [
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "notes": "Hebrew cross-lingual on Ch4 Defense forms.",
+    "split": "dev"
+  },
+  {
+    "id": "g29_hebrew_crew_roles",
+    "question": "מהם תפקידי אנשי הצוות בטנק ומה כל אחד מהם עושה?",
+    "language": "he",
+    "gold_pages": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ],
+    "notes": "Hebrew cross-lingual on Ch2 crew roles.",
+    "split": "dev"
+  },
+  {
+    "id": "g30_hebrew_supply_classes",
+    "question": "מהן מחלקות האספקה הרלוונטיות לתחזוקה ולוגיסטיקה?",
+    "language": "he",
+    "gold_pages": [
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182
+    ],
+    "notes": "Hebrew cross-lingual on Ch9 Sustainment.",
+    "split": "dev"
+  },
+  {
+    "id": "g31_hebrew_stability_tasks",
+    "question": "מהן משימות היציבות העיקריות של מחלקת הטנקים?",
+    "language": "he",
+    "gold_pages": [
+      79,
+      80,
+      81
+    ],
+    "notes": "Hebrew cross-lingual on Ch5 primary stability tasks.",
+    "split": "dev"
+  },
+  {
+    "id": "g32_hebrew_troop_leading",
+    "question": "מהם שלבי הליך הכנת הכוח (troop-leading procedures)?",
+    "language": "he",
+    "gold_pages": [
+      20,
+      21,
+      22
+    ],
+    "notes": "Hebrew cross-lingual on Ch1 TLP.",
+    "split": "dev"
+  },
+  {
+    "id": "g33_hebrew_breaching",
+    "question": "מהם עקרונות הפריצה וכיצד מבצעים פריצה?",
+    "language": "he",
+    "gold_pages": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "notes": "Hebrew cross-lingual on Ch6 breaching.",
+    "split": "dev"
+  },
+  {
+    "id": "g34_direct_vs_indirect_fire",
+    "question": "What is the difference between direct fire control and indirect fire support planning?",
+    "language": "en",
+    "gold_pages": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      150,
+      151,
+      152,
+      153
+    ],
+    "notes": "Discrimination across Ch7 (direct fire p.125-131) and Ch8 (indirect fire support p.150-153).",
+    "split": "dev"
+  },
+  {
+    "id": "c1_company_task_org",
+    "set": "company",
+    "question": "How is an armor and mechanized infantry company team task organized?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "notes": "Ch1 Sec I Task Organization, 1-1..1-4.",
+    "split": "dev"
+  },
+  {
+    "id": "c2_xo_duties",
+    "set": "company",
+    "question": "What are the duties of the company executive officer?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      24,
+      25
+    ],
+    "notes": "Ch1 Sec III Executive Officer, 1-14..1-15.",
+    "split": "dev"
+  },
+  {
+    "id": "c3_company_cp",
+    "set": "company",
+    "question": "What is the company command post and how is it organized?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      19,
+      20
+    ],
+    "notes": "Ch1 Sec II Company Command Post, 1-9..1-10.",
+    "split": "dev"
+  },
+  {
+    "id": "c4_company_actions_on_contact",
+    "set": "company",
+    "question": "How does a company team conduct actions on contact?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      41,
+      42,
+      43,
+      44
+    ],
+    "notes": "Ch2 Sec I Actions on Contact, 2-13..2-16. Platoon manual has its own five steps (p.44-46) — echelon discrimination.",
+    "split": "dev"
+  },
+  {
+    "id": "c5_company_mtc",
+    "set": "company",
+    "question": "How does a company team conduct a movement to contact?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      44,
+      45,
+      46,
+      47
+    ],
+    "notes": "Ch2 Sec II Conduct Movement to Contact, 2-16..2-19.",
+    "split": "dev"
+  },
+  {
+    "id": "c6_cordon_search",
+    "set": "company",
+    "question": "How does a company team conduct a cordon and search?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "notes": "Ch2 Sec II Cordon and Search, 2-21..2-25.",
+    "split": "dev"
+  },
+  {
+    "id": "c7_attack_control_measures",
+    "set": "company",
+    "question": "What control measures are used for a company team attack?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      55,
+      56,
+      57
+    ],
+    "notes": "Ch2 Sec III Control Measures for an Attack, 2-27..2-29.",
+    "split": "dev"
+  },
+  {
+    "id": "c8_company_defensive_tasks",
+    "set": "company",
+    "question": "What defensive tasks can a company team conduct?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      66,
+      67,
+      68,
+      69
+    ],
+    "notes": "Ch3 Sec I Defensive Tasks, 3-2..3-5.",
+    "split": "dev"
+  },
+  {
+    "id": "c9_company_ea_development",
+    "set": "company",
+    "question": "What are the steps of engagement area development for a company team?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "notes": "Ch3 Sec III, 3-14..3-21 (8 pages > k=5, recall capped).",
+    "split": "dev"
+  },
+  {
+    "id": "c11_stability_tasks",
+    "set": "company",
+    "question": "What are the primary stability tasks of the company team?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      89,
+      90,
+      91,
+      92
+    ],
+    "notes": "Ch4 Sec III Stability Tasks, 4-3..4-6.",
+    "split": "dev"
+  },
+  {
+    "id": "c12_security_fundamentals",
+    "set": "company",
+    "question": "What are the fundamentals of security operations?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      98,
+      99,
+      100,
+      101,
+      102
+    ],
+    "notes": "Ch5 Sec I Fundamentals of Security Operations, 5-2..5-6.",
+    "split": "dev"
+  },
+  {
+    "id": "c13_forms_of_recon_he",
+    "set": "company",
+    "question": "מהן צורות הסיור (forms of reconnaissance) של הצוות הפלוגתי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      103,
+      104
+    ],
+    "notes": "Ch5 Sec II Forms of Reconnaissance, 5-7..5-8.",
+    "split": "dev"
+  },
+  {
+    "id": "c14_linkup_he",
+    "set": "company",
+    "question": "מהן שתי שיטות ה-linkup ומהם שלבי ה-linkup בצוות הפלוגתי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      113,
+      114
+    ],
+    "notes": "Ch5 Sec VI Linkup, 5-17..5-18.",
+    "split": "dev"
+  },
+  {
+    "id": "c15_passage_of_lines",
+    "set": "company",
+    "question": "How does a company team conduct a forward and rearward passage of lines?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      108,
+      109,
+      110,
+      111
+    ],
+    "notes": "Ch5 Sec IV, 5-12..5-15.",
+    "split": "dev"
+  },
+  {
+    "id": "c16_company_breaching_tenets",
+    "set": "company",
+    "question": "What are the breaching tenets for a company team?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      119,
+      120,
+      121,
+      122
+    ],
+    "notes": "Ch5 Sec VIII Breaching Tenets, 5-23..5-26.",
+    "split": "dev"
+  },
+  {
+    "id": "c17_df_control_principles",
+    "set": "company",
+    "question": "What are the principles of direct fire control at company level?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      139,
+      140
+    ],
+    "notes": "Ch6 Sec I Principles of Direct Fire Control, 6-5..6-6.",
+    "split": "dev"
+  },
+  {
+    "id": "c18_company_fire_commands",
+    "set": "company",
+    "question": "What are the elements of company fire commands?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      152,
+      153,
+      154
+    ],
+    "notes": "Ch6 Sec III Company Fire Commands, 6-18 to end of Ch6.",
+    "split": "dev"
+  },
+  {
+    "id": "c19_company_trains",
+    "set": "company",
+    "question": "How are company trains operations conducted?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      176,
+      177
+    ],
+    "notes": "Ch8 Sec I Company Trains Operations, 8-2..8-3.",
+    "split": "dev"
+  },
+  {
+    "id": "c20_patrol_types",
+    "set": "company",
+    "question": "What types of patrols can a company team conduct?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      111,
+      112
+    ],
+    "notes": "Ch5 Sec V Types of Patrols, 5-15..5-16.",
+    "split": "dev"
+  },
+  {
+    "id": "c21_first_sergeant_he",
+    "set": "company",
+    "question": "מהם התפקידים של ה-First Sergeant בצוות הפלוגתי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      25
+    ],
+    "notes": "Ch1 Sec III First Sergeant, 1-15 (single page).",
+    "split": "dev"
+  },
+  {
+    "id": "c22_assembly_area",
+    "set": "company",
+    "question": "How does a company team quartering party prepare and occupy an assembly area?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      114,
+      115
+    ],
+    "notes": "Ch5 Sec VII Quartering Party + Occupation, 5-18..5-19.",
+    "split": "dev"
+  },
+  {
+    "id": "x1_actions_on_contact_echelons",
+    "set": "cross",
+    "question": "Compare how actions on contact are conducted by a company team and by a tank platoon.",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          41,
+          42,
+          43,
+          44
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          44,
+          45,
+          46
+        ]
+      }
+    ],
+    "notes": "Same operation, two echelons — must surface BOTH manuals without conflating.",
+    "split": "dev"
+  },
+  {
+    "id": "x2_ea_development_echelons",
+    "set": "cross",
+    "question": "How does engagement area development differ between the company team and the tank platoon?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          67,
+          68,
+          69
+        ]
+      }
+    ],
+    "notes": "11 gold pages total > k=5 — recall capped; MRR/coverage of both docs is the signal.",
+    "split": "dev"
+  },
+  {
+    "id": "x3_platoon_leader_both_manuals",
+    "set": "cross",
+    "question": "What are the platoon leader's duties according to the tank platoon manual and the company team manual?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          25
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          32
+        ]
+      }
+    ],
+    "notes": "Company 1-15 Platoon Leader + platoon Ch2 Sec IV.",
+    "split": "dev"
+  },
+  {
+    "id": "x4_fire_commands_echelons",
+    "set": "cross",
+    "question": "Compare fire commands at the company team level and the tank platoon level.",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          152,
+          153,
+          154
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          137
+        ]
+      }
+    ],
+    "notes": "Company fire commands 6-18 + platoon FIRE COMMANDS p.137.",
+    "split": "dev"
+  },
+  {
+    "id": "x5_breaching_tenets_echelons",
+    "set": "cross",
+    "question": "How are the breaching tenets applied by a company team versus a tank platoon?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          119,
+          120,
+          121,
+          122
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          113,
+          114
+        ]
+      }
+    ],
+    "notes": "Both manuals have a BREACHING TENETS section.",
+    "split": "dev"
+  },
+  {
+    "id": "x6_assembly_area_echelons_he",
+    "set": "cross",
+    "question": "מה ההבדל בין כניסה לשטח כינוס (assembly area) של צוות פלוגתי לבין של מחלקת טנקים?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          114,
+          115
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          104,
+          105,
+          106
+        ]
+      }
+    ],
+    "notes": "Company quartering party/occupation + platoon Ch6 Sec VI.",
+    "split": "dev"
+  },
+  {
+    "id": "h0_unified_land_operations",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What is the Army's overall warfighting doctrine that frames how forces seize and exploit the initiative?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      12
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION II – OVERVIEW > UNIFIED LAND OPERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h1_combat_power",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How does the manual define the total destructive, constructive and information capability a unit can apply at a given time?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      12,
+      13,
+      14
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION II – OVERVIEW > COMBAT POWER (printed-TOC span)"
+  },
+  {
+    "id": "h2_command",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What authority does a leader exercise over subordinates by virtue of rank or assignment?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      14,
+      15
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION III – MISSION COMMAND > COMMAND (printed-TOC span)"
+  },
+  {
+    "id": "h3_control",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How are forces regulated to accomplish the mission according to the commander's intent?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      15,
+      16
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION III – MISSION COMMAND > CONTROL (printed-TOC span)"
+  },
+  {
+    "id": "h4_command_relationships",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "מי נמצא בשרשרת הפיקוד בתוך מחלקת הטנקים ומה יחסי הכפיפות ביניהם?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      16
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION IV – COMMAND AND SUPPORT RELATIONSHIPS > COMMAND RELATIONSHIPS (printed-TOC span)"
+  },
+  {
+    "id": "h5_support_relationships",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What kinds of support relationships exist when placing one unit under another's command is inappropriate?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      17
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION IV – COMMAND AND SUPPORT RELATIONSHIPS > SUPPORT RELATIONSHIPS (printed-TOC span)"
+  },
+  {
+    "id": "h6_operational_variables",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What broad military and nonmilitary aspects of the environment are analyzed to visualize an operation?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      17
+    ],
+    "notes": "Chapter 1: Tactical Fundamentals > SECTION V – PLANNING CONSIDERATIONS > OPERATIONAL VARIABLES (printed-TOC span)"
+  },
+  {
+    "id": "h7_movement_and_maneuver",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How does the platoon leader build the maneuver plan for an attack so that it fits the company's scheme?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      41
+    ],
+    "notes": "Chapter 3: Offense > SECTION III – PLAN > MOVEMENT AND MANEUVER (printed-TOC span)"
+  },
+  {
+    "id": "h8_intelligence",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What is the platoon leader's role in analyzing the enemy when planning an attack?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      41,
+      42
+    ],
+    "notes": "Chapter 3: Offense > SECTION III – PLAN > INTELLIGENCE (printed-TOC span)"
+  },
+  {
+    "id": "h9_fires",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What indirect fire responsibilities does the platoon leader have when planning an attack?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      42
+    ],
+    "notes": "Chapter 3: Offense > SECTION III – PLAN > FIRES (printed-TOC span)"
+  },
+  {
+    "id": "h10_sustainment",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How should ammunition and fuel needs be anticipated when planning offensive operations?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      42
+    ],
+    "notes": "Chapter 3: Offense > SECTION III – PLAN > SUSTAINMENT (printed-TOC span)"
+  },
+  {
+    "id": "h11_protection",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "Why is safeguarding friendly assets hard during the rapid tempo of an attack?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      42
+    ],
+    "notes": "Chapter 3: Offense > SECTION III – PLAN > PROTECTION (printed-TOC span)"
+  },
+  {
+    "id": "h12_movement_and_maneuver",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How does the platoon move into and occupy its positions after the leader's reconnaissance in the defense?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      62
+    ],
+    "notes": "Chapter 4: Defense > SECTION III – PLAN > MOVEMENT AND MANEUVER (printed-TOC span)"
+  },
+  {
+    "id": "h13_intelligence",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "כיצד מחלקת הטנקים משיגה התרעה מוקדמת על תנועת האויב בזמן הכנת ההגנה?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      63
+    ],
+    "notes": "Chapter 4: Defense > SECTION III – PLAN > INTELLIGENCE (printed-TOC span)"
+  },
+  {
+    "id": "h14_fires",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How can the platoon leader add targets to the company's indirect fire plan in the defense?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      63
+    ],
+    "notes": "Chapter 4: Defense > SECTION III – PLAN > FIRES (printed-TOC span)"
+  },
+  {
+    "id": "h15_sustainment",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What work priorities and resupply considerations does the platoon leader plan for in a defense?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      64,
+      65,
+      66
+    ],
+    "notes": "Chapter 4: Defense > SECTION III – PLAN > SUSTAINMENT (printed-TOC span)"
+  },
+  {
+    "id": "h16_preparation_tasks",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What does the platoon do to reconnoiter and then occupy a battle position, hastily or deliberately?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      70,
+      71,
+      72,
+      73
+    ],
+    "notes": "Chapter 4: Defense > SECTION IV – PREPARE > PREPARATION TASKS (printed-TOC span)"
+  },
+  {
+    "id": "h17_rehearsal",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "Which tactical skills should the platoon practice before fighting a defensive battle?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      73
+    ],
+    "notes": "Chapter 4: Defense > SECTION IV – PREPARE > REHEARSAL (printed-TOC span)"
+  },
+  {
+    "id": "h18_precombat_checks_precombat_ins",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How does the platoon leader verify that Soldiers and equipment are ready before a defensive mission?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      74
+    ],
+    "notes": "Chapter 4: Defense > SECTION IV – PREPARE > PRECOMBAT CHECKS/PRECOMBAT INSPECTIONS (printed-TOC span)"
+  },
+  {
+    "id": "h19_hide_position",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "Where do the tanks wait behind their fighting positions before the enemy arrives, and why?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      74
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > HIDE POSITION (printed-TOC span)"
+  },
+  {
+    "id": "h20_occupation_of_firing_positions",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "When and how do tank commanders move forward into their primary fighting positions?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      74
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > OCCUPATION OF FIRING POSITIONS (printed-TOC span)"
+  },
+  {
+    "id": "h21_direct_fires",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What two methods does the platoon leader use to control the platoon's fires in the defense?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      75
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > DIRECT FIRES (printed-TOC span)"
+  },
+  {
+    "id": "h22_movement_considerations",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "When should a tank commander move between hull-down and turret-down positions during the defense?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      75
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > MOVEMENT CONSIDERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h23_displacement",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "באילו שיטות המחלקה עוברת לעמדת קרב עוקבת כשהאויב עדיף מספרית?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      76,
+      77
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > DISPLACEMENT (printed-TOC span)"
+  },
+  {
+    "id": "h24_reserve_force",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What missions can the platoon execute when it is held back for counterattacks in the company's operation?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      77
+    ],
+    "notes": "Chapter 4: Defense > SECTION V – EXECUTE/ASSESS > RESERVE FORCE (printed-TOC span)"
+  },
+  {
+    "id": "h25_rules_of_engagement",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "Who sets the restrictions on the use of force in stability tasks and how do they affect the platoon?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      86
+    ],
+    "notes": "Chapter 5: Stability > SECTION III – PLAN > RULES OF ENGAGEMENT (printed-TOC span)"
+  },
+  {
+    "id": "h27_respond_to_civil_disturbance",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How should the platoon prepare to control a hostile crowd or riot?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      90,
+      91
+    ],
+    "notes": "Chapter 5: Stability > SECTION V – EXECUTE/ASSESS > RESPOND TO CIVIL DISTURBANCE (printed-TOC span)"
+  },
+  {
+    "id": "h28_conduct_reserve_operations",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "אילו משימות עשויה לקבל מחלקת טנקים כשהיא מוחזקת כעתודה של הגדוד או הפלוגה?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      91,
+      92,
+      93
+    ],
+    "notes": "Chapter 5: Stability > SECTION V – EXECUTE/ASSESS > CONDUCT RESERVE OPERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h29_combat_outpost",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What is a reinforced observation post capable of limited combat, and when is it used?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      97,
+      98
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION II – SECURITY > COMBAT OUTPOST (printed-TOC span)"
+  },
+  {
+    "id": "h30_types",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What is the difference between a combat patrol and a reconnaissance patrol?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      100
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION IV – PATROLS > TYPES (printed-TOC span)"
+  },
+  {
+    "id": "h31_mission_command",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How should command be arranged between the platoon and the convoy commander during an escort?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      101
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION V – CONVOY ESCORT > MISSION COMMAND (printed-TOC span)"
+  },
+  {
+    "id": "h32_occupation_by_force",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How does the platoon occupy an assembly area when no quartering party was sent ahead?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      107
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VI – ASSEMBLY AREA > OCCUPATION BY FORCE (printed-TOC span)"
+  },
+  {
+    "id": "h33_recognition",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What information must the stationary unit and the moving unit share before they join up?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      107,
+      108
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VII – LINKUP > RECOGNITION (printed-TOC span)"
+  },
+  {
+    "id": "h35_conduct_linkup",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How do converging forces recognize each other and avoid fratricide when they meet?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      108
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VII – LINKUP > CONDUCT LINKUP (printed-TOC span)"
+  },
+  {
+    "id": "h36_coordination_and_reconnaissanc",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "What do the incoming and in-place platoon leaders exchange before one platoon replaces the other?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      109,
+      110
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VIII – RELIEF IN PLACE > COORDINATION AND RECONNAISSANCE (printed-TOC span)"
+  },
+  {
+    "id": "h37_relief_procedures",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "מה סדר הפעולות כשמחלקה אחת מחליפה מחלקה אחרת בעמדותיה?",
+    "language": "he",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      110
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VIII – RELIEF IN PLACE > RELIEF PROCEDURES (printed-TOC span)"
+  },
+  {
+    "id": "h38_security_and_communications",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How is communications and operational security maintained while one platoon replaces another in position?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      110,
+      111
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION VIII – RELIEF IN PLACE > SECURITY AND COMMUNICATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h39_planning_considerations",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "Why are units vulnerable when one unit moves through another unit's positions, and how is the risk reduced?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      112
+    ],
+    "notes": "Chapter 6: Enabling Operations > SECTION IX – PASSAGE OF LINES > PLANNING CONSIDERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h40_alarms_and_signals",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How should a platoon warn its Soldiers of a chemical or biological attack?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      162,
+      163
+    ],
+    "notes": "Chapter 8: Augmenting Combat Power > SECTION IV – PROTECTION > ALARMS AND SIGNALS (printed-TOC span)"
+  },
+  {
+    "id": "h41_active_air_and_missile_defense",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "When should a tank platoon engage enemy aircraft with its own weapons?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      163,
+      164
+    ],
+    "notes": "Chapter 8: Augmenting Combat Power > SECTION IV – PROTECTION > ACTIVE AIR AND MISSILE DEFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h42_engineer_support",
+    "set": "platoon",
+    "split": "heldout",
+    "question": "How do combat engineers support mobility, countermobility and survivability work for the company team?",
+    "language": "en",
+    "gold_doc": "atp3-20-15.pdf",
+    "gold_pages": [
+      164
+    ],
+    "notes": "Chapter 8: Augmenting Combat Power > SECTION IV – PROTECTION > ENGINEER SUPPORT (printed-TOC span)"
+  },
+  {
+    "id": "h43_role_of_the_company_team_in_ot",
+    "set": "company",
+    "split": "heldout",
+    "question": "What missions can the company team perform as part of a brigade combat team?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      15
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION I – ROLE OF THE ARMOR AND MECHANIZED INFANTRY COMPANY TEAM > ROLE OF THE COMPANY TEAM IN OTHER ORGANIZATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h44_decisive_action",
+    "set": "company",
+    "split": "heldout",
+    "question": "What combination of tasks must company teams be prepared to conduct at the same time?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      15,
+      16
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION II – COMPANY TEAM OPERATIONS > DECISIVE ACTION (printed-TOC span)"
+  },
+  {
+    "id": "h45_warfighting_functions",
+    "set": "company",
+    "split": "heldout",
+    "question": "מהן פונקציות הלחימה (warfighting functions) שמפקד הצוות הפלוגתי משתמש בהן?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      16,
+      17,
+      18
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION II – COMPANY TEAM OPERATIONS > WARFIGHTING FUNCTIONS (printed-TOC span)"
+  },
+  {
+    "id": "h46_company_intelligence_support_t",
+    "set": "company",
+    "split": "heldout",
+    "question": "Why do company commanders form a small intelligence team from within the company?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      21,
+      22
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION II – COMPANY TEAM OPERATIONS > COMPANY INTELLIGENCE SUPPORT TEAM (printed-TOC span)"
+  },
+  {
+    "id": "h47_fire_support_officer",
+    "set": "company",
+    "split": "heldout",
+    "question": "Who coordinates all fires for the maneuver company and what does he do during planning?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      26
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > FIRE SUPPORT OFFICER (printed-TOC span)"
+  },
+  {
+    "id": "h48_master_gunner",
+    "set": "company",
+    "split": "heldout",
+    "question": "Who is the company team's gunnery expert and what are his duties?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      26,
+      27
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > MASTER GUNNER (printed-TOC span)"
+  },
+  {
+    "id": "h49_supply_sergeant",
+    "set": "company",
+    "split": "heldout",
+    "question": "Who requests and issues supplies for the company team and where is he usually located?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      27
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > SUPPLY SERGEANT (printed-TOC span)"
+  },
+  {
+    "id": "h50_signal_support_specialist",
+    "set": "company",
+    "split": "heldout",
+    "question": "Who maintains the company's radios and digital communications?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      27
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > SIGNAL SUPPORT SPECIALIST (printed-TOC span)"
+  },
+  {
+    "id": "h51_emergency_care_sergeant",
+    "set": "company",
+    "split": "heldout",
+    "question": "מי מטפל בחולים ובפצועים בצוות הפלוגתי ומהם שלבי הטיפול?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      27,
+      28
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > EMERGENCY CARE SERGEANT (printed-TOC span)"
+  },
+  {
+    "id": "h52_field_maintenance_team_chief",
+    "set": "company",
+    "split": "heldout",
+    "question": "Who decides whether a damaged company vehicle is repaired in place or evacuated?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      28,
+      29
+    ],
+    "notes": "Chapter 1: Organization and Capabilities > SECTION III – DUTIES AND RESPONSIBILITIES OF KEY PERSONNEL > FIELD MAINTENANCE TEAM CHIEF (printed-TOC span)"
+  },
+  {
+    "id": "h53_basics_of_the_offense",
+    "set": "company",
+    "split": "heldout",
+    "question": "Which offensive tasks can a company team conduct on its own, and which only as part of a larger force?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      30,
+      31
+    ],
+    "notes": "Chapter 2: Offense > SECTION I – CHARACTERISTICS OF THE OFFENSE > BASICS OF THE OFFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h54_consolidation",
+    "set": "company",
+    "split": "heldout",
+    "question": "What does a company team do to strengthen a newly captured position after an attack?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      63,
+      64
+    ],
+    "notes": "Chapter 2: Offense > SECTION IV – TRANSITIONS > CONSOLIDATION (printed-TOC span)"
+  },
+  {
+    "id": "h55_reorganization",
+    "set": "company",
+    "split": "heldout",
+    "question": "How does the company restore its combat effectiveness after an attack?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      64
+    ],
+    "notes": "Chapter 2: Offense > SECTION IV – TRANSITIONS > REORGANIZATION (printed-TOC span)"
+  },
+  {
+    "id": "h57_perimeter_defense",
+    "set": "company",
+    "split": "heldout",
+    "question": "How does a company defend when it must be ready to fight in all directions?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      70
+    ],
+    "notes": "Chapter 3: Defense > SECTION I – BASICS OF THE DEFENSE > PERIMETER DEFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h58_reverse-slope_defense",
+    "set": "company",
+    "split": "heldout",
+    "question": "מהם היתרונות של הגנה על המדרון האחורי של רכס לעומת המדרון הקדמי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      70,
+      71
+    ],
+    "notes": "Chapter 3: Defense > SECTION I – BASICS OF THE DEFENSE > REVERSE-SLOPE DEFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h59_common_planning_considerations",
+    "set": "company",
+    "split": "heldout",
+    "question": "What must be synchronized when planning a company team defense?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      71,
+      72,
+      73
+    ],
+    "notes": "Chapter 3: Defense > SECTION II – PLANNING CONSIDERATIONS > COMMON PLANNING CONSIDERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h60_organization_of_forces",
+    "set": "company",
+    "split": "heldout",
+    "question": "How can a defending company team organize its forces?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      73,
+      74
+    ],
+    "notes": "Chapter 3: Defense > SECTION II – PLANNING CONSIDERATIONS > ORGANIZATION OF FORCES (printed-TOC span)"
+  },
+  {
+    "id": "h61_sequence_of_defense",
+    "set": "company",
+    "split": "heldout",
+    "question": "What activities make up the sequence of a company team defense?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      74,
+      75,
+      76,
+      77
+    ],
+    "notes": "Chapter 3: Defense > SECTION II – PLANNING CONSIDERATIONS > SEQUENCE OF DEFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h62_consolidation",
+    "set": "company",
+    "split": "heldout",
+    "question": "After a defensive engagement, what actions does the company take to secure its position?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      86
+    ],
+    "notes": "Chapter 3: Defense > SECTION IV – TRANSITIONS > CONSOLIDATION (printed-TOC span)"
+  },
+  {
+    "id": "h63_reorganization",
+    "set": "company",
+    "split": "heldout",
+    "question": "What does the company do to prepare for follow-on operations after a defensive engagement?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      86
+    ],
+    "notes": "Chapter 3: Defense > SECTION IV – TRANSITIONS > REORGANIZATION (printed-TOC span)"
+  },
+  {
+    "id": "h65_phases_of_stability",
+    "set": "company",
+    "split": "heldout",
+    "question": "What are the phases of stability and what happens in the first one?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      87
+    ],
+    "notes": "Chapter 4: Stability > SECTION I – STABILITY OVERVIEW > PHASES OF STABILITY (printed-TOC span)"
+  },
+  {
+    "id": "h68_fostering_sustainability_phase",
+    "set": "company",
+    "split": "heldout",
+    "question": "When do forces shift to long-term programs that build host-nation institutions and economy?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      88
+    ],
+    "notes": "Chapter 4: Stability > SECTION I – STABILITY OVERVIEW > FOSTERING SUSTAINABILITY PHASE (printed-TOC span)"
+  },
+  {
+    "id": "h69_conflict_transformation",
+    "set": "company",
+    "split": "heldout",
+    "question": "What is the process of turning the causes of violent conflict into governmental processes?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      88
+    ],
+    "notes": "Chapter 4: Stability > SECTION II – STABILITY PRINCIPLES > CONFLICT TRANSFORMATION (printed-TOC span)"
+  },
+  {
+    "id": "h70_unity_of_effort",
+    "set": "company",
+    "split": "heldout",
+    "question": "מהם עקרונות הייצוב שהצוות הפלוגתי פועל לפיהם?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      88
+    ],
+    "notes": "Chapter 4: Stability > SECTION II – STABILITY PRINCIPLES > UNITY OF EFFORT (printed-TOC span)"
+  },
+  {
+    "id": "h73_sustainment",
+    "set": "company",
+    "split": "heldout",
+    "question": "What special logistics challenges arise for a company team in austere stability environments?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      93
+    ],
+    "notes": "Chapter 4: Stability > SECTION IV – PLANNING CONSIDERATIONS > SUSTAINMENT (printed-TOC span)"
+  },
+  {
+    "id": "h74_protection",
+    "set": "company",
+    "split": "heldout",
+    "question": "Why is force protection difficult when units interact frequently with the local population?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      94
+    ],
+    "notes": "Chapter 4: Stability > SECTION IV – PLANNING CONSIDERATIONS > PROTECTION (printed-TOC span)"
+  },
+  {
+    "id": "h75_transition_to_offense",
+    "set": "company",
+    "split": "heldout",
+    "question": "How should a company prepare to switch from stability tasks back to offense or defense?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      95
+    ],
+    "notes": "Chapter 4: Stability > SECTION V – TRANSITIONS > TRANSITION TO OFFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h77_transfer_of_authority",
+    "set": "company",
+    "split": "heldout",
+    "question": "What is a transfer of authority and how does it differ from a normal relief?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      95
+    ],
+    "notes": "Chapter 4: Stability > SECTION V – TRANSITIONS > TRANSFER OF AUTHORITY (printed-TOC span)"
+  },
+  {
+    "id": "h78_transition_to_civilian_hn_secu",
+    "set": "company",
+    "split": "heldout",
+    "question": "How is security handed over to host-nation forces during long-term security force assistance?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      95,
+      96,
+      97
+    ],
+    "notes": "Chapter 4: Stability > SECTION V – TRANSITIONS > TRANSITION TO CIVILIAN/HN SECURITY FORCE CONTROL (printed-TOC span)"
+  },
+  {
+    "id": "h79_planning_considerations",
+    "set": "company",
+    "split": "heldout",
+    "question": "What does the company commander specify when planning a reconnaissance?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      105
+    ],
+    "notes": "Chapter 5: Enabling Tasks and Activities > SECTION II – RECONNAISSANCE > PLANNING CONSIDERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h80_planning",
+    "set": "company",
+    "split": "heldout",
+    "question": "How do the relieving and relieved company commanders plan and coordinate a relief in place?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      106,
+      107
+    ],
+    "notes": "Chapter 5: Enabling Tasks and Activities > SECTION III – RELIEF IN PLACE > PLANNING (printed-TOC span)"
+  },
+  {
+    "id": "h82_actions_in_assembly_area",
+    "set": "company",
+    "split": "heldout",
+    "question": "What security measures does a company take while it occupies an assembly area?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      116,
+      117,
+      118
+    ],
+    "notes": "Chapter 5: Enabling Tasks and Activities > SECTION VII – ASSEMBLY AREAS > ACTIONS IN ASSEMBLY AREA (printed-TOC span)"
+  },
+  {
+    "id": "h83_attachments",
+    "set": "company",
+    "split": "heldout",
+    "question": "What attachments support a company team breach, and what can combat engineers do?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      130,
+      131
+    ],
+    "notes": "Chapter 5: Enabling Tasks and Activities > SECTION VIII – BREACHING OPERATIONS > ATTACHMENTS (printed-TOC span)"
+  },
+  {
+    "id": "h85_fire_control_process",
+    "set": "company",
+    "split": "heldout",
+    "question": "What steps does the company commander follow to control direct fires?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      135,
+      136,
+      137,
+      138
+    ],
+    "notes": "Chapter 6: Direct Fire Planning and Control > SECTION I – FIRE CONTROL TECHNIQUES > FIRE CONTROL PROCESS (printed-TOC span)"
+  },
+  {
+    "id": "h86_standard_operating_procedures",
+    "set": "company",
+    "split": "heldout",
+    "question": "What should a company's direct fire SOP contain?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      141,
+      142
+    ],
+    "notes": "Chapter 6: Direct Fire Planning and Control > SECTION II – DIRECT FIRE PLANNING > STANDARD OPERATING PROCEDURES (printed-TOC span)"
+  },
+  {
+    "id": "h89_fire_support_team",
+    "set": "company",
+    "split": "heldout",
+    "question": "What equipment does the company fire support team use?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      158
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION II – FIRES > FIRE SUPPORT TEAM (printed-TOC span)"
+  },
+  {
+    "id": "h90_fire_support_team_employment",
+    "set": "company",
+    "split": "heldout",
+    "question": "Where does the company FSO position himself to control execution of the fire support plan?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      158,
+      159
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION II – FIRES > FIRE SUPPORT TEAM EMPLOYMENT (printed-TOC span)"
+  },
+  {
+    "id": "h91_joint_fires_observer",
+    "set": "company",
+    "split": "heldout",
+    "question": "What can a joint fires observer do, and is he an additional Soldier in the company?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      159
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION II – FIRES > JOINT FIRES OBSERVER (printed-TOC span)"
+  },
+  {
+    "id": "h93_implement_operations_security",
+    "set": "company",
+    "split": "heldout",
+    "question": "How does a company deny the enemy information about friendly actions?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      164
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > IMPLEMENT OPERATIONS SECURITY (printed-TOC span)"
+  },
+  {
+    "id": "h94_conduct_survivability_operatio",
+    "set": "company",
+    "split": "heldout",
+    "question": "אילו אמצעים משמשים להגנה ולשרידות של כוחות וציוד בצוות הפלוגתי?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      164
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > CONDUCT SURVIVABILITY OPERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h95_provide_force_health_protectio",
+    "set": "company",
+    "split": "heldout",
+    "question": "What measures keep company Soldiers healthy and protect them from health hazards?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      165
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > PROVIDE FORCE HEALTH PROTECTION (printed-TOC span)"
+  },
+  {
+    "id": "h96_conduct_cbrn_operations",
+    "set": "company",
+    "split": "heldout",
+    "question": "How does a company team counter chemical, biological, radiological and nuclear threats?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      165,
+      166,
+      167
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > CONDUCT CBRN OPERATIONS (printed-TOC span)"
+  },
+  {
+    "id": "h98_coordinate_air_and_missile_def",
+    "set": "company",
+    "split": "heldout",
+    "question": "What active and passive measures does a company team use against enemy aircraft?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      168,
+      169
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > COORDINATE AIR AND MISSILE DEFENSE (printed-TOC span)"
+  },
+  {
+    "id": "h99_conduct_personnel_recovery",
+    "set": "company",
+    "split": "heldout",
+    "question": "How are isolated or missing Soldiers recovered?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      169
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > CONDUCT PERSONNEL RECOVERY (printed-TOC span)"
+  },
+  {
+    "id": "h100_air_ground_operation",
+    "set": "company",
+    "split": "heldout",
+    "question": "What should a company commander consider when attack helicopters are placed under his control?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      170,
+      171
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION IV – AVIATION > AIR/GROUND OPERATION (printed-TOC span)"
+  },
+  {
+    "id": "h101_air_movement",
+    "set": "company",
+    "split": "heldout",
+    "question": "How are company elements repositioned by air?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      171
+    ],
+    "notes": "Chapter 7: Augmenting Combat Power > SECTION IV – AVIATION > AIR MOVEMENT (printed-TOC span)"
+  },
+  {
+    "id": "h103_concept_of_support",
+    "set": "company",
+    "split": "heldout",
+    "question": "מהן שיטות האספקה הכלליות של הצוות הפלוגתי ומי אחראי עליהן?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      175
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > CONCEPT OF SUPPORT (printed-TOC span)"
+  },
+  {
+    "id": "h104_emergency_resupply",
+    "set": "company",
+    "split": "heldout",
+    "question": "What happens when a company urgently needs supplies and cannot wait for the routine logistics package?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      182
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > EMERGENCY RESUPPLY (printed-TOC span)"
+  },
+  {
+    "id": "h105_pre-positioned_supplies",
+    "set": "company",
+    "split": "heldout",
+    "question": "When are supplies staged in advance for a company team, and which classes?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      182,
+      183,
+      184
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > PRE-POSITIONED SUPPLIES (printed-TOC span)"
+  },
+  {
+    "id": "h106_aerial_delivery",
+    "set": "company",
+    "split": "heldout",
+    "question": "What must be coordinated when resupplying a company by air?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      184,
+      185
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > AERIAL DELIVERY (printed-TOC span)"
+  },
+  {
+    "id": "h107_maintenance",
+    "set": "company",
+    "split": "heldout",
+    "question": "What are the Army's maintenance levels and how is field maintenance done for the company?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      185,
+      186
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > MAINTENANCE (printed-TOC span)"
+  },
+  {
+    "id": "h108_human_resources_support",
+    "set": "company",
+    "split": "heldout",
+    "question": "What personnel services does human resources support provide to the company's Soldiers?",
+    "language": "en",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      186,
+      187
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > HUMAN RESOURCES SUPPORT (printed-TOC span)"
+  },
+  {
+    "id": "h109_medical_support",
+    "set": "company",
+    "split": "heldout",
+    "question": "מי מעניק את הטיפול הרפואי הראשון לחייל ומה תפקידו של combat lifesaver?",
+    "language": "he",
+    "gold_doc": "atp3_90x1.pdf",
+    "gold_pages": [
+      187,
+      188
+    ],
+    "notes": "Chapter 8: Sustainment > SECTION I – FUNCTIONS OF SUSTAINMENT > MEDICAL SUPPORT (printed-TOC span)"
+  },
+  {
+    "id": "hx1_relief_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "How is a relief in place planned and coordinated at company level and at tank platoon level?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          106,
+          107
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          109,
+          110
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx2_linkup_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "Compare how a linkup between two forces is conducted by a company team and by a tank platoon.",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          113
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          107,
+          108
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx3_air_defense_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "How do the company team and the tank platoon each defend against enemy aircraft?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          168,
+          169
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          163,
+          164
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx4_engineers_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "What do combat engineers provide to a company team breach and to a tank platoon?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          130,
+          131
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          164
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx5_patrol_types_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "What types of patrols do the company team manual and the tank platoon manual describe?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          111
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          100
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx6_maintenance_echelons_he",
+    "set": "cross",
+    "split": "heldout",
+    "question": "מה ההבדל בין האחזקה ברמת הצוות הפלוגתי לבין האחזקה ברמת מחלקת הטנקים?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          185,
+          186
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          177,
+          178,
+          179
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx7_medical_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "How is casualty care and evacuation handled at company team level compared with the tank platoon?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          187,
+          188
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          180,
+          181
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  },
+  {
+    "id": "hx8_fire_support_echelons",
+    "set": "cross",
+    "split": "heldout",
+    "question": "Compare the company fire support team's role with the tank platoon's role in fire support planning.",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          158,
+          159
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          156
+        ]
+      }
+    ],
+    "notes": "Cross-echelon pair; both manuals' subsection spans."
+  }
+]

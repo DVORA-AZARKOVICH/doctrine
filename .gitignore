@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Vector store (regenerable via ingest.py)
+chroma_db/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Eval outputs
+evaluations/results/*.json
+
+# Tooling
+.pytest_cache/
+.claude/settings.local.json
