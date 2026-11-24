@@ -22,6 +22,8 @@ Run from the project root:
     python -m evaluations.code.eval_retrieval_golden                    # full graph, k=5
     python -m evaluations.code.eval_retrieval_golden --mode vector      # Stage 1 (no graph)
     python -m evaluations.code.eval_retrieval_golden --mode hierarchy   # graph w/o entities
+    python -m evaluations.code.eval_retrieval_golden --mode semantic    # hierarchy + Stage 2.5 heading route
+    python -m evaluations.code.eval_retrieval_golden --mode semantic --split dev --route augment --m 2 --tau 0.4
 
 Results go to evaluations/results/golden_*.json for before/after comparison (e.g.
 contextual vs non-contextual embeddings).
@@ -109,21 +111,45 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--k", type=int, default=5, help="top-k to evaluate")
-    parser.add_argument("--mode", choices=["full", "hierarchy", "vector"],
+    parser.add_argument("--mode", choices=["full", "hierarchy", "semantic", "vector"],
                         default="full",
                         help="full = graph incl. Claude entities; hierarchy = "
-                             "graph without the entity route; vector = Stage 1")
+                             "graph without the entity route; semantic = hierarchy "
+                             "with the Stage 2.5 heading route; vector = Stage 1")
+    parser.add_argument("--split", choices=["dev", "heldout", "test"],
+                        help="only retrieve questions of this split (tuning uses dev)")
+    parser.add_argument("--route", choices=["replace", "augment"],
+                        help="semantic mode: override HEADING_ROUTE")
+    parser.add_argument("--m", type=int, help="semantic mode: override HEADING_TOP_M")
+    parser.add_argument("--tau", type=float, help="semantic mode: override HEADING_MIN_SIM")
     args = parser.parse_args()
 
     os.makedirs(EVAL_RESULTS_DIR, exist_ok=True)
     questions = load_golden()
+    if args.split:
+        questions = [q for q in questions if q.get("split", "dev") == args.split]
     retriever = DoctrineRetriever()
     if args.mode == "vector":
         retriever.graph = None
     elif retriever.graph is None:
         raise SystemExit(f"--mode {args.mode} needs Neo4j, which is unreachable")
-    elif args.mode == "hierarchy":
+    elif args.mode in ("hierarchy", "semantic"):
         retriever.graph.use_entities = False
+    if args.mode in ("hierarchy", "full"):
+        # The Stage-2 configurations stay lexical whatever config.py says.
+        retriever.heading_route = "lexical"
+    elif args.mode == "semantic":
+        if retriever.headings is None:
+            raise SystemExit("--mode semantic needs the heading index "
+                             "(python -m preprocessing.build_heading_index)")
+        if args.route:
+            retriever.heading_route = args.route
+        elif retriever.heading_route == "lexical":
+            raise SystemExit("--mode semantic needs --route or HEADING_ROUTE != lexical")
+        if args.m is not None:
+            retriever.heading_top_m = args.m
+        if args.tau is not None:
+            retriever.heading_min_sim = args.tau
 
     # Is the active store contextual? (for labeling the result file)
     sample = retriever.collection.get(limit=1, include=["metadatas"])
@@ -157,6 +183,10 @@ def main():
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "k": args.k,
         "mode": args.mode,
+        "split": args.split,
+        "heading_route": {"route": retriever.heading_route,
+                          "m": retriever.heading_top_m,
+                          "tau": retriever.heading_min_sim},
         "contextual_store": contextual,
         "summary": summary,
         "summary_by_set": by_set,
@@ -165,7 +195,7 @@ def main():
     }
     tag = "ctx" if contextual else "plain"
     stamp = result["timestamp"].replace(":", "-").split(".")[0]
-    out_path = os.path.join(EVAL_RESULTS_DIR, f"golden_{tag}_{args.mode}_{stamp}.json")
+    out_path = os.path.join(EVAL_RESULTS_DIR, f"golden_{tag}_{args.mode}{'_' + args.split if args.split else ''}_{stamp}.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print(f"\nSaved: {out_path}")

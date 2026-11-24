@@ -23,6 +23,7 @@ from config import (
     DOCS_DIR, MANIFEST_PATH, DRILLS_INDEX_PATH, CHROMA_DIR, COLLECTION_NAME,
     EMBED_MODEL, AGENT_MODEL,
     RELATES_TO_MIN_CONFIDENCE, GRAPH_EXPAND_MAX_ADD,
+    HEADINGS_COLLECTION, HEADING_ROUTE, HEADING_TOP_M, HEADING_MIN_SIM,
 )
 from preprocessing.pdf_processor import PDFProcessor
 
@@ -101,6 +102,20 @@ class DoctrineRetriever:
         except Exception as e:  # noqa: BLE001 — any graph failure -> degrade
             print(f"[graph] Neo4j unavailable, using vector-only search: {e}")
 
+        # Stage 2.5 — heading route mode and the heading index it needs. A
+        # missing index falls back to the lexical route rather than failing.
+        self.heading_route = HEADING_ROUTE
+        self.heading_top_m = HEADING_TOP_M
+        self.heading_min_sim = HEADING_MIN_SIM
+        self.headings = None
+        try:
+            self.headings = self.chroma.get_collection(HEADINGS_COLLECTION)
+        except Exception:  # noqa: BLE001 — index not built yet
+            if self.heading_route != "lexical":
+                print("[graph] heading index missing, using the lexical heading route "
+                      "(run preprocessing.build_heading_index)")
+                self.heading_route = "lexical"
+
     # -- helpers -------------------------------------------------------------
 
     def _processor(self, source_file: str) -> PDFProcessor:
@@ -141,9 +156,10 @@ class DoctrineRetriever:
             "score": score,
         }
 
-    def _vector_search(self, query, where, n_results):
+    def _vector_search(self, query, where, n_results, embedding=None):
         """Raw Chroma semantic search -> list of hit dicts (with chunk_id)."""
-        embedding = self._embed(query)
+        if embedding is None:
+            embedding = self._embed(query)
         res = self.collection.query(
             query_embeddings=[embedding],
             n_results=n_results,
@@ -205,6 +221,20 @@ class DoctrineRetriever:
         return {ech for ech, words in self._ECHELON_WORDS.items()
                 if any(w in q for w in words)}
 
+    def _match_headings(self, embedding, allowed_files=None) -> List[Dict]:
+        """Semantic heading route (Stage 2.5): the top-m Section/Subsection
+        headings whose embedded path + opening sentence is close to the query
+        (cosine >= heading_min_sim), best first. ``allowed_files`` restricts the
+        match to one echelon's manual so the m slots aren't spent on the other."""
+        where = None
+        if allowed_files:
+            where = {"source_file": {"$in": sorted(allowed_files)}}
+        res = self.headings.query(query_embeddings=[embedding],
+                                  n_results=self.heading_top_m, where=where)
+        metas = res["metadatas"][0] if res["metadatas"] else []
+        dists = res["distances"][0] if res.get("distances") else []
+        return [m for m, d in zip(metas, dists) if 1 - d >= self.heading_min_sim]
+
     def search_doctrine(
         self,
         query: str,
@@ -226,7 +256,8 @@ class DoctrineRetriever:
             "chapter": chapter, "source_file": source,
             "content_type": content_type,
         })
-        vector_hits = self._vector_search(query, where, n_results)
+        embedding = self._embed(query)
+        vector_hits = self._vector_search(query, where, n_results, embedding)
 
         # Pure Stage-1 path when the graph is down or filters are in play (a
         # filtered query is already narrow; graph expansion could leak past it).
@@ -235,17 +266,6 @@ class DoctrineRetriever:
                 h.pop("chunk_id", None)
             return vector_hits[:n_results]
 
-        # Graph expansion: siblings of the top vector hits + entity-matched chunks.
-        seed_ids = [h["chunk_id"] for h in vector_hits if h.get("chunk_id")]
-        try:
-            add_ids = self.graph.expand_chunk_ids(
-                seed_ids, self._query_terms(query)
-            )[:GRAPH_EXPAND_MAX_ADD]
-            graph_hits = self._fetch_chunks_by_id(add_ids)
-        except Exception as e:  # noqa: BLE001 — never let the graph break search
-            print(f"[graph] expansion failed, vector-only: {e}")
-            graph_hits = []
-
         # Echelon scoping: a query that names exactly ONE echelon ("how does a
         # company team...") must not get graph adds from the other echelon's
         # manual — the heading route matches titles in every manual (ACTIONS ON
@@ -253,9 +273,28 @@ class DoctrineRetriever:
         # the hierarchy exists to prevent. Two echelons named (a comparison) or
         # none: no scoping.
         echelons = self._query_echelons(query)
+        allowed = None
         if len(echelons) == 1:
             allowed = {d["file"] for d in self.manifest
                        if d.get("echelon") in echelons}
+
+        # Graph expansion: heading route (lexical and/or semantic) + entity-
+        # matched chunks + siblings of the top vector hit.
+        seed_ids = [h["chunk_id"] for h in vector_hits if h.get("chunk_id")]
+        try:
+            heading_keys = None
+            if self.heading_route != "lexical" and self.headings is not None:
+                heading_keys = self._match_headings(embedding, allowed)
+            add_ids = self.graph.expand_chunk_ids(
+                seed_ids, self._query_terms(query),
+                heading_keys=heading_keys, heading_route=self.heading_route,
+            )[:GRAPH_EXPAND_MAX_ADD]
+            graph_hits = self._fetch_chunks_by_id(add_ids)
+        except Exception as e:  # noqa: BLE001 — never let the graph break search
+            print(f"[graph] expansion failed, vector-only: {e}")
+            graph_hits = []
+
+        if allowed is not None:
             graph_hits = [h for h in graph_hits if h.get("source_file") in allowed]
 
         # Diversify graph adds by PAGE — the graph often returns several chunks on

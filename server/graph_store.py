@@ -255,9 +255,49 @@ class GraphStore:
 
     # -- query-time reads (DoctrineRetriever) -------------------------------
 
+    def heading_nodes(self):
+        """Every Section/Subsection that directly holds chunks, with its node key
+        and the chunk ids on its first page — the input of
+        build_heading_index.py, which picks the opening sentence from those."""
+        rows = self._run(
+            """
+            MATCH (h)-[:HAS_CHUNK]->(c:Chunk) WHERE (h:Section OR h:Subsection)
+            WITH h, min(c.page_number) AS first_page, collect(c) AS chunks
+            RETURN CASE WHEN h:Subsection THEN 'Subsection' ELSE 'Section' END AS level,
+                   h.source_file AS source_file, h.chapter AS chapter,
+                   h.section AS section, h.title AS title,
+                   h.page_start AS page_start,
+                   [c IN chunks WHERE c.page_number = first_page | c.chunk_id] AS first_chunk_ids
+            ORDER BY source_file, page_start, title
+            """
+        )
+        return [dict(r) for r in rows]
+
+    def chunks_for_headings(self, heading_keys, seeds, limit):
+        """Chunk ids under the given Section/Subsection keys (dicts with level,
+        source_file, chapter, section, title), heading rank first, then page —
+        the semantic counterpart of the lexical heading route."""
+        rows = self._run(
+            """
+            UNWIND range(0, size($keys) - 1) AS rank
+            WITH rank, $keys[rank] AS k
+            MATCH (h {source_file: k.source_file, chapter: k.chapter, title: k.title})
+            WHERE (k.level = 'Subsection' AND h:Subsection AND h.section = k.section)
+               OR (k.level = 'Section' AND h:Section)
+            MATCH (h)-[:HAS_CHUNK]->(c:Chunk)
+            WHERE NOT c.chunk_id IN $seeds
+            RETURN c.chunk_id AS cid, min(rank) AS rank, c.page_number AS pg
+            ORDER BY rank, pg
+            LIMIT $limit
+            """,
+            keys=list(heading_keys), seeds=list(seeds), limit=limit,
+        )
+        return [r["cid"] for r in rows]
+
     def expand_chunk_ids(self, seed_chunk_ids, query_terms,
                          siblings=GRAPH_EXPAND_SIBLINGS,
-                         entity_hits=GRAPH_EXPAND_ENTITY):
+                         entity_hits=GRAPH_EXPAND_ENTITY,
+                         heading_keys=None, heading_route="lexical"):
         """Given the vector top-hits' chunk_ids and the query's salient terms,
         return extra chunk_ids the graph suggests are relevant, in priority order:
           (a) chunks under a Section/Subsection whose TITLE matches the query
@@ -266,20 +306,29 @@ class GraphStore:
               what the embedding favored),
           (b) chunks that MENTION an :Entity whose name/alias matches a term, and
           (c) sibling chunks under the same container as the TOP seed only.
+        Route (a) is lexical by default. With heading_route 'replace' it uses
+        ``heading_keys`` (headings the retriever matched by embedding) instead;
+        with 'augment' it uses those first, then the lexical matches.
         Returns a de-duplicated list EXCLUDING the seeds."""
-        if not seed_chunk_ids and not query_terms:
+        if not seed_chunk_ids and not query_terms and not heading_keys:
             return []
         seeds = list(seed_chunk_ids)
         terms = [t.lower() for t in query_terms if len(t) >= 4]
 
-        heading_cids, entity_cids, sibling_cids = [], [], []
+        semantic_cids, heading_cids, entity_cids, sibling_cids = [], [], [], []
+
+        # (a') SEMANTIC heading route (Stage 2.5) — headings the query embedding
+        # matched, so a paraphrase with no title word can still route.
+        if heading_keys and heading_route in ("replace", "augment"):
+            semantic_cids = self.chunks_for_headings(
+                heading_keys, seeds, limit=entity_hits * 3)
 
         # (a) HEADING route (primary corrective) — a Section/Subsection whose
         # TITLE covers the query terms pulls its chunks. Rank containers by how
         # many distinct query terms their title covers, so 'OFFENSIVE TASKS'
         # (covers both 'offensive' and 'tasks') wins over a section that merely
         # contains one common word. This routes purely on doctrine structure.
-        if terms:
+        if terms and heading_route != "replace":
             rows = self._run(
                 """
                 MATCH (h) WHERE (h:Section OR h:Subsection)
@@ -351,7 +400,7 @@ class GraphStore:
         # Priority: heading route (structural, most precise) -> entity route ->
         # siblings. De-dup against seeds and each other, preserving that order.
         seen, out = set(seeds), []
-        for cid in heading_cids + entity_cids + sibling_cids:
+        for cid in semantic_cids + heading_cids + entity_cids + sibling_cids:
             if cid not in seen:
                 seen.add(cid)
                 out.append(cid)

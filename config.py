@@ -70,5 +70,17 @@ GRAPH_EXPAND_SIBLINGS = 3     # sibling chunks pulled per top vector hit's secti
 GRAPH_EXPAND_ENTITY = 3       # chunks pulled per query-matched entity
 GRAPH_EXPAND_MAX_ADD = 6      # hard cap on graph-added chunks per query
 
+# Heading route (Stage 2.5 — design/stage2_5_semantic_routing.md). "lexical" =
+# Stage-2 title substring match; "replace" = embedding match of the query
+# against Section/Subsection headings instead; "augment" = semantic matches
+# first, then lexical. The heading index is a separate Chroma collection built
+# by preprocessing/build_heading_index.py. TOP_M / MIN_SIM: dev-tuned (augment,
+# m=1, tau=0.50; evaluations/code/tune_heading_route.py). The route stays
+# lexical by default until the test split shows a gain.
+HEADINGS_COLLECTION = "doctrine_headings"
+HEADING_ROUTE = "lexical"
+HEADING_TOP_M = 1
+HEADING_MIN_SIM = 0.50
+
 # Eval.
 EVAL_RESULTS_DIR = os.path.join(ROOT, "evaluations", "results")

@@ -23,16 +23,22 @@ import argparse
 
 from config import EVAL_RESULTS_DIR
 
-MODES = ["vector", "hierarchy", "full"]
-PAIRS = [("vector", "hierarchy"), ("vector", "full"), ("hierarchy", "full")]
+MODES = ["vector", "hierarchy", "full", "semantic"]
+PAIRS = [("vector", "hierarchy"), ("vector", "full"), ("hierarchy", "full"),
+         ("vector", "semantic"), ("hierarchy", "semantic")]
 
 
 def latest_run(mode):
-    files = glob.glob(os.path.join(EVAL_RESULTS_DIR, f"golden_ctx_{mode}_*.json"))
-    if not files:
-        return None
-    with open(max(files, key=os.path.getmtime), encoding="utf-8") as f:
-        return json.load(f)
+    """Newest run of `mode` over the WHOLE golden set. Split-only runs (the dev
+    tuning sweep writes golden_ctx_<mode>_dev_*.json) are skipped, so a tuning
+    run is never compared as if it were the final evaluation."""
+    runs = []
+    for path in glob.glob(os.path.join(EVAL_RESULTS_DIR, f"golden_ctx_{mode}_*.json")):
+        with open(path, encoding="utf-8") as f:
+            run = json.load(f)
+        if run.get("mode") == mode and not run.get("split"):
+            runs.append((os.path.getmtime(path), run))
+    return max(runs, key=lambda r: r[0])[1] if runs else None
 
 
 def mean(xs):
