@@ -8,21 +8,24 @@ Run from the project root:
     venv/Scripts/python.exe -m pytest tests
 """
 import os
+import re
 from collections import defaultdict
 
 import pytest
 
-from config import DOCS_DIR, FRONT_MATTER_TITLES, CHUNK_MAX_TOKENS, CHUNK_OVERLAP
+from config import doc_path, FRONT_MATTER_TITLES, CHUNK_MAX_TOKENS, CHUNK_OVERLAP
 from preprocessing.pdf_processor import PDFProcessor, classify_content_type
 
 PLATOON = {"file": "atp3-20-15.pdf", "title": "Tank Platoon",
            "branch": "armor", "echelon": "platoon", "language": "en"}
 COMPANY = {"file": "atp3_90x1.pdf", "title": "Armor and Mechanized Infantry Company Team",
            "branch": "armor", "echelon": "company", "language": "en"}
+BATTALION = {"file": "atp3_90x5.pdf", "title": "Combined Arms Battalion",
+             "branch": "armor", "echelon": "battalion", "language": "en"}
 
 
 def _processor(meta):
-    path = os.path.join(DOCS_DIR, meta["file"])
+    path = doc_path(meta["file"])
     if not os.path.exists(path):
         pytest.skip(f"{meta['file']} not in docs/")
     return PDFProcessor(path)
@@ -44,7 +47,38 @@ def company_chunks():
     return _chunks(COMPANY)
 
 
+@pytest.fixture(scope="module")
+def battalion_chunks():
+    return _chunks(BATTALION)
+
+
 # --- printed-Contents fallback ------------------------------------------------
+
+def test_battalion_without_any_outline_is_rebuilt_from_page_labels():
+    """ATP 3-90.5 ships with NO bookmarks. Level-1 parts come from the running
+    page labels ("3-1" / "Chapter 3", "A-1" / "Appendix A", "Glossary-1"), then
+    the printed Contents gives the 3-level tree (8 chapters / 39 sections /
+    163 subsections). The garbled date header must not glue onto titles."""
+    p = _processor(BATTALION)
+    assert p.doc.get_toc() == []
+    toc = p.get_toc()
+    levels = defaultdict(int)
+    for lvl, _, _ in toc:
+        levels[lvl] += 1
+    assert levels[1] == 15 and levels[2] == 39 and levels[3] == 163
+    assert [1, "Chapter 3: Offense", 101] in toc
+    assert [1, "Appendix A: Breaching Operations", 309] in toc
+    assert [1, "Glossary", 323] in toc
+    assert [3, "COMMAND POST LAYOUT", 57] in toc  # was prefixed by the garbled date
+    assert not [t for _, t, _ in toc if re.search(r"[\x00-\x1f]", t)]
+
+
+def test_battalion_chunk_count_is_stable(battalion_chunks):
+    assert len(battalion_chunks) == 674
+    assert {c["metadata"]["echelon"] for c in battalion_chunks} == {"battalion"}
+    assert not [c for c in battalion_chunks
+                if c["metadata"]["chapter"].startswith(("Glossary", "References", "Index"))]
+
 
 def test_company_flat_outline_is_rebuilt_from_printed_contents():
     """The company PDF has 15 chapter-only bookmarks; the tree must come from

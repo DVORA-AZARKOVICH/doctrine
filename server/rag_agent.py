@@ -20,10 +20,11 @@ import anthropic
 from anthropic import beta_tool
 
 from config import (
-    DOCS_DIR, MANIFEST_PATH, DRILLS_INDEX_PATH, CHROMA_DIR, COLLECTION_NAME,
+    doc_path, MANIFEST_PATH, DRILLS_INDEX_PATH, CHROMA_DIR, COLLECTION_NAME,
     EMBED_MODEL, AGENT_MODEL,
     RELATES_TO_MIN_CONFIDENCE, GRAPH_EXPAND_MAX_ADD,
     HEADINGS_COLLECTION, HEADING_ROUTE, HEADING_TOP_M, HEADING_MIN_SIM,
+    ECHELON_ORDER,
 )
 from preprocessing.pdf_processor import PDFProcessor
 
@@ -51,6 +52,7 @@ document; (2) "Common to both" — what the doctrine states identically; \
 (3) "Key differences" — who executes, who reports to whom, scale, and \
 echelon-specific steps. Never attribute one echelon's text to the other; if \
 the corpus covers only one echelon for that topic, say so explicitly.
+- TOP-DOWN (HIERARCHICAL) questions: when the user names a starting echelon and wants it AND the echelons under it ("from the battalion down", "what does each level do", or a message prefixed [Search scope: from <echelon> down]), call search_echelon_hierarchy with that top_echelon. The corpus echelons, highest first, are battalion > company > platoon. Answer top-down: one section per echelon, highest first, each citing only its own document; then "How the levels connect" — state a link between levels (the company executes X as part of the battalion's Y) ONLY where the retrieved text itself says so, and say plainly when the doctrine does not spell out the link. If an echelon returned nothing relevant, say that echelon's manual does not cover the topic.
 - IMPORTANT — battle drills vs. tactical procedures: the doctrine distinguishes \
 BATTLE DRILLS (rehearsed, immediate, reflexive reactions on contact — e.g. \
 "React to Contact", "Change Formation") from TACTICAL PROCEDURES (deliberate, \
@@ -120,9 +122,7 @@ class DoctrineRetriever:
 
     def _processor(self, source_file: str) -> PDFProcessor:
         if source_file not in self._processors:
-            self._processors[source_file] = PDFProcessor(
-                os.path.join(DOCS_DIR, source_file)
-            )
+            self._processors[source_file] = PDFProcessor(doc_path(source_file))
         return self._processors[source_file]
 
     def _embed(self, text: str) -> list:
@@ -131,7 +131,9 @@ class DoctrineRetriever:
 
     @staticmethod
     def _build_where(filters: Dict[str, Optional[str]]) -> Optional[dict]:
-        clauses = [{k: v} for k, v in filters.items() if v]
+        # A list value (several echelons: "this one and below") becomes $in.
+        clauses = [{k: ({"$in": list(v)} if isinstance(v, (list, tuple, set)) else v)}
+                   for k, v in filters.items() if v]
         if not clauses:
             return None
         if len(clauses) == 1:
@@ -212,6 +214,7 @@ class DoctrineRetriever:
 
     # Echelon words in a query (English + Hebrew) -> manifest echelon.
     _ECHELON_WORDS = {
+        "battalion": ("battalion", "battalions", "גדוד", "גדודי", "גדודים"),
         "company": ("company", "companies", "פלוגה", "פלוגתי", "פלוגות"),
         "platoon": ("platoon", "platoons", "מחלקה", "מחלקת", "מחלקות"),
     }
@@ -220,6 +223,36 @@ class DoctrineRetriever:
         q = query.lower()
         return {ech for ech, words in self._ECHELON_WORDS.items()
                 if any(w in q for w in words)}
+
+    def echelons_from(self, top: str) -> List[str]:
+        """``top`` and every echelon below it that the corpus covers, highest
+        first, following config.ECHELON_ORDER (battalion > company > platoon).
+        'company' -> ['company', 'platoon']; 'battalion' -> all three."""
+        top = (top or "").strip().lower()
+        present = {d.get("echelon") for d in self.manifest}
+        if top not in ECHELON_ORDER:
+            return [top] if top in present else []
+        return [e for e in ECHELON_ORDER[ECHELON_ORDER.index(top):] if e in present]
+
+    def search_echelon_hierarchy(self, query: str, top_echelon: str,
+                                 n_per_echelon: int = 4,
+                                 content_type: Optional[str] = None) -> List[Dict]:
+        """Top-down search: the same query run separately at ``top_echelon`` and
+        at every echelon below it, so each level's own manual is retrieved (a
+        single unfiltered search lets one manual crowd out the others). Returns
+        one group per echelon, highest first:
+            [{"echelon", "documents", "hits": [...]}, ...]"""
+        groups = []
+        for ech in self.echelons_from(top_echelon):
+            groups.append({
+                "echelon": ech,
+                "documents": [d["title"] for d in self.manifest
+                              if d.get("echelon") == ech],
+                "hits": self.search_doctrine(query, echelon=ech,
+                                             content_type=content_type,
+                                             n_results=n_per_echelon),
+            })
+        return groups
 
     def _match_headings(self, embedding, allowed_files=None) -> List[Dict]:
         """Semantic heading route (Stage 2.5): the top-m Section/Subsection
@@ -259,9 +292,12 @@ class DoctrineRetriever:
         embedding = self._embed(query)
         vector_hits = self._vector_search(query, where, n_results, embedding)
 
-        # Pure Stage-1 path when the graph is down or filters are in play (a
-        # filtered query is already narrow; graph expansion could leak past it).
-        if self.graph is None or where is not None:
+        # Pure Stage-1 path when the graph is down, or when filters other than
+        # echelon / source are in play (chapter or content_type expansion could
+        # leak past the filter). An echelon/source filter only scopes WHICH
+        # manuals count, so the graph still runs, restricted to those manuals.
+        scope_filter = bool(echelon or source) and not (branch or chapter or content_type)
+        if self.graph is None or (where is not None and not scope_filter):
             for h in vector_hits:
                 h.pop("chunk_id", None)
             return vector_hits[:n_results]
@@ -271,12 +307,19 @@ class DoctrineRetriever:
         # manual — the heading route matches titles in every manual (ACTIONS ON
         # CONTACT exists in both), which re-created the very echelon confusion
         # the hierarchy exists to prevent. Two echelons named (a comparison) or
-        # none: no scoping.
-        echelons = self._query_echelons(query)
+        # none: no scoping. An explicit echelon/source filter wins over the
+        # words in the query.
         allowed = None
-        if len(echelons) == 1:
+        if scope_filter:
+            echs = set(echelon) if isinstance(echelon, (list, tuple, set)) else {echelon}
             allowed = {d["file"] for d in self.manifest
-                       if d.get("echelon") in echelons}
+                       if (not echelon or d.get("echelon") in echs)
+                       and (not source or d["file"] == source)}
+        else:
+            echelons = self._query_echelons(query)
+            if len(echelons) == 1:
+                allowed = {d["file"] for d in self.manifest
+                           if d.get("echelon") in echelons}
 
         # Graph expansion: heading route (lexical and/or semantic) + entity-
         # matched chunks + siblings of the top vector hit.
@@ -418,6 +461,7 @@ def search_doctrine(
     source: str = "",
     content_type: str = "",
     n_results: int = 5,
+    include_subordinates: bool = False,
 ) -> str:
     """Semantic search over the doctrine corpus. Returns the most relevant passages
     with their full hierarchical breadcrumb, page number, and content_type.
@@ -428,7 +472,8 @@ def search_doctrine(
     Args:
         query: What to search for, e.g. "actions on contact" or "resupply methods".
         branch: Optional. Restrict to a military branch, e.g. "armor", "infantry".
-        echelon: Optional. Restrict to an echelon, e.g. "platoon", "company", "tank".
+        echelon: Optional. Restrict to an echelon: "battalion", "company" or
+            "platoon" (order, highest first: battalion > company > platoon).
         chapter: Optional. Restrict to a chapter title substring, e.g. "Chapter 3".
         source: Optional. Restrict to one source file, e.g. "atp3-20-15.pdf".
         content_type: Optional. Restrict by doctrinal type — "battle_drill"
@@ -437,11 +482,18 @@ def search_doctrine(
             "general". Use this when the user specifically asks about drills vs
             procedures.
         n_results: How many passages to return (default 5).
+        include_subordinates: With echelon, also search every echelon below it
+            in ONE ranked list (company -> company + platoon). For a per-echelon
+            answer use search_echelon_hierarchy instead.
     """
-    hits = _get_retriever().search_doctrine(
+    retriever = _get_retriever()
+    ech = echelon or None
+    if ech and include_subordinates:
+        ech = retriever.echelons_from(ech) or ech
+    hits = retriever.search_doctrine(
         query,
         branch=branch or None,
-        echelon=echelon or None,
+        echelon=ech,
         chapter=chapter or None,
         source=source or None,
         content_type=content_type or None,
@@ -450,6 +502,33 @@ def search_doctrine(
     if not hits:
         return "No matching passages found in the corpus for that query/filters."
     return json.dumps(hits, ensure_ascii=False, indent=2)
+
+
+@beta_tool
+def search_echelon_hierarchy(query: str, top_echelon: str, n_per_echelon: int = 4,
+                             content_type: str = "") -> str:
+    """Top-down search through the command hierarchy: runs the query
+    separately at top_echelon and at every echelon below it, and returns the
+    passages grouped by echelon, highest first. Use this when the user picks a
+    starting echelon and wants that level and the levels under it ("from the
+    battalion down": battalion, company, platoon; "from the company down":
+    company, platoon), or asks what each level does in an operation.
+
+    Args:
+        query: What to search for, e.g. "conduct a hasty attack".
+        top_echelon: The highest echelon to include: "battalion", "company" or
+            "platoon".
+        n_per_echelon: Passages per echelon (default 4).
+        content_type: Optional. "battle_drill", "tactical_procedure" or "general".
+    """
+    groups = _get_retriever().search_echelon_hierarchy(
+        query, top_echelon, n_per_echelon=n_per_echelon,
+        content_type=content_type or None,
+    )
+    if not groups:
+        return (f"Unknown echelon '{top_echelon}'. Corpus echelons, highest first: "
+                + ", ".join(_get_retriever().echelons_from(ECHELON_ORDER[0])))
+    return json.dumps(groups, ensure_ascii=False, indent=2)
 
 
 @beta_tool
@@ -547,8 +626,8 @@ def query_graph(entity: str = "", section: str = "", chapter: str = "") -> str:
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-TOOLS = [search_doctrine, browse_hierarchy, get_section, list_documents,
-         list_battle_drills, query_graph]
+TOOLS = [search_doctrine, search_echelon_hierarchy, browse_hierarchy, get_section,
+         list_documents, list_battle_drills, query_graph]
 
 
 class DoctrineAgent:
@@ -586,7 +665,7 @@ class DoctrineAgent:
             message = stream.get_final_message()
             for block in message.content:
                 if block.type == "tool_use" and block.name in (
-                    "search_doctrine", "query_graph"
+                    "search_doctrine", "search_echelon_hierarchy", "query_graph"
                 ):
                     self.last_sources.append({
                         "tool": block.name,

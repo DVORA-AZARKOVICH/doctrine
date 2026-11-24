@@ -12,5 +12,12 @@
     "branch": "armor",
     "echelon": "company",
     "language": "en"
+  },
+  {
+    "file": "atp3_90x5.pdf",
+    "title": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion",
+    "language": "en"
   }
 ]

@@ -4,8 +4,22 @@ Written 2026-11-24 for the next AI agent (or person) continuing this project.
 Updated 2026-11-24 (later session): git initialised, Stage 2.5 done — see
 "Stage 2.5 result" below.
 Read this first, then `README.md` (full architecture + measured results) and
-`design/stage3_cross_echelon.md`. Everything below was verified against the
-repo on 2026-11-24: 20/20 pytest pass, Neo4j `doctrine` instance was running.
+`design/stage3_cross_echelon.md`.
+
+**Verified state, 2026-11-24 afternoon (independent re-check):**
+- git: 4 commits (last `8be68ee` Stage 2.5 results). **Battalion work is
+  UNCOMMITTED**: 13 modified files + untracked `tests/test_echelon_scope.py`.
+  Commit it before anything else (`git add -A && git commit`); `cache/` is
+  git-ignored on purpose.
+- **Superseded later the same day: the battalion build is DONE** (see
+  "Battalion manual addition"). Now: ChromaDB `doctrine` 1464 chunks
+  (platoon 367, company 423, battalion 674); `doctrine_headings` 451;
+  Neo4j Document=3, Chunk=1464, Section=118, Subsection=423, Entity=940,
+  Concept=643, Drill=20. pytest 30/30.
+- README covers Stages 1–2.5 but **not** the battalion manual; its judge-set
+  paragraph still says the battalion-XO question is out-of-corpus (it is now
+  in-corpus, set `battalion`). Update README only after the battalion build
+  and re-eval.
 
 ## Who you are working for
 
@@ -37,7 +51,96 @@ same operation at different echelons apart and cite to the page.
 | 1.5 — contextual retrieval, content_type, drill index, golden eval, judge | DONE |
 | 2 — Graph RAG (Neo4j), vector/hierarchy/full ablation, significance | DONE, result below |
 | 2.5 — semantic routing over the hierarchy | DONE, result below (primary criterion not met) |
-| 3 — cross-echelon `DECOMPOSES_INTO` | DESIGNED, not started |
+| 2.6 — third manual: battalion (ATP 3-90.5) + top-down echelon search | BUILD DONE + golden re-run; no battalion golden Qs yet (see next section) |
+| 3 — cross-echelon `DECOMPOSES_INTO` | DESIGNED, not started; now 3 levels (battalion > company > platoon) |
+
+Decision still owed by the owner: `HEADING_ROUTE` in `config.py` is `"lexical"`;
+Stage 2.5 showed `"augment"` is better on heldout (p=0.007) but missed the
+pre-registered test criterion. Ask her before switching the default.
+
+## Battalion manual addition (2026-11-24, BUILD DONE)
+
+**Corpus becomes 3 echelons.** `docs/atp3_90x5.pdf` = ATP 3-90.5 *Combined
+Arms Battalion*, July 2021, 348 pp. armypubs.army.mil does not resolve from
+here; the file came from the Wayback Machine snapshot (2026-07-29) of the
+official URL `armypubs.army.mil/epubs/DR_pubs/DR_a/ARN32974-ATP_3-90.5-000-WEB-1.pdf`.
+Manifest entry: `echelon: "battalion"`.
+
+**Done (no API cost):**
+- `pdf_processor.py`: this PDF has **no outline at all**. New
+  `outline_from_page_labels` builds level-1 parts from the running page labels
+  ("3-1" next to "Chapter 3", "A-1" / "Appendix A", "Glossary-1"); then the
+  printed-Contents fallback gives the tree: 15 parts / 39 sections / 163
+  subsections, **674 chunks**. Contents lines with control characters (a
+  symbol-font date header) are dropped. Platoon/company output unchanged
+  (367 / 423 chunks, pinned by tests).
+- `contextualize.py`: checkpoint `cache/contexts/<file>.json` {chunk_id:
+  context}; a rerun resumes and does not re-pay. **28/674 done** when credit ran out.
+- `build_graph.py --only <file>`: build one manual (entities are per chapter,
+  ~10 Claude calls for the battalion).
+- `config.ECHELON_ORDER = [battalion, company, platoon, tank]`.
+- `rag_agent.py`: `echelons_from(top)` and `search_echelon_hierarchy(query,
+  top_echelon)` (same query run per echelon, grouped top-down) exposed as a 7th
+  agent tool; `search_doctrine(include_subordinates=True)` = `$in` filter. An
+  echelon/source-only filter now keeps graph expansion, restricted to those
+  manuals (before: any filter = vector only). Eval scripts pass no filters, so
+  measured numbers are unaffected. Prompt rule for top-down answers: per
+  echelon, highest first, links between levels only where the text states them.
+- `chat.py`: `/scope battalion|company|platoon|off`.
+- "battalion"/"גדוד" added to the echelon word map.
+- Judge set: `q56_out_of_corpus_battalion` (should_answer=false) became
+  `q56_battalion_xo_duties` (should_answer=true, ATP 3-90.5 p.39-40, set
+  `battalion`). It no longer tests refusal.
+- Tests: 30 pass (new `tests/test_echelon_scope.py`, battalion TOC/chunk tests).
+
+**Build, done with ZERO Anthropic API calls (credit was empty).** The paid
+LLM steps were done by Claude Code subagents (Opus 5.5) instead, using the
+exact same system prompts, inputs and schemas as the API code, and written
+into the pipeline's own checkpoints, so the standard scripts ran from cache:
+
+| Step | Who wrote it | Then ran |
+|---|---|---|
+| Contexts, 671 chunks (3 Introduction chunks get none, as in the API path) | 28 API (Opus 4.8) + 643 subagents | `ingest --contextual` (0 Claude calls, OpenAI ~$0.04) |
+| Drills, 13 battalion CP battle drills (Ch 2, p.2-16, names only, no steps in the text) | subagent | `build_drill_index --only atp3_90x5.pdf --from-file ...` |
+| Entities/relations, 10 chapters, chapter text cut at 60000 chars as in the API | subagents | `build_graph --only atp3_90x5.pdf` (reads `cache/entities/`) |
+| Heading index | OpenAI | `build_heading_index` (451 headings) |
+
+- **Methodology caveat, must be stated in any write-up:** platoon/company
+  contexts and entities are API Opus 4.8; battalion ones are mostly Claude
+  Code Opus 5.5 subagents. Record: `cache/PROVENANCE_atp3_90x5.json` (lists
+  the 28 API chunk ids). Subagent relations all came back with confidence
+  >= 0.7 (533/533 kept), i.e. less strict than the 0.7 gate is meant to be.
+- Code added for this: `build_graph` entity checkpoint
+  `cache/entities/<file>.json` {chapter: GraphExtraction} with a lazy
+  Anthropic client; `build_drill_index --from-file / --dump-source`.
+  Merge/validation script used: scratchpad `merge_outputs.py` (not in repo).
+- Bridge for Stage 3: of the 505 battalion entities, 277 attach to an
+  existing `:Concept` (Concept 415 -> 643).
+- Known TOC limits seen by the subagents: subsections not listed in the
+  printed Contents (HHC, scout/mortar/medical platoon under ARMOR COMPANY,
+  p.32-37) inherit the previous heading; a chunk that crosses a heading keeps
+  its start breadcrumb.
+
+**Golden re-run on the 3-manual corpus (k=5, 193 Qs, all four modes run
+together; semantic = frozen Stage 2.5 config augment / m=1 / tau=0.50).**
+New baseline, NOT comparable to the 2-manual tables below. Nothing re-tuned.
+
+| recall@5 | vector | hierarchy | full | semantic | semantic − vector |
+|---|---|---|---|---|---|
+| test (30) | 0.676 | 0.663 | 0.663 | 0.737 | +0.060, CI [−0.050, +0.178], p=0.35 |
+| heldout (102) | 0.721 | 0.717 | 0.713 | 0.775 | +0.054, CI [+0.014, +0.098], p=0.016 |
+| dev (61) | 0.595 | 0.704 | 0.688 | 0.710 | +0.115, CI [+0.050, +0.181], p=0.0009 |
+
+- The third manual lowers vector recall everywhere (heldout 0.761 -> 0.721,
+  dev 0.630 -> 0.595): more competing pages. Semantic routing keeps its
+  heldout gain (p=0.016; semantic − hierarchy +0.058, p=0.005); test still
+  n.s. Hierarchy (lexical) ≈ vector on heldout/test.
+- `t8_drones_he` (names battalion, now unscoped): recall 0.5 in every mode.
+  `h28`: 0.0 in every mode.
+- Logs: `golden_ctx_vector_2026-11-24T11-30-11.json`, `golden_ctx_hierarchy_2026-11-24T11-31-31.json`, `golden_ctx_full_2026-11-24T11-32-46.json`, `golden_ctx_semantic_2026-11-24T11-35-01.json`,
+  `significance_recall_at_k_{dev,heldout,test}.json` (overwritten).
+- Still no battalion golden questions: write ~20 (gold = file + pages, same
+  method) before reporting any battalion recall. Judge not re-run.
 
 ## Key measured results (k=5, doc-aware golden set, 163 Qs)
 
@@ -81,6 +184,7 @@ Protocol: `design/stage2_5_semantic_routing.md`, committed with a fresh
 
 ## Open items (do these first, no API cost)
 
+0. **Commit the uncommitted battalion work** (see verified state above).
 1. ~~No git repository~~ — done 2026-11-24 (`.pytest_cache/`,
    `.claude/settings.local.json` added to `.gitignore`).
 2. `Doctrine-RAG-Progress-Report.pdf` (Aug 2026) has the inflated numbers.
@@ -173,11 +277,13 @@ config.py                       paths, models, graph knobs, Neo4j URI
 preprocessing/pdf_processor.py  TOC tree (outline or printed-Contents fallback), breadcrumbs, chunking
 preprocessing/ingest.py         embeddings → ChromaDB (--contextual uses contextualize.py)
 preprocessing/build_graph.py    4-layer Neo4j builder (--no-entities / --rebuild)
-server/rag_agent.py             DoctrineRetriever (search_doctrine = vector + graph expansion) + DoctrineAgent + 6 tools
+server/rag_agent.py             DoctrineRetriever (search_doctrine = vector + graph expansion + heading route) + DoctrineAgent + 7 tools (incl. search_echelon_hierarchy)
 server/graph_store.py           GraphStore (writes for build, reads for search; use_entities switch)
 evaluations/code/               eval_retrieval_golden, significance, eval_answer_quality, answer_quality_judge
 evaluations/data/               eval_golden.json (193, split dev/heldout/test, set platoon/company/cross), eval_questions.json (56)
-tests/                          20 pytest: TOC fallback, breadcrumbs, content_type, doc-aware metric, Neo4j integrity (read-only)
+tests/                          30 pytest: TOC fallback (3 manuals), breadcrumbs, content_type, doc-aware metric, echelon scope, Neo4j integrity (read-only)
+cache/contexts/<file>.json      paid contextual-retrieval checkpoints (git-ignored, resumable)
+evaluations/code/tune_heading_route.py  Stage 2.5 dev-only tuning grid
 design/stage3_cross_echelon.md  Stage 3 proposal
 design/stage2_5_semantic_routing.md  Stage 2.5 pre-registered protocol
 preprocessing/build_heading_index.py  heading embeddings for the semantic route

@@ -66,5 +66,122 @@
     "document": "Armor and Mechanized Infantry Company Team",
     "branch": "armor",
     "echelon": "company"
+  },
+  {
+    "drill_name": "Clearance of fires",
+    "trigger": "A request or requirement to clear fires through the CP",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to an air attack",
+    "trigger": "An air attack against the CP",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to a ground attack",
+    "trigger": "A ground attack against the CP",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to indirect fire",
+    "trigger": "Indirect fire impacting on or near the CP",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to a CBRN attack",
+    "trigger": "A CBRN attack affecting the CP",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to jamming or suspected communications/cyber compromise",
+    "trigger": "Jamming, or suspected compromise of CP communications or cyber systems",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "Execute a CAS or joint fires mission",
+    "trigger": "A requirement to execute a CAS or joint fires mission",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to a mass casualty incident",
+    "trigger": "A mass casualty incident",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "Execute a downed aircraft recovery team mission",
+    "trigger": "A downed aircraft requiring a downed aircraft recovery team mission",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "Execute time-sensitive targets",
+    "trigger": "Identification of a time-sensitive target",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to a civil riot or incident",
+    "trigger": "A civil riot or incident",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to significant collateral damage",
+    "trigger": "An incident of significant collateral damage",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
+  },
+  {
+    "drill_name": "React to a misinformation incident",
+    "trigger": "A misinformation incident",
+    "immediate_actions": [],
+    "source_file": "atp3_90x5.pdf",
+    "document": "Combined Arms Battalion",
+    "branch": "armor",
+    "echelon": "battalion"
   }
 ]

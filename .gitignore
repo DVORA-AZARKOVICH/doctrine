@@ -15,3 +15,6 @@ evaluations/results/*.json
 # Tooling
 .pytest_cache/
 .claude/settings.local.json
+
+# Paid contextual-retrieval checkpoints (regenerable, but cost API credit)
+cache/

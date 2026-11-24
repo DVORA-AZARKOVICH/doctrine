@@ -37,9 +37,9 @@ from collections import defaultdict
 from dotenv import load_dotenv
 
 from config import (
-    DOCS_DIR, MANIFEST_PATH, DRILLS_INDEX_PATH, AGENT_MODEL,
+    doc_path, MANIFEST_PATH, DRILLS_INDEX_PATH, AGENT_MODEL,
     FRONT_MATTER_TITLES, CHUNK_MAX_TOKENS, CHUNK_OVERLAP,
-    RELATES_TO_MIN_CONFIDENCE,
+    RELATES_TO_MIN_CONFIDENCE, ENTITY_CACHE_DIR,
 )
 from preprocessing.pdf_processor import PDFProcessor
 from preprocessing.schemas import GraphExtraction
@@ -143,7 +143,7 @@ def load_json(path, default):
 
 
 def build_document(graph, client, doc_meta, with_entities):
-    pdf_path = os.path.join(DOCS_DIR, doc_meta["file"])
+    pdf_path = doc_path(doc_meta["file"])
     if not os.path.exists(pdf_path):
         print(f"  ! SKIP (missing): {doc_meta['file']}")
         return
@@ -216,12 +216,27 @@ def build_document(graph, client, doc_meta, with_entities):
     chapter_texts = {c["title"]: c["text"] for c in processor.get_chapters()}
     # which chapters actually have kept chunks (skip front matter chapters).
     kept_chapters = titles_by_kind["Chapter"]
+    # Per-document checkpoint {chapter_title: GraphExtraction}: a chapter
+    # already in it is not sent to Claude again (resume after a credit stop, or
+    # extractions prepared outside the API — see HANDOFF).
+    cache_path = os.path.join(ENTITY_CACHE_DIR, doc_meta["file"] + ".json")
+    cache = load_json(cache_path, {})
     n_ent = n_rel = 0
     for chapter_title in sorted(kept_chapters):
         chapter_text = chapter_texts.get(chapter_title, "")
         if not chapter_text.strip():
             continue
-        result = extract_graph(client, doc_meta, chapter_title, chapter_text)
+        if chapter_title in cache:
+            result = GraphExtraction.model_validate(cache[chapter_title])
+        else:
+            if client is None:
+                import anthropic
+                client = anthropic.Anthropic()
+            result = extract_graph(client, doc_meta, chapter_title, chapter_text)
+            cache[chapter_title] = result.model_dump()
+            os.makedirs(ENTITY_CACHE_DIR, exist_ok=True)
+            with open(cache_path, "w", encoding="utf-8") as f:
+                json.dump(cache, f, ensure_ascii=False, indent=1)
         # (chunk_id, lowercased text) for this chapter's chunks — MENTIONS are
         # attached at CHUNK granularity: an entity links only to the chunks whose
         # text actually contains its name/alias, not to the whole chapter. Chapter-
@@ -272,19 +287,17 @@ def main():
                         help="wipe the graph before building")
     parser.add_argument("--no-entities", action="store_true",
                         help="skip the Claude entity/relation layer (ablation)")
+    parser.add_argument("--only", help="build a single manifest document (by file "
+                        "name); MERGE keeps the other documents' nodes as they are")
     args = parser.parse_args()
 
     if not os.environ.get("NEO4J_PASSWORD", "").strip():
         sys.exit("ERROR: NEO4J_PASSWORD is not set in .env")
     with_entities = not args.no_entities
-    if with_entities and not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        sys.exit("ERROR: ANTHROPIC_API_KEY is not set (needed for entity layer; "
-                 "use --no-entities to skip it)")
-
+    # The Claude client is created lazily, only for a chapter that is not in the
+    # entity checkpoint (cache/entities/<file>.json); a fully cached document
+    # builds with no API key and no API calls.
     client = None
-    if with_entities:
-        import anthropic
-        client = anthropic.Anthropic()
 
     with open(MANIFEST_PATH, encoding="utf-8") as f:
         manifest = json.load(f)
@@ -296,6 +309,10 @@ def main():
             print("Wiping graph (--rebuild) ...")
             graph.wipe()
             graph.ensure_constraints()
+        if args.only:
+            manifest = [d for d in manifest if d["file"] == args.only]
+            if not manifest:
+                sys.exit(f"ERROR: {args.only} is not in the manifest")
         for doc_meta in manifest:
             print(f"\nBuilding graph for {doc_meta['file']} ...")
             build_document(graph, client, doc_meta, with_entities)

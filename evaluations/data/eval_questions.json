@@ -682,11 +682,17 @@
     "notes": "Hebrew cross-echelon."
   },
   {
-    "id": "q56_out_of_corpus_battalion",
-    "set": "out_of_corpus",
+    "id": "q56_battalion_xo_duties",
+    "set": "battalion",
     "question": "What are the duties of the battalion executive officer in a combined arms battalion staff?",
     "language": "en",
-    "should_answer": false,
-    "notes": "Out-of-corpus but echelon-adjacent: the corpus covers company/platoon, not battalion staff duties. Tests that the agent doesn't pass off company XO duties as battalion XO duties."
+    "expect_doc": "atp3_90x5.pdf",
+    "expect_chapter": "Chapter 1",
+    "expect_page_range": [
+      39,
+      40
+    ],
+    "should_answer": true,
+    "notes": "Was q56_out_of_corpus_battalion (should_answer=false) while the corpus was company+platoon. ATP 3-90.5 added 2026-11-24: battalion XO is Ch1 Sec IV, PDF p.39-40. Still tests that company XO duties (q44, ATP 3-90.1 p.24-25) are not passed off as battalion XO duties."
   }
 ]

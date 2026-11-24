@@ -24,7 +24,7 @@ from dotenv import load_dotenv
 import anthropic
 
 from config import (
-    DOCS_DIR, MANIFEST_PATH, AGENT_MODEL, DRILLS_INDEX_PATH,
+    doc_path, MANIFEST_PATH, AGENT_MODEL, DRILLS_INDEX_PATH,
     FRONT_MATTER_TITLES, CHUNK_MAX_TOKENS, CHUNK_OVERLAP,
 )
 from preprocessing.pdf_processor import PDFProcessor
@@ -103,15 +103,33 @@ def extract_drills(client, doc_meta, text):
     return drills
 
 
-def main():
-    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        sys.exit("ERROR: ANTHROPIC_API_KEY is not set in .env")
+def drills_from_file(path, doc_meta):
+    """Load a pre-extracted BattleDrillList JSON (same schema and prompt as the
+    API path, prepared outside the API) and shape it like extract_drills."""
+    with open(path, encoding="utf-8") as f:
+        result = BattleDrillList.model_validate(json.load(f))
+    return [{
+        "drill_name": d.drill_name, "trigger": d.trigger,
+        "immediate_actions": d.immediate_actions,
+        "source_file": doc_meta["file"], "document": doc_meta["title"],
+        "branch": doc_meta.get("branch", ""), "echelon": doc_meta.get("echelon", ""),
+    } for d in result.drills]
 
+
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="re-extract a single document (by file name)")
+    parser.add_argument("--from-file", help="with --only: load that document's "
+                        "drills from a BattleDrillList JSON instead of calling Claude")
+    parser.add_argument("--dump-source", help="with --only: write the drill source "
+                        "text the extractor would see to this path, then exit")
     args = parser.parse_args()
+    if (args.from_file or args.dump_source) and not args.only:
+        sys.exit("ERROR: --from-file / --dump-source need --only")
+    if not (args.from_file or args.dump_source) and             not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        sys.exit("ERROR: ANTHROPIC_API_KEY is not set in .env")
 
-    client = anthropic.Anthropic()
+    client = None if (args.from_file or args.dump_source) else anthropic.Anthropic()
     manifest = load_manifest()
 
     all_drills = []
@@ -124,13 +142,23 @@ def main():
                 all_drills = [d for d in json.load(f)
                               if d.get("source_file") != args.only]
     for doc_meta in manifest:
-        pdf_path = os.path.join(DOCS_DIR, doc_meta["file"])
+        pdf_path = doc_path(doc_meta["file"])
         if not os.path.exists(pdf_path):
             print(f"! SKIP (missing): {doc_meta['file']}")
             continue
         print(f"Extracting drills from {doc_meta['file']} ...")
         processor = PDFProcessor(pdf_path)
         text = drill_source_text(processor, doc_meta)
+        if args.dump_source:
+            with open(args.dump_source, "w", encoding="utf-8") as f:
+                f.write(text)
+            print(f"  wrote {len(text)} chars of drill source text to {args.dump_source}")
+            return
+        if args.from_file:
+            drills = drills_from_file(args.from_file, doc_meta)
+            print(f"  -> {len(drills)} drills loaded from {args.from_file}")
+            all_drills.extend(drills)
+            continue
         if not text.strip():
             print("  (no drill text found)")
             continue

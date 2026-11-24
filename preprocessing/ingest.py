@@ -19,9 +19,9 @@ from openai import OpenAI
 import chromadb
 
 from config import (
-    DOCS_DIR, MANIFEST_PATH, CHROMA_DIR, COLLECTION_NAME,
+    doc_path, MANIFEST_PATH, CHROMA_DIR, COLLECTION_NAME,
     EMBED_MODEL, EMBED_BATCH, CHUNK_MAX_TOKENS, CHUNK_OVERLAP,
-    FRONT_MATTER_TITLES,
+    FRONT_MATTER_TITLES, CONTEXT_CACHE_DIR,
 )
 from preprocessing.pdf_processor import PDFProcessor
 
@@ -59,7 +59,7 @@ def already_ingested(collection, source_file: str) -> bool:
 
 def ingest_document(openai_client, collection, doc_meta: dict,
                     contextual: bool = False) -> dict:
-    pdf_path = os.path.join(DOCS_DIR, doc_meta["file"])
+    pdf_path = doc_path(doc_meta["file"])
     if not os.path.exists(pdf_path):
         print(f"  ! SKIP: file not found: {pdf_path}")
         return {"chunks": 0, "tokens": 0}
@@ -80,7 +80,9 @@ def ingest_document(openai_client, collection, doc_meta: dict,
         from preprocessing.contextualize import contextualize_chunks
         chapter_texts = {c["title"]: c["text"] for c in processor.get_chapters()}
         print("  contextualizing chunks with Claude (cached chapter prefix)...")
-        chunks = list(contextualize_chunks(chunks, chapter_texts))
+        cache_path = os.path.join(CONTEXT_CACHE_DIR, doc_meta["file"] + ".json")
+        chunks = list(contextualize_chunks(chunks, chapter_texts,
+                                           cache_path=cache_path))
 
     total_tokens = 0
     for start in range(0, len(chunks), EMBED_BATCH):

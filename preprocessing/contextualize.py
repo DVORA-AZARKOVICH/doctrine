@@ -17,6 +17,9 @@ This module exposes contextualize_chunks(); ingest.py calls it when run with
 --contextual. The raw chunk text is preserved in metadata so citations still
 quote the document verbatim.
 """
+import json
+import os
+
 import anthropic
 from dotenv import load_dotenv
 
@@ -70,24 +73,51 @@ def _context_for_chunk(client, chapter_text: str, chunk_text: str,
     return "".join(b.text for b in resp.content if b.type == "text").strip()
 
 
-def contextualize_chunks(chunks, chapter_texts, verbose=True):
+def _load_cache(path):
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+def _save_cache(path, cache):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def contextualize_chunks(chunks, chapter_texts, verbose=True, cache_path=None):
     """Yield chunks with an added 'context' field and a 'contextual_text' field
     (context + '\\n\\n' + original text) — the latter is what should be embedded.
 
     chunks: list of {"text", "metadata"} from PDFProcessor.chunk_document.
     chapter_texts: dict mapping chapter title -> full chapter text (the cached
         context source). Chunks whose chapter isn't found fall back to no context.
+    cache_path: optional JSON checkpoint {chunk_id: context}. Every new context
+        is written to it immediately, so a run that stops (API credit ran out)
+        resumes without re-paying for the chunks already done.
     """
     client = anthropic.Anthropic()
+    cache = _load_cache(cache_path)
+    if cache and verbose:
+        print(f"    resuming: {len(cache)} contexts already in {cache_path}")
     total = len(chunks)
     for i, chunk in enumerate(chunks, 1):
         meta = chunk["metadata"]
         chapter = meta.get("chapter", "")
         chapter_text = chapter_texts.get(chapter, "")
-        if chapter_text:
+        cid = meta.get("chunk_id")
+        if cid in cache:
+            context = cache[cid]
+        elif chapter_text:
             context = _context_for_chunk(
                 client, chapter_text, chunk["text"], meta.get("breadcrumb", "")
             )
+            if cache_path:
+                cache[cid] = context
+                _save_cache(cache_path, cache)
         else:
             context = ""
         contextual_text = (

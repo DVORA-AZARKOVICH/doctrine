@@ -9,6 +9,8 @@ Commands:
     /tree     show the table-of-contents tree
     /graph    show knowledge-graph status (node/edge counts)
     /sources  show what the last answer searched for
+    /scope    /scope battalion | company | platoon -> search from that echelon
+              down (that level and every level below it); /scope off to clear
     /exit     quit
 """
 import os
@@ -29,6 +31,8 @@ Commands:
   /tree     show the table-of-contents tree
   /graph    show knowledge-graph status (node/edge counts)
   /sources  show what the last answer searched for
+  /scope X  search from echelon X down (battalion | company | platoon);
+            /scope off clears it. Answers come back per echelon, top-down.
   /exit     quit
 Ask any question in Hebrew or English. The assistant answers only from the
 corpus and cites document > chapter > section > page."""
@@ -64,6 +68,7 @@ def main():
     print("  Doctrine RAG — ask about the corpus (Hebrew / English)")
     print("  Type /help for commands, /exit to quit.")
     print("=" * 60)
+    scope = None  # /scope <echelon>: top-down search from that echelon
 
     while True:
         try:
@@ -103,6 +108,18 @@ def main():
                 except Exception as e:
                     print(f"  graph: error reading counts: {e}")
             continue
+        if user.startswith("/scope"):
+            arg = user[len("/scope"):].strip().lower()
+            if arg in ("", "off", "none"):
+                scope = None
+                print("  scope: off (the assistant decides which echelons to search)")
+            elif retriever.echelons_from(arg):
+                scope = arg
+                print("  scope: " + " > ".join(retriever.echelons_from(arg)))
+            else:
+                print("  unknown echelon. Use one of: "
+                      + ", ".join(retriever.echelons_from("battalion")))
+            continue
         if user == "/sources":
             if not agent.last_sources:
                 print("  (no searches recorded yet)")
@@ -115,7 +132,8 @@ def main():
         # Normal question -> stream the agent's answer.
         print("\n\033[1massistant>\033[0m ", end="", flush=True)
         try:
-            for token in agent.ask_stream(user):
+            question = (f"[Search scope: from {scope} down]\n{user}" if scope else user)
+            for token in agent.ask_stream(question):
                 print(token, end="", flush=True)
             print()
         except Exception as e:

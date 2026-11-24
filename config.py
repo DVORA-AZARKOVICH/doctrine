@@ -16,7 +16,26 @@ MANIFEST_PATH = os.path.join(DOCS_DIR, "manifest.json")
 # Structured battle-drill index built offline by build_drill_index.py, served by
 # the list_battle_drills tool and linked into the graph by build_graph.py.
 DRILLS_INDEX_PATH = os.path.join(DOCS_DIR, "drills_index.json")
+
+
+def doc_path(file_name: str) -> str:
+    """Absolute path of a manifest PDF. PDFs live in per-branch subfolders of
+    docs/ (armored/, aviation/), but the manifest and every index key them by
+    bare file name, so look the name up in docs/ and then each subfolder."""
+    direct = os.path.join(DOCS_DIR, file_name)
+    if os.path.exists(direct):
+        return direct
+    for entry in sorted(os.listdir(DOCS_DIR)):
+        candidate = os.path.join(DOCS_DIR, entry, file_name)
+        if os.path.exists(candidate):
+            return candidate
+    return direct
 CHROMA_DIR = os.path.join(ROOT, "chroma_db")
+# Contextual-retrieval checkpoint ({chunk_id: context} per manual), so an
+# interrupted --contextual ingest resumes without re-paying for done chunks.
+CONTEXT_CACHE_DIR = os.path.join(ROOT, "cache", "contexts")
+# Entity-extraction checkpoint ({chapter_title: GraphExtraction} per manual).
+ENTITY_CACHE_DIR = os.path.join(ROOT, "cache", "entities")
 
 # Vector store.
 COLLECTION_NAME = "doctrine"
@@ -57,6 +76,10 @@ FRONT_MATTER_TITLES = [
     "authentication",
     "pin",
 ]
+
+# Echelon order, highest first. "Search from echelon X" means X and every
+# echelon below it that the manifest covers (battalion > company > platoon).
+ECHELON_ORDER = ["battalion", "company", "platoon", "tank"]
 
 # Graph extraction / expansion knobs (Stage 2).
 # RELATES_TO edges (Claude-extracted concept links) are only written when the
