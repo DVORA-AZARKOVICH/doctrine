@@ -123,12 +123,13 @@ doctrine/
 ├── .env                      # ANTHROPIC_API_KEY, OPENAI_API_KEY, NEO4J_PASSWORD (git-ignored)
 ├── docs/                     # manuals + manifest.json + drills_index.json
 ├── preprocessing/            # OFFLINE: pdf_processor, contextualize, ingest,
-│                             #          build_drill_index, build_graph, schemas
+│                             #          build_drill_index, build_graph, build_heading_index, schemas
 ├── server/                   # ONLINE: rag_agent, graph_store, chat
 ├── evaluations/
 │   ├── code/                 # eval_retrieval_golden, eval_answer_quality,
-│   │                         # answer_quality_judge, eval_retrieval_baseline
-│   ├── data/                 # INPUT: eval_golden.json (163 Qs: dev+heldout), eval_questions.json (56 Qs)
+│   │                         # answer_quality_judge, eval_retrieval_baseline,
+│   │                         # significance, tune_heading_route
+│   ├── data/                 # INPUT: eval_golden.json (193 Qs: dev+heldout+test), eval_questions.json (56 Qs)
 │   └── results/              # OUTPUT: result JSON (git-ignored)
 ├── tests/                    # pytest regression + graph-integrity tests
 └── chroma_db/                # vector store (generated, git-ignored)
@@ -176,9 +177,12 @@ python -m server.chat        # /docs, /tree, /sources, /graph, /help, /exit
 python -m evaluations.code.eval_retrieval_golden --mode vector      # Stage 1: vectors only
 python -m evaluations.code.eval_retrieval_golden --mode hierarchy   # graph without the entity route
 python -m evaluations.code.eval_retrieval_golden --mode full        # full graph
+python -m evaluations.code.eval_retrieval_golden --mode semantic --route augment   # Stage 2.5 heading route
+python -m preprocessing.build_heading_index                         # heading index for semantic mode (OpenAI only)
+python -m evaluations.code.tune_heading_route                       # Stage 2.5 dev-only tuning grid
 python -m evaluations.code.eval_answer_quality --mode full          # LLM judge (API cost)
 python -m evaluations.code.eval_answer_quality --mode vector --set company --set cross
-python -m evaluations.code.significance --split heldout             # paired bootstrap + permutation test
+python -m evaluations.code.significance --split heldout|test        # paired bootstrap + permutation test
 python -m pytest tests                                              # regression + graph integrity
 ```
 
@@ -190,7 +194,7 @@ run that stops (e.g. API credit runs out) does not re-pay for finished questions
 
 ## Evaluation
 
-**Golden retrieval set — 163 questions, two splits** (25 in Hebrew). Gold pages
+**Golden retrieval set — 193 questions, three splits** (29 in Hebrew). Gold pages
 are tagged from the corpus (company pages from the printed Contents, verified
 against the text). Relevance is **document-aware**: a hit counts only if
 *(manual, page)* is gold.
@@ -200,12 +204,16 @@ against the text). Relevance is **document-aware**: a hit counts only if
 - **heldout — 102 questions** (41 platoon, 53 company, 8 cross-echelon), written
   *after* the search fixes, one per subsection no dev question covers, phrased
   freely rather than copying heading words. Used only to test generalization.
+- **test — 30 questions** (12 platoon, 14 company, 4 cross-echelon, 4 Hebrew),
+  written 2026-11-24 for Stage 2.5 and committed *before* any Stage 2.5 code:
+  one per subsection no earlier question covers, gold = printed-TOC span, no
+  heading word of the gold subsection in the question (substring-checked).
 
 **Judge set — 56 questions:** 34 platoon, 10 company, 5 cross-echelon, 7
 out-of-corpus (incl. a battalion-XO question the agent must not answer with
 company-XO duties).
 
-**Significance:** `python -m evaluations.code.significance [--split heldout]` —
+**Significance:** `python -m evaluations.code.significance [--split heldout|test]` —
 paired bootstrap 95% CIs and a paired sign-flip permutation test per comparison.
 
 ### Results — golden retrieval (k=5, contextual store)
@@ -235,6 +243,40 @@ result is the vector hit.
 - **Case study (dev) — "What offensive tasks can a tank platoon conduct?":**
   recall 0.00 → 0.67. The embedding is pulled to "tank platoon" (Ch2,
   organization); the heading route sends it to OFFENSIVE TASKS in Ch3.
+
+### Results — Stage 2.5 semantic heading route (k=5)
+
+Protocol pre-registered in `design/stage2_5_semantic_routing.md`. Headings
+(TOC path + opening sentence, 281 Section/Subsection nodes) are embedded; the
+query embedding picks the top-m headings above a cosine threshold, which feed
+the same heading route with the same guardrails (hierarchy mode, no entities).
+Tuned on **dev only** over a fixed 30-point grid; the pre-registered rule chose
+`augment` (semantic first, then lexical), m = 1, tau = 0.50. On dev every
+semantic configuration was slightly *below* lexical (best 0.755 vs 0.763).
+
+| recall@5 | Vector | Hierarchy (lexical) | Semantic | semantic − vector |
+|---|---|---|---|---|
+| dev (61) — tuning split | 0.630 | 0.763 | 0.755 | +0.125, CI [+0.069, +0.186], p = 0.0002 |
+| **test (30) — primary** | 0.687 | 0.691 | **0.775** | +0.088, 95% CI [−0.011, +0.204], p = 0.14 (6 better / 2 worse) |
+| heldout (102) — secondary | 0.761 | 0.770 | **0.810** | +0.048, 95% CI [+0.016, +0.086], p = 0.007 (12 / 2) |
+| ↳ heldout platoon (41) | | | | +0.061, p = 0.10 |
+| ↳ heldout company (53) | | | | +0.039, p = 0.11 |
+| ↳ heldout cross (8) | | | | +0.042, p = 1.0 |
+
+semantic − hierarchy: test +0.085, CI [+0.010, +0.170], p = 0.08; heldout
++0.040, CI [+0.007, +0.077], p = 0.03.
+
+- **Pre-registered success criterion not met.** On test the gain is positive
+  but its CI includes 0 (n = 30 has little power). No set got significantly
+  worse (no negative delta on any test or heldout set).
+- **Heldout supports the hypothesis** (+0.048, CI excludes 0): the route now
+  fires on paraphrased questions. Caveat: heldout's aggregate had been seen
+  once in Stage 2, although nothing in Stage 2.5 was tuned on it.
+- **Possible optimistic bias on test:** several test questions paraphrase a
+  subsection's opening sentence, which is exactly what the heading index
+  embeds.
+- `HEADING_ROUTE` stays `"lexical"` in `config.py`. Switching the default to
+  `"augment"` is the owner's call given the result above.
 
 ### Results — answer quality (LLM judge)
 
@@ -274,9 +316,9 @@ result is the vector hit.
    echelon scoping when a query names one echelon (English and Hebrew), unit
    words excluded from heading/entity matching, page de-duplication. Dev: 15
    better / 11 worse (p = 0.12) → 27 better / 3 worse (p = 0.0002).
-5. **…and the heldout split showed that gain does not generalize** (above). The
-   next step is semantic, not lexical, routing over the hierarchy — designed in
-   advance and evaluated once on heldout.
+5. **…and the heldout split showed that gain does not generalize** (above).
+   Stage 2.5 replaced word matching with embedding matching over headings:
+   significant on heldout, positive but not significant on the fresh test split.
 6. Fixing the hierarchy also corrected breadcrumbs in the platoon manual (a
    subsection starting on the same page as a new section was filed under the
    wrong one). Text, chunk ids and vectors were unchanged.
@@ -310,9 +352,9 @@ matter is filtered via `FRONT_MATTER_TITLES` in `config.py`.
 - **Stage 1 (done):** hierarchical agentic RAG with a measured baseline.
 - **Stage 2 (done):** Graph RAG over Neo4j with a vector / hierarchy / full
   ablation. Significant on dev, not on heldout — see Evaluation.
-- **Stage 2.5 (next):** semantic routing over the hierarchy (embed section
-  titles and openings instead of matching heading words), evaluated once on
-  heldout.
+- **Stage 2.5 (done):** semantic routing over the hierarchy (embedded
+  section titles + openings). Heldout +0.048 (p = 0.007); fresh test +0.088,
+  CI includes 0 — see Evaluation.
 - **Stage 3 (next):** cross-echelon top-down retrieval — company tasks linked
   to the platoon tasks that execute them (`DECOMPOSES_INTO`, built on the
   `:Concept` bridge), measured on the cross-echelon set.

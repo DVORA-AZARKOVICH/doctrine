@@ -1,6 +1,8 @@
 # HANDOFF — Doctrine RAG project
 
 Written 2026-11-24 for the next AI agent (or person) continuing this project.
+Updated 2026-11-24 (later session): git initialised, Stage 2.5 done — see
+"Stage 2.5 result" below.
 Read this first, then `README.md` (full architecture + measured results) and
 `design/stage3_cross_echelon.md`. Everything below was verified against the
 repo on 2026-11-24: 20/20 pytest pass, Neo4j `doctrine` instance was running.
@@ -34,7 +36,7 @@ same operation at different echelons apart and cite to the page.
 | 1 — Hierarchical agentic RAG + baseline | DONE |
 | 1.5 — contextual retrieval, content_type, drill index, golden eval, judge | DONE |
 | 2 — Graph RAG (Neo4j), vector/hierarchy/full ablation, significance | DONE, result below |
-| 2.5 — semantic routing over the hierarchy | NEXT (not started) |
+| 2.5 — semantic routing over the hierarchy | DONE, result below (primary criterion not met) |
 | 3 — cross-echelon `DECOMPOSES_INTO` | DESIGNED, not started |
 
 ## Key measured results (k=5, doc-aware golden set, 163 Qs)
@@ -56,10 +58,31 @@ same operation at different echelons apart and cite to the page.
 - Historical numbers before 2026-11-06 (recall 0.691, hit@1 0.941, etc.) are
   INFLATED by a page-only matching bug and superseded. Do not quote them.
 
+## Stage 2.5 result (2026-11-24)
+
+Protocol: `design/stage2_5_semantic_routing.md`, committed with a fresh
+`test` split (30 Qs) before any code. Tuned on dev only; the rule picked
+`augment`, m=1, tau=0.50. Results, recall@5:
+
+| | vector | hierarchy | semantic | semantic − vector |
+|---|---|---|---|---|
+| test (30, primary) | 0.687 | 0.691 | 0.775 | +0.088, CI [−0.011, +0.204], p=0.14 |
+| heldout (102, secondary) | 0.761 | 0.770 | 0.810 | +0.048, CI [+0.016, +0.086], p=0.007 |
+| dev (61, tuning) | 0.630 | 0.763 | 0.755 | +0.125 |
+
+- Primary criterion (test CI excludes 0) NOT met; no set got worse.
+- `HEADING_ROUTE` is still `"lexical"` in `config.py`; switching to
+  `"augment"` is the owner's decision. The `test` split has now been seen —
+  do not tune on it.
+- The heading index (`doctrine_headings` Chroma collection) must be rebuilt
+  with `python -m preprocessing.build_heading_index` after any graph rebuild.
+- Golden eval of all 4 modes must be re-run together: `significance.py`
+  intersects question ids and skips split-only runs.
+
 ## Open items (do these first, no API cost)
 
-1. **No git repository.** `git init`, confirm `.gitignore` covers `.env`,
-   `chroma_db/`, `venv/`, `evaluations/results/*.json`, then first commit.
+1. ~~No git repository~~ — done 2026-11-24 (`.pytest_cache/`,
+   `.claude/settings.local.json` added to `.gitignore`).
 2. `Doctrine-RAG-Progress-Report.pdf` (Aug 2026) has the inflated numbers.
    Regenerate / mark superseded using the README tables.
 3. Presentation deck 4/13 slides done
@@ -70,7 +93,7 @@ same operation at different echelons apart and cite to the page.
 
 ## Recommended next work, in order
 
-### A. Stage 2.5 — semantic heading routing (cheap, closes the open question)
+### A. Stage 2.5 — DONE (see result above). Original plan kept for reference:
 
 Hypothesis stated in README: replacing lexical heading matching with embedding
 similarity between the query and section/subsection titles (+ opening
@@ -118,8 +141,10 @@ From the project root, with the venv python, as a module:
 ```bash
 ./venv/Scripts/python.exe -m pytest tests
 ./venv/Scripts/python.exe -m server.chat
-./venv/Scripts/python.exe -m evaluations.code.eval_retrieval_golden --mode vector|hierarchy|full [--split heldout]
-./venv/Scripts/python.exe -m evaluations.code.significance [--split heldout]
+./venv/Scripts/python.exe -m evaluations.code.eval_retrieval_golden --mode vector|hierarchy|full
+./venv/Scripts/python.exe -m evaluations.code.eval_retrieval_golden --mode semantic --route augment
+./venv/Scripts/python.exe -m evaluations.code.significance [--split dev|heldout|test]
+./venv/Scripts/python.exe -m preprocessing.build_heading_index            # OpenAI only
 ./venv/Scripts/python.exe -m evaluations.code.eval_answer_quality --mode full [--set company --set cross] [--limit N]   # API cost
 ./venv/Scripts/python.exe -m preprocessing.build_graph --no-entities      # deterministic layers, no API
 ./venv/Scripts/python.exe -m preprocessing.build_graph --rebuild          # full, API cost
@@ -151,7 +176,9 @@ preprocessing/build_graph.py    4-layer Neo4j builder (--no-entities / --rebuild
 server/rag_agent.py             DoctrineRetriever (search_doctrine = vector + graph expansion) + DoctrineAgent + 6 tools
 server/graph_store.py           GraphStore (writes for build, reads for search; use_entities switch)
 evaluations/code/               eval_retrieval_golden, significance, eval_answer_quality, answer_quality_judge
-evaluations/data/               eval_golden.json (163, split dev/heldout, set platoon/company/cross), eval_questions.json (56)
+evaluations/data/               eval_golden.json (193, split dev/heldout/test, set platoon/company/cross), eval_questions.json (56)
 tests/                          20 pytest: TOC fallback, breadcrumbs, content_type, doc-aware metric, Neo4j integrity (read-only)
 design/stage3_cross_echelon.md  Stage 3 proposal
+design/stage2_5_semantic_routing.md  Stage 2.5 pre-registered protocol
+preprocessing/build_heading_index.py  heading embeddings for the semantic route
 ```
