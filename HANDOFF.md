@@ -199,6 +199,43 @@ chosen after seeing these questions. Pre-register one and evaluate it on new
 cross questions. The links are still useful as an explainable top-down trace
 (`trace_echelon`), which is what the agent prompt uses them for.
 
+## Judge result — FIXED judge, 3-manual corpus (2026-11-24)
+
+The judge was fixed first (HANDOFF item B): `JUDGE_SYSTEM` now penalizes
+true-but-unretrieved facts and adds an echelon-attribution check;
+`JudgeVerdict` gained `echelon_attribution_correct`. Then one `--mode full`
+run over the 56-question judge set. **The run used no Anthropic API credit:
+the answering agent and the judge were Claude Code Opus 4.8 subagents** (model
+set with `/model claude-opus-4-8`), driven by `evaluations/code/judge_offline.py`
+with the SAME system prompts (`rag_agent.SYSTEM_PROMPT`, `JUDGE_SYSTEM`) and
+schema and a no-API retrieval helper, writing `judge_full_checkpoint.jsonl` so
+the normal runner emitted the summary. Caveat for the thesis: the original
+judge ran through the API with adaptive thinking + effort=high; this run is
+the Claude Code variant.
+
+| set | n | faithfulness | completeness | grounding | echelon-attrib |
+|---|---|---|---|---|---|
+| all in-corpus | 50 | 4.16 | 5.0 | 56/56 | 5/5 cross |
+| platoon | 34 | 4.26 | 5.0 | — | — |
+| company | 10 | 3.90 | 5.0 | — | — |
+| cross | 5 | 3.80 | 5.0 | — | 5/5 |
+| battalion | 1 | 5.0 | 5.0 | — | — |
+| out-of-corpus | 6 | n/a | 0 | 6/6 declined | — |
+
+- **The ceiling effect is gone.** Faithfulness now spreads 2-5 (dist: 5×23,
+  4×13, 3×13, 2×1) instead of pinning at 4.96, so the judge separates answers.
+  The fix worked: the sub-5 scores are all answers that add correct doctrine
+  NOT in their retrieved chunks (e.g. q50 cordon-search +detainee/damage
+  handling = 2; the "actions on contact is a procedure not a drill" note again
+  costs a point where the chunks don't say it).
+- **Grounding 56/56 and echelon-attribution 5/5** — every out-of-corpus
+  question was declined, no cross-echelon answer mis-attributed an echelon
+  (incl. q56 battalion XO answered from ATP 3-90.5, not company text).
+- Median answer 436 words (max 1131); cross answers longest (911).
+- Result file `judge_ctx_full_2026-11-24T21-54-14.json`; per-answer reasons in
+  its `rows`. Not comparable to the old 4.96 run (fixed judge + 3 manuals +
+  Claude Code variant). The retrieval mode judged was `full`.
+
 ## Key measured results (k=5, doc-aware golden set, 163 Qs)
 
 | recall@5 | vector | hierarchy graph | full graph | hier − vec |
@@ -212,7 +249,7 @@ cross questions. The links are still useful as an explainable top-down trace
   vs 4.33). Dev fixes were derived from dev itself.
 - Claude-extracted entities add nothing to retrieval (full ≤ hierarchy
   everywhere). Their only value is the `:Concept` bridge for Stage 3.
-- LLM judge (56 Qs, full graph, run on PRE-fix search code): faithfulness 4.96,
+- LLM judge (OLD, superseded by "Judge result" above): faithfulness 4.96,
   completeness 5.0, grounding 56/56. Vector-only subset 4.93/5.0/22/22.
   **Ceiling effect** — the judge cannot separate configs. Do NOT re-run it as is.
 - Historical numbers before 2026-11-06 (recall 0.691, hit@1 0.941, etc.) are
