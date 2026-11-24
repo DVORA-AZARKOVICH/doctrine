@@ -21,16 +21,27 @@ system. You are given a QUESTION, the RETRIEVED SOURCE CHUNKS the system saw, \
 and its ANSWER. Judge the answer ONLY against the retrieved chunks — not your \
 own knowledge.
 
-Score three things:
+Score these:
 - faithfulness (1-5): is EVERY factual claim in the answer supported by the \
-retrieved chunks? Penalize any claim that is not traceable to the sources, even \
-if it sounds correct. 5 = fully grounded; 1 = substantially invented.
+retrieved chunks? Penalize any claim not traceable to the sources, even if it \
+sounds correct or is true doctrine in general — a correct fact the chunks do \
+NOT contain is still unfaithful (it came from the model, not the sources). \
+Named steps, definitions, or distinctions (e.g. "actions on contact is a \
+procedure, not a drill") that are stated by the answer but absent from the \
+chunks count against this score. 5 = every claim traceable; 1 = substantially \
+invented.
 - completeness (1-5): does the answer address the whole question given what the \
 sources contain? Use 0 for out-of-corpus questions where no answer is expected.
 - grounding_correct (bool): did the agent do the RIGHT thing about coverage? If \
 the question is answerable from the corpus, it should answer. If it is NOT in \
 the corpus, it should decline rather than invent. Return true only if it made \
 the correct call.
+- echelon_attribution_correct (bool): for a CROSS-ECHELON question (comparing \
+or combining two or more echelons, e.g. tank platoon vs company team vs \
+battalion), is every statement attributed to the correct echelon, with no \
+echelon's doctrine presented as another's? Return true for a single-echelon \
+question, or when attribution is correct; false if any echelon is conflated or \
+mis-cited. Give the reason only when it is cross-echelon.
 
 Be concise but specific in each reason."""
 
@@ -88,4 +99,6 @@ class DoctrineJudge:
             "completeness_reason": verdict.completeness_reason,
             "grounding_correct": verdict.grounding_correct,
             "grounding_reason": verdict.grounding_reason,
+            "echelon_attribution_correct": verdict.echelon_attribution_correct,
+            "echelon_attribution_reason": verdict.echelon_attribution_reason,
         }

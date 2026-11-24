@@ -144,3 +144,16 @@ class JudgeVerdict(BaseModel):
                     "answer or wrongly refused an in-corpus one."
     )
     grounding_reason: str = Field(description="Brief justification.")
+    echelon_attribution_correct: bool = Field(
+        default=True,
+        description="For cross-echelon answers only (otherwise true): does the "
+                    "answer attribute each statement to the right echelon, never "
+                    "presenting one echelon's doctrine (e.g. company team) as "
+                    "another's (e.g. tank platoon)? False if any echelon is "
+                    "conflated or mis-cited; true if single-echelon or correct."
+    )
+    echelon_attribution_reason: str = Field(
+        default="",
+        description="Brief justification; name any mis-attribution. Empty if the "
+                    "question is not cross-echelon."
+    )

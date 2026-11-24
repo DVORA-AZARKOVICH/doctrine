@@ -47,6 +47,7 @@ def summarize(rows):
     in_corpus = [r for r in rows if r["should_answer"]]
     n_ic = len(in_corpus) or 1
     n_all = len(rows) or 1
+    cross = [r for r in rows if r.get("set", "").startswith("cross")]
     return {
         "n": len(rows),
         "n_in_corpus": len(in_corpus),
@@ -56,6 +57,11 @@ def summarize(rows):
             sum(r["completeness"] for r in in_corpus) / n_ic, 2),
         "grounding_correct_rate": round(
             sum(1 for r in rows if r["grounding_correct"]) / n_all, 3),
+        "echelon_attribution_rate": round(
+            sum(1 for r in cross if r.get("echelon_attribution_correct", True))
+            / (len(cross) or 1), 3) if cross else None,
+        "median_answer_words": sorted(r.get("answer_words", 0) for r in rows)[len(rows) // 2]
+            if rows else 0,
     }
 
 
