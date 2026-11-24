@@ -91,3 +91,12 @@ single-echelon questions.
 3. Verification run → DECOMPOSES_INTO; hand-check 20 links.
 4. Retrieval routing + `trace_echelon`; graph-integrity tests for the new edges.
 5. Golden ablation, then judge on the cross + company sets.
+
+## Result (2026-11-24)
+
+Built and evaluated; see HANDOFF.md "Stage 3 result". 23 verified
+DECOMPOSES_INTO edges (hand-checked precision ~0.91-0.96); the retrieval
+route is a null result (decompose − hierarchy +0.002, p=0.63, n=221) because
+the links reach the top-3 vector hits of only 4/22 cross questions. Success
+criteria not met. `trace_echelon` ships as an explainability tool;
+`DECOMPOSE_ROUTE` stays False.

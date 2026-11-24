@@ -94,6 +94,27 @@ class GraphExtraction(BaseModel):
     relations: List[Relation]
 
 
+# --- Stage 3: cross-echelon decomposition verification ----------------------
+# One call per higher-echelon heading: given its text and up to 5 candidate
+# headings from the next echelon down, say which candidates the lower echelon
+# carries out AS PART OF the higher-echelon task, with a quote from each side.
+
+class CandidateVerdict(BaseModel):
+    candidate: int = Field(description="Index of the candidate (0-based) as listed in the input.")
+    executes: bool = Field(
+        description="True only if the lower-echelon heading describes how the "
+                    "subordinate unit carries out (part of) the higher-echelon "
+                    "task — not merely the same topic at another echelon."
+    )
+    confidence: float = Field(ge=0.0, le=1.0, description="Be strict: 1.0 = the texts state it.")
+    evidence_parent: str = Field(description="Short verbatim quote from the HIGHER-echelon text.")
+    evidence_child: str = Field(description="Short verbatim quote from the LOWER-echelon text.")
+
+
+class DecompositionVerdict(BaseModel):
+    verdicts: List[CandidateVerdict]
+
+
 # --- LLM-as-a-judge --------------------------------------------------------
 
 class JudgeVerdict(BaseModel):

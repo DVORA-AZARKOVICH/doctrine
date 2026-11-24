@@ -2729,5 +2729,416 @@
       }
     ],
     "notes": "atp3-20-15.pdf: Chapter 1: Tactical Fundamentals > SECTION V – PLANNING CONSIDERATIONS > FRATRICIDE AVOIDANCE | atp3_90x1.pdf: Chapter 7: Augmenting Combat Power > SECTION III – PROTECTION > EMPLOY SAFETY TECHNIQUES, INCLUDING FRATRICIDE AVOIDANCE (printed-TOC span; test split written 2026-11-24 BEFORE Stage 2.5 code)"
+  },
+  {
+    "id": "b0_cab_purpose",
+    "set": "battalion",
+    "split": "bat",
+    "question": "What is a combined arms battalion fundamentally expected to do to enemy forces, and what gives it that ability?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      37
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 1 > SECTION III > MISSION (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b1_deploying_cab",
+    "set": "battalion",
+    "split": "bat",
+    "question": "What does a combined arms battalion need in order to reach a distant theater, and what prepositioned equipment sets exist for it?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      38
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 1 > SECTION III > CONSIDERATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b2_second_in_command",
+    "set": "battalion",
+    "split": "bat",
+    "question": "Who is the battalion commander's second in command and chief of staff, and what are that person's two primary responsibilities?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      39
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 1 > SECTION IV > EXECUTIVE OFFICER (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b3_tenets",
+    "set": "battalion",
+    "split": "bat",
+    "question": "Which qualities such as simultaneity, depth, synchronization and flexibility characterize how the Army applies combat power?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      19
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 1 > SECTION I > TENETS OF UNIFIED LAND OPERATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b4_hq_arrangement",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How should the physical arrangement of staff stations and vehicles in the battalion headquarters be designed so information flows efficiently?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      57
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 2 > SECTION II > COMMAND POST LAYOUT (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b5_spectrum",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How does the battalion protect its use of the radio spectrum against enemy jamming and attack the enemy's use of it?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 2 > SECTION III > ELECTROMAGNETIC WARFARE (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b6_hunting_dispersed",
+    "set": "battalion",
+    "split": "bat",
+    "question": "When the enemy operates as small, dispersed elements, what technique does the battalion use to find and destroy them, and how does it resemble area security?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      132
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 3 > SECTION II > SEARCH AND ATTACK (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b7_isolate_village",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How does the battalion isolate a target area and then go through suspect locations to capture enemy forces and contraband?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      133
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 3 > SECTION II > CORDON AND SEARCH (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b8_travel_shapes",
+    "set": "battalion",
+    "split": "bat",
+    "question": "In which geometric arrangements can the whole battalion travel, such as column, wedge or vee, and what are the trade-offs of each?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      108,
+      109,
+      110,
+      111,
+      112
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 3 > SECTION I > MOVEMENT FORMATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b9_counterattack_mass",
+    "set": "battalion",
+    "split": "bat",
+    "question": "In a mobile defense, which element is the dedicated counterattack built from the bulk of available combat power?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      184
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 4 > SECTION V > STRIKING FORCE (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b10_trade_space",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How does a battalion under pressure trade space for time while avoiding becoming decisively engaged?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      185
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 4 > SECTION VI > DELAY (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b11_disengage",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How does the battalion disengage and move away from the enemy, both when it is under enemy pressure and when it is not?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      188,
+      189
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 4 > SECTION VI > WITHDRAWAL (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b12_roe_he",
+    "set": "battalion",
+    "split": "bat",
+    "question": "מהן ההנחיות שקובעות באילו נסיבות ובאילו מגבלות כוחות ארה\"ב יפתחו או ימשיכו בלחימה במבצעי ייצוב של הגדוד?",
+    "language": "he",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      200
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 5 > SECTION II > RULES OF ENGAGEMENT (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b13_civil_agencies",
+    "set": "battalion",
+    "split": "bat",
+    "question": "What distinguishes stability tasks from offense and defense in terms of working with civilian government agencies at battalion level and below?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      198
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 5 > SECTION II > INTERAGENCY COORDINATION (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b14_handover_stability",
+    "set": "battalion",
+    "split": "bat",
+    "question": "During stability tasks, how is responsibility handed over between military units, civilian organizations and the partner nation, and why is each handover risky?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      203
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 5 > SECTION IV > TRANSFER OF AUTHORITY (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b15_supply_convoy",
+    "set": "battalion",
+    "split": "bat",
+    "question": "How does the forward support company push battalion-configured supply loads forward to the companies under a single convoy commander?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      217,
+      218,
+      219
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 6 > SECTION I > LOGISTICS PACKAGE OPERATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b16_first_care_he",
+    "set": "battalion",
+    "split": "bat",
+    "question": "איזה טיפול רפואי ניתן בנקודת הפציעה ובתחנת העזרה של הגדוד, ומי מספק אותו?",
+    "language": "he",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      222,
+      223
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 6 > SECTION III > ROLE 1 MEDICAL SUPPORT (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b17_letters",
+    "set": "battalion",
+    "split": "bat",
+    "question": "Who in the combined arms battalion plans and coordinates the delivery of Soldiers' letters and parcels?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      226
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 6 > SECTION IV > UNIT MAILROOM OPERATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b18_vehicle_spacing",
+    "set": "battalion",
+    "split": "bat",
+    "question": "What are the three ways the battalion can space its vehicles when moving along routes, such as open column or infiltration?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      262
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 7 > SECTION II > TACTICAL ROAD MARCH TECHNIQUES (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b19_advance_element",
+    "set": "battalion",
+    "split": "bat",
+    "question": "Which advance element secures and organizes the battalion's assembly area and guides arriving units, and what are its four responsibilities?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      276
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 7 > SECTION VI > QUARTERING PARTY (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b20_stinger_vehicle",
+    "set": "battalion",
+    "split": "bat",
+    "question": "Which short-range air defense unit armed with Stinger missiles may support the CAB, and what does it consist of?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      279
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 8 > SECTION I > AVENGER PLATOON (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b21_helo_supply_he",
+    "set": "battalion",
+    "split": "bat",
+    "question": "כיצד מתבצעת אספקה במסוקים ליחידות של הגדוד בעמדות מרוחקות, כולל מטען פנימי ותלוי?",
+    "language": "he",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      285
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 8 > SECTION II > AIR RESUPPLY (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b22_sequenced_rounds",
+    "set": "battalion",
+    "split": "bat",
+    "question": "As the battalion closes on an objective, how are mortar and artillery rounds sequenced by weapon system, starting with the largest risk-estimate distance, to keep the enemy suppressed?",
+    "language": "en",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      299,
+      300,
+      301,
+      302,
+      303,
+      304
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 8 > SECTION III > ECHELONMENT OF FIRES / CONCENT OF ECHELONGING FIRES (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "b23_unexploded_he",
+    "set": "battalion",
+    "split": "bat",
+    "question": "מי מטפל עבור הגדוד בהשמדת תחמושת ובנטרול חומרי נפץ שלא התפוצצו, ומהן יכולות הליבה שלו?",
+    "language": "he",
+    "gold_doc": "atp3_90x5.pdf",
+    "gold_pages": [
+      307,
+      308
+    ],
+    "notes": "atp3_90x5.pdf: Chapter 8 > SECTION V > EXPLOSIVE ORDNANCE DISPOSAL (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "bx0_second_in_command",
+    "set": "cross_bat",
+    "split": "bat",
+    "question": "How do the duties of the second in command differ between a combined arms battalion and a company team?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          39
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          24
+        ]
+      }
+    ],
+    "notes": "atp3_90x5.pdf Ch1 > SECTION IV > EXECUTIVE OFFICER | atp3_90x1.pdf Ch1 > SECTION III > EXECUTIVE OFFICER (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "bx1_isolate_area_3lvl",
+    "set": "cross_bat",
+    "split": "bat",
+    "question": "How is isolating a suspect area and then combing it for enemy and contraband organized at battalion, company team and tank platoon level?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          133
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          49,
+          50,
+          51,
+          52,
+          53
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          88
+        ]
+      }
+    ],
+    "notes": "atp3_90x5.pdf CORDON AND SEARCH | atp3_90x1.pdf CORDON AND SEARCH | atp3-20-15.pdf SUPPORT CORDON AND SEARCH OPERATIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "bx2_advance_element_3lvl",
+    "set": "cross_bat",
+    "split": "bat",
+    "question": "What does the advance element that prepares an assembly area do at battalion, company team and tank platoon level?",
+    "language": "en",
+    "gold": [
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          276
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          114
+        ]
+      },
+      {
+        "file": "atp3-20-15.pdf",
+        "pages": [
+          105
+        ]
+      }
+    ],
+    "notes": "atp3_90x5.pdf QUARTERING PARTY | atp3_90x1.pdf QUARTERING PARTY OPERATIONS | atp3-20-15.pdf QUARTERING PARTY ACTIONS (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
+  },
+  {
+    "id": "bx3_hunting_dispersed_he",
+    "set": "cross_bat",
+    "split": "bat",
+    "question": "כאשר האויב פועל בחוליות קטנות ומפוזרות, במה שונה הטכניקה של הגדוד לאיתורו והשמדתו מזו של הצוות הפלוגתי?",
+    "language": "he",
+    "gold": [
+      {
+        "file": "atp3_90x5.pdf",
+        "pages": [
+          132
+        ]
+      },
+      {
+        "file": "atp3_90x1.pdf",
+        "pages": [
+          47,
+          48
+        ]
+      }
+    ],
+    "notes": "atp3_90x5.pdf SEARCH AND ATTACK | atp3_90x1.pdf SEARCH AND ATTACK (printed-TOC span; bat split written 2026-11-24 after the battalion build, before any retrieval on it)"
   }
 ]

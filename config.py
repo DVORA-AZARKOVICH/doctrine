@@ -80,6 +80,11 @@ FRONT_MATTER_TITLES = [
 # Echelon order, highest first. "Search from echelon X" means X and every
 # echelon below it that the manifest covers (battalion > company > platoon).
 ECHELON_ORDER = ["battalion", "company", "platoon", "tank"]
+# Stage 3 (design/stage3_cross_echelon.md): add the chunks of the lower-echelon
+# headings that the top vector hits DECOMPOSE_INTO, for cross-echelon queries
+# only. Off by default until the golden ablation says otherwise.
+DECOMPOSE_ROUTE = False
+DECOMPOSE_SEEDS = 3          # top vector hits whose headings are followed down
 
 # Graph extraction / expansion knobs (Stage 2).
 # RELATES_TO edges (Claude-extracted concept links) are only written when the

@@ -253,6 +253,131 @@ class GraphStore:
             source_chunk_id=source_chunk_id,
         )
 
+    # -- Stage 3: cross-echelon links ----------------------------------------
+
+    def heading_concepts(self, source_file):
+        """Every Section/Subsection of one manual that directly holds chunks,
+        with its node key, page span, chunk ids (page order) and the set of
+        :Concept names its chunks mention (via Entity-INSTANCE_OF->Concept),
+        excluding concepts typed 'echelon' (unit names bridge everything)."""
+        rows = self._run(
+            """
+            MATCH (h)-[:HAS_CHUNK]->(c:Chunk)
+            WHERE (h:Section OR h:Subsection) AND h.source_file = $sf
+            WITH h, c ORDER BY c.page_number, c.chunk_id
+            WITH h, collect(c) AS chunks
+            OPTIONAL MATCH (h)-[:HAS_CHUNK]->(:Chunk)-[:MENTIONS]->(e:Entity)-[:INSTANCE_OF]->(k:Concept)
+            WHERE e.entity_type <> 'echelon'
+            RETURN CASE WHEN h:Subsection THEN 'Subsection' ELSE 'Section' END AS level,
+                   h.source_file AS source_file, h.chapter AS chapter,
+                   h.section AS section, h.title AS title,
+                   [c IN chunks | c.chunk_id] AS chunk_ids,
+                   chunks[0].page_number AS page_start,
+                   chunks[-1].page_number AS page_end,
+                   collect(DISTINCT k.name) AS concepts
+            ORDER BY page_start, title
+            """,
+            sf=source_file,
+        )
+        return [dict(r) for r in rows]
+
+    def merge_subordinate_echelon(self, upper_file, lower_file):
+        """(:Document upper)-[:SUBORDINATE_ECHELON]->(:Document lower)."""
+        self._run(
+            """
+            MATCH (u:Document {source_file: $u}), (l:Document {source_file: $l})
+            MERGE (u)-[:SUBORDINATE_ECHELON]->(l)
+            """,
+            u=upper_file, l=lower_file,
+        )
+
+    def merge_decomposes_into(self, upper, lower, props):
+        """(:Section|:Subsection upper)-[:DECOMPOSES_INTO {props}]->(lower).
+        upper/lower are node keys (level, source_file, chapter, section, title)."""
+        self._run(
+            """
+            MATCH (a {source_file: $u.source_file, chapter: $u.chapter, title: $u.title})
+            WHERE (($u.level = 'Subsection' AND a:Subsection AND a.section = $u.section)
+                   OR ($u.level = 'Section' AND a:Section))
+            MATCH (b {source_file: $l.source_file, chapter: $l.chapter, title: $l.title})
+            WHERE (($l.level = 'Subsection' AND b:Subsection AND b.section = $l.section)
+                   OR ($l.level = 'Section' AND b:Section))
+            MERGE (a)-[r:DECOMPOSES_INTO]->(b)
+            SET r += $props
+            """,
+            u=dict(upper), l=dict(lower), props=dict(props),
+        )
+
+    def delete_decomposes_into(self):
+        self._run("MATCH ()-[r:DECOMPOSES_INTO]->() DELETE r")
+
+    def decomposed_chunk_ids(self, chunk_ids, allowed_files=None, limit=6):
+        """Chunks of the lower-echelon headings that the headings holding
+        ``chunk_ids`` decompose into (one hop, best confidence first, then
+        page). ``allowed_files`` restricts the lower manuals."""
+        rows = self._run(
+            """
+            MATCH (seed:Chunk) WHERE seed.chunk_id IN $ids
+            MATCH (h)-[:HAS_CHUNK]->(seed)
+            MATCH (h)-[r:DECOMPOSES_INTO]->(low)-[:HAS_CHUNK]->(c:Chunk)
+            WHERE $allowed IS NULL OR c.source_file IN $allowed
+            WITH c, max(r.confidence) AS conf
+            RETURN c.chunk_id AS cid
+            ORDER BY conf DESC, c.page_number
+            LIMIT $limit
+            """,
+            ids=list(chunk_ids),
+            allowed=sorted(allowed_files) if allowed_files else None,
+            limit=limit,
+        )
+        return [r["cid"] for r in rows]
+
+    def decomposition_tree(self, chunk_ids, max_depth=2):
+        """DECOMPOSES_INTO edges reachable downward (1..max_depth hops) from the
+        headings that hold ``chunk_ids``: battalion -> company -> platoon."""
+        rows = self._run(
+            f"""
+            MATCH (seed:Chunk) WHERE seed.chunk_id IN $ids
+            MATCH (h)-[:HAS_CHUNK]->(seed)
+            WITH DISTINCT h
+            MATCH p = (h)-[:DECOMPOSES_INTO*1..{int(max_depth)}]->(:Section|Subsection)
+            UNWIND relationships(p) AS r
+            WITH DISTINCT r, startNode(r) AS a, endNode(r) AS b
+            RETURN a.source_file AS upper_file, a.chapter AS upper_chapter,
+                   coalesce(a.section, '') AS upper_section, a.title AS upper_title,
+                   b.source_file AS lower_file, b.chapter AS lower_chapter,
+                   coalesce(b.section, '') AS lower_section, b.title AS lower_title,
+                   r.confidence AS confidence, r.evidence_parent AS evidence_parent,
+                   r.evidence_child AS evidence_child,
+                   r.upper_pages AS upper_pages, r.lower_pages AS lower_pages
+            ORDER BY upper_file, confidence DESC
+            """,
+            ids=list(chunk_ids),
+        )
+        return [dict(r) for r in rows]
+
+    def trace_links(self, chunk_ids):
+        """For the headings holding ``chunk_ids``: their DECOMPOSES_INTO links
+        down (and the links up into them), with evidence — for trace_echelon."""
+        rows = self._run(
+            """
+            MATCH (seed:Chunk) WHERE seed.chunk_id IN $ids
+            MATCH (h)-[:HAS_CHUNK]->(seed)
+            WITH DISTINCT h
+            MATCH (a)-[r:DECOMPOSES_INTO]->(b) WHERE a = h OR b = h
+            RETURN a.source_file AS upper_file, a.chapter AS upper_chapter,
+                   coalesce(a.section, '') AS upper_section, a.title AS upper_title,
+                   b.source_file AS lower_file, b.chapter AS lower_chapter,
+                   coalesce(b.section, '') AS lower_section, b.title AS lower_title,
+                   r.confidence AS confidence, r.evidence_parent AS evidence_parent,
+                   r.evidence_child AS evidence_child,
+                   r.upper_pages AS upper_pages, r.lower_pages AS lower_pages
+            ORDER BY confidence DESC
+            """,
+            ids=list(chunk_ids),
+        )
+        return [dict(r) for r in rows]
+
     # -- query-time reads (DoctrineRetriever) -------------------------------
 
     def heading_nodes(self):

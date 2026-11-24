@@ -52,7 +52,7 @@ same operation at different echelons apart and cite to the page.
 | 2 — Graph RAG (Neo4j), vector/hierarchy/full ablation, significance | DONE, result below |
 | 2.5 — semantic routing over the hierarchy | DONE, result below (primary criterion not met) |
 | 2.6 — third manual: battalion (ATP 3-90.5) + top-down echelon search | BUILD DONE + golden re-run; no battalion golden Qs yet (see next section) |
-| 3 — cross-echelon `DECOMPOSES_INTO` | DESIGNED, not started; now 3 levels (battalion > company > platoon) |
+| 3 — cross-echelon `DECOMPOSES_INTO` | BUILT + evaluated: 23 verified links, retrieval effect NULL (see "Stage 3 result") |
 
 Decision still owed by the owner: `HEADING_ROUTE` in `config.py` is `"lexical"`;
 Stage 2.5 showed `"augment"` is better on heldout (p=0.007) but missed the
@@ -139,8 +139,65 @@ New baseline, NOT comparable to the 2-manual tables below. Nothing re-tuned.
   `h28`: 0.0 in every mode.
 - Logs: `golden_ctx_vector_2026-11-24T11-30-11.json`, `golden_ctx_hierarchy_2026-11-24T11-31-31.json`, `golden_ctx_full_2026-11-24T11-32-46.json`, `golden_ctx_semantic_2026-11-24T11-35-01.json`,
   `significance_recall_at_k_{dev,heldout,test}.json` (overwritten).
-- Still no battalion golden questions: write ~20 (gold = file + pages, same
-  method) before reporting any battalion recall. Judge not re-run.
+- Battalion golden questions now exist (`bat` split, see "Stage 3 result").
+  Judge not re-run: the agent itself needs Anthropic API credit.
+
+## Stage 3 result (2026-11-24)
+
+Followed `design/stage3_cross_echelon.md` steps 1-4 and the golden part of 5.
+
+**`bat` split (28 Qs, written after the build, before any retrieval on it):**
+24 `battalion` (4 HE) + 4 `cross_bat` (2 of them span all three manuals).
+Same method as `test`: one question per uncovered subsection, gold =
+printed-TOC span, no heading word of the gold subsection in the question
+(checked in the generator, scratchpad `add_battalion_golden.py`; backup
+`eval_golden.before_bat.json`). Golden set now 221.
+
+| recall@5, bat | vector | hierarchy | semantic | semantic − vector | semantic − hierarchy |
+|---|---|---|---|---|---|
+| battalion (24) | 0.640 | 0.585 | 0.782 | +0.142, CI [+0.014, +0.292], p=0.060 | +0.197, p=0.035 |
+| all bat (28) | 0.607 | 0.559 | 0.728 | +0.121, CI [+0.012, +0.252], p=0.061 | +0.169, p=0.033 |
+
+**Links built (no API; verification by Claude Code subagents with
+`VERIFY_SYSTEM` + `schemas.DecompositionVerdict`, same as `--verify-api`).**
+- `preprocessing/build_echelon_links.py --candidates | --verify-api | --write`;
+  caches `cache/echelon_links/candidates.json`, `verified.json`.
+- Candidates: IDF-weighted Jaccard of `:Concept`s per heading (echelon-type
+  concepts dropped) + title bonus only with topical agreement; top 5.
+  280 upper headings (149 battalion->company, 131 company->platoon).
+- Verification: 104/1240 candidate verdicts executes=true, only 23 at
+  confidence >= 0.7 -> **23 `DECOMPOSES_INTO` edges** (12 company->platoon,
+  11 battalion->company) + 2 `SUBORDINATE_ECHELON`. Most "same procedure at
+  both echelons" pairs were judged NOT a decomposition, per the prompt.
+- **Hand-check of all 23:** 21 correct, 1 borderline (company CONSOLIDATION ->
+  platoon TRANSITION, parallel task lists), 1 wrong (COORDINATE AIR AND
+  MISSILE DEFENSE -> platoon ACTIVE AMD, same procedure, no execution link).
+  Precision ~0.91-0.96.
+- `trace_echelon(topic, top_echelon)` agent tool (8th tool) walks the links
+  down 2 hops with quotes and pages; e.g. battalion LINKUP -> company PHASES
+  OF LINKUP -> platoon CONDUCT LINKUP.
+- Retrieval: `config.DECOMPOSE_ROUTE` (default **False**): for a
+  cross-echelon query (2+ echelons named, or one + a comparison cue) the
+  chunks of headings the top-3 vector hits DECOMPOSE_INTO are ranked first
+  among the graph adds; same caps/guardrails.
+- New metric `evaluations/code/coverage.py`: all-manual coverage@k (top-k has
+  a gold page from EVERY gold manual).
+
+**Ablation (221 Qs; decompose = hierarchy + route, semantic_decompose =
+semantic + route):** decompose − hierarchy +0.002 (p=0.63; 2 better / 2 worse
+/ 217 tied); semantic_decompose − semantic −0.000 (p=1.0). cross (18):
++0.026 / −0.005, n.s. cross_bat (4): no change. Coverage, cross+cross_bat
+(22): vector 0.591, hierarchy 0.455, semantic 0.545, decompose 0.545,
+semantic_decompose 0.545; cross_bat 0.25 in every mode.
+
+**Verdict: the Stage 3 success criteria are NOT met (null result).** Why,
+measured: the cross cue fires on 22/22 cross questions, but the top-3 vector
+hits sit in a linked heading for only 4/22 — 23 edges are too sparse.
+Candidate fixes (follow links in BOTH directions; gate at 0.5 instead of 0.7,
+which gives 104 edges at lower precision) were NOT tried: they would be
+chosen after seeing these questions. Pre-register one and evaluate it on new
+cross questions. The links are still useful as an explainable top-down trace
+(`trace_echelon`), which is what the agent prompt uses them for.
 
 ## Key measured results (k=5, doc-aware golden set, 163 Qs)
 

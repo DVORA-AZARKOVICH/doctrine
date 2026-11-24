@@ -111,12 +111,13 @@ def summarize(rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--k", type=int, default=5, help="top-k to evaluate")
-    parser.add_argument("--mode", choices=["full", "hierarchy", "semantic", "vector"],
+    parser.add_argument("--mode", choices=["full", "hierarchy", "semantic", "vector",
+                                           "decompose", "semantic_decompose"],
                         default="full",
                         help="full = graph incl. Claude entities; hierarchy = "
                              "graph without the entity route; semantic = hierarchy "
                              "with the Stage 2.5 heading route; vector = Stage 1")
-    parser.add_argument("--split", choices=["dev", "heldout", "test"],
+    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat"],
                         help="only retrieve questions of this split (tuning uses dev)")
     parser.add_argument("--route", choices=["replace", "augment"],
                         help="semantic mode: override HEADING_ROUTE")
@@ -133,12 +134,15 @@ def main():
         retriever.graph = None
     elif retriever.graph is None:
         raise SystemExit(f"--mode {args.mode} needs Neo4j, which is unreachable")
-    elif args.mode in ("hierarchy", "semantic"):
+    elif args.mode in ("hierarchy", "semantic", "decompose", "semantic_decompose"):
         retriever.graph.use_entities = False
-    if args.mode in ("hierarchy", "full"):
+    # Stage 3 ablation: decompose = hierarchy + DECOMPOSES_INTO route,
+    # semantic_decompose = semantic + DECOMPOSES_INTO route.
+    retriever.decompose_route = args.mode in ("decompose", "semantic_decompose")
+    if args.mode in ("hierarchy", "full", "decompose"):
         # The Stage-2 configurations stay lexical whatever config.py says.
         retriever.heading_route = "lexical"
-    elif args.mode == "semantic":
+    elif args.mode in ("semantic", "semantic_decompose"):
         if retriever.headings is None:
             raise SystemExit("--mode semantic needs the heading index "
                              "(python -m preprocessing.build_heading_index)")

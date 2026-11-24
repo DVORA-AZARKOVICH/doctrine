@@ -24,7 +24,7 @@ from config import (
     EMBED_MODEL, AGENT_MODEL,
     RELATES_TO_MIN_CONFIDENCE, GRAPH_EXPAND_MAX_ADD,
     HEADINGS_COLLECTION, HEADING_ROUTE, HEADING_TOP_M, HEADING_MIN_SIM,
-    ECHELON_ORDER,
+    ECHELON_ORDER, DECOMPOSE_ROUTE, DECOMPOSE_SEEDS,
 )
 from preprocessing.pdf_processor import PDFProcessor
 
@@ -52,7 +52,7 @@ document; (2) "Common to both" — what the doctrine states identically; \
 (3) "Key differences" — who executes, who reports to whom, scale, and \
 echelon-specific steps. Never attribute one echelon's text to the other; if \
 the corpus covers only one echelon for that topic, say so explicitly.
-- TOP-DOWN (HIERARCHICAL) questions: when the user names a starting echelon and wants it AND the echelons under it ("from the battalion down", "what does each level do", or a message prefixed [Search scope: from <echelon> down]), call search_echelon_hierarchy with that top_echelon. The corpus echelons, highest first, are battalion > company > platoon. Answer top-down: one section per echelon, highest first, each citing only its own document; then "How the levels connect" — state a link between levels (the company executes X as part of the battalion's Y) ONLY where the retrieved text itself says so, and say plainly when the doctrine does not spell out the link. If an echelon returned nothing relevant, say that echelon's manual does not cover the topic.
+- TOP-DOWN (HIERARCHICAL) questions: when the user names a starting echelon and wants it AND the echelons under it ("from the battalion down", "what does each level do", or a message prefixed [Search scope: from <echelon> down]), call search_echelon_hierarchy with that top_echelon. The corpus echelons, highest first, are battalion > company > platoon. Answer top-down: one section per echelon, highest first, each citing only its own document; then "How the levels connect" — call trace_echelon for verified links; state a link between levels (the company executes X as part of the battalion's Y) ONLY where the retrieved text itself says so, and say plainly when the doctrine does not spell out the link. If an echelon returned nothing relevant, say that echelon's manual does not cover the topic.
 - IMPORTANT — battle drills vs. tactical procedures: the doctrine distinguishes \
 BATTLE DRILLS (rehearsed, immediate, reflexive reactions on contact — e.g. \
 "React to Contact", "Change Formation") from TACTICAL PROCEDURES (deliberate, \
@@ -109,6 +109,8 @@ class DoctrineRetriever:
         self.heading_route = HEADING_ROUTE
         self.heading_top_m = HEADING_TOP_M
         self.heading_min_sim = HEADING_MIN_SIM
+        # Stage 3 — DECOMPOSES_INTO expansion for cross-echelon queries.
+        self.decompose_route = DECOMPOSE_ROUTE
         self.headings = None
         try:
             self.headings = self.chroma.get_collection(HEADINGS_COLLECTION)
@@ -224,6 +226,53 @@ class DoctrineRetriever:
         return {ech for ech, words in self._ECHELON_WORDS.items()
                 if any(w in q for w in words)}
 
+    # Words that make a query cross-echelon even when it names one echelon.
+    _CROSS_CUES = ("compare", "comparison", "differ", "difference", "versus", " vs",
+                   "both", "each echelon", "each level", "carry out", "carries out",
+                   "השווה", "השוואה", "הבדל", "שונה", "לעומת", "כל דרג")
+
+    def _is_cross_echelon(self, query: str) -> bool:
+        """Two or more echelons named, or one named with a comparison cue."""
+        q = query.lower()
+        n = len(self._query_echelons(query))
+        return n >= 2 or (n >= 1 and any(c in q for c in self._CROSS_CUES))
+
+    def trace_echelon(self, topic: str, top_echelon: Optional[str] = None,
+                      n_seed: int = 3) -> Dict:
+        """Top-down trace of one topic through the DECOMPOSES_INTO links: the
+        best-matching heading(s) in the top echelon's manual, then the lower-
+        echelon headings that carry it out (up to two hops), with evidence."""
+        top = (top_echelon or "").strip().lower() or next(
+            (e for e in ECHELON_ORDER if e in {d.get("echelon") for d in self.manifest}), "")
+        seeds = self.search_doctrine(topic, echelon=top, n_results=n_seed)
+        if self.graph is None:
+            return {"top_echelon": top, "start": seeds, "links": [],
+                    "note": "knowledge graph unavailable"}
+        ids = self._chunk_ids_for(seeds)
+        links = self.graph.decomposition_tree(ids, max_depth=2) if ids else []
+        titles = {d["file"]: f"{d['title']} ({d.get('echelon')})" for d in self.manifest}
+        for l in links:
+            l["upper_document"] = titles.get(l["upper_file"], l["upper_file"])
+            l["lower_document"] = titles.get(l["lower_file"], l["lower_file"])
+        return {"top_echelon": top,
+                "start": [{k: h.get(k) for k in ("document", "breadcrumb", "page_number")}
+                          for h in seeds],
+                "links": links}
+
+    def _chunk_ids_for(self, hits: List[Dict]) -> List[str]:
+        """chunk ids of returned hits (search_doctrine strips them), looked up
+        by (source_file, page, text)."""
+        ids = []
+        for h in hits:
+            got = self.collection.get(
+                where={"$and": [{"source_file": h["source_file"]},
+                                {"page_number": h["page_number"]}]},
+                include=["documents"])
+            for cid, doc in zip(got["ids"], got["documents"]):
+                if doc == h["text"]:
+                    ids.append(cid)
+        return ids
+
     def echelons_from(self, top: str) -> List[str]:
         """``top`` and every echelon below it that the corpus covers, highest
         first, following config.ECHELON_ORDER (battalion > company > platoon).
@@ -331,7 +380,15 @@ class DoctrineRetriever:
             add_ids = self.graph.expand_chunk_ids(
                 seed_ids, self._query_terms(query),
                 heading_keys=heading_keys, heading_route=self.heading_route,
-            )[:GRAPH_EXPAND_MAX_ADD]
+            )
+            # Stage 3: a cross-echelon query also gets the chunks of the
+            # lower-echelon headings that the top vector hits' headings
+            # DECOMPOSE_INTO — ranked first among the graph adds, same caps.
+            if self.decompose_route and allowed is None and self._is_cross_echelon(query):
+                dec = self.graph.decomposed_chunk_ids(
+                    seed_ids[:DECOMPOSE_SEEDS], limit=GRAPH_EXPAND_MAX_ADD)
+                add_ids = dec + [c for c in add_ids if c not in dec]
+            add_ids = add_ids[:GRAPH_EXPAND_MAX_ADD]
             graph_hits = self._fetch_chunks_by_id(add_ids)
         except Exception as e:  # noqa: BLE001 — never let the graph break search
             print(f"[graph] expansion failed, vector-only: {e}")
@@ -532,6 +589,30 @@ def search_echelon_hierarchy(query: str, top_echelon: str, n_per_echelon: int = 
 
 
 @beta_tool
+def trace_echelon(topic: str, top_echelon: str = "") -> str:
+    """Trace one operation or task DOWN the command hierarchy through the
+    knowledge graph's verified DECOMPOSES_INTO links: the matching heading in
+    the top echelon's manual, then the headings of the echelons below that
+    carry it out (battalion -> company team -> tank platoon), each link with a
+    verbatim quote from both manuals and its pages. Use it first for "how does
+    the company/platoon carry out the battalion's X" or "how do the levels
+    connect" questions, then read the linked sections with search_doctrine or
+    get_section. Only the links returned are doctrine-backed; do not infer others.
+
+    Args:
+        topic: The operation or task, e.g. "movement to contact".
+        top_echelon: Optional. Where to start: "battalion", "company" or
+            "platoon". Default: the highest echelon in the corpus.
+    """
+    result = _get_retriever().trace_echelon(topic, top_echelon or None)
+    if not result.get("links"):
+        result["note"] = ("No verified cross-echelon links for this topic; the "
+                          "doctrine does not state how the levels connect here, "
+                          "or the link was not verified. Use search_echelon_hierarchy.")
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@beta_tool
 def list_battle_drills(source: str = "") -> str:
     """Return the structured index of battle drills (name, trigger, immediate
     actions, source). Use this to answer "what battle drills exist?" precisely.
@@ -626,7 +707,7 @@ def query_graph(entity: str = "", section: str = "", chapter: str = "") -> str:
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-TOOLS = [search_doctrine, search_echelon_hierarchy, browse_hierarchy, get_section,
+TOOLS = [search_doctrine, search_echelon_hierarchy, trace_echelon, browse_hierarchy, get_section,
          list_documents, list_battle_drills, query_graph]
 
 

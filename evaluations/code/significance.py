@@ -23,9 +23,13 @@ import argparse
 
 from config import EVAL_RESULTS_DIR
 
-MODES = ["vector", "hierarchy", "full", "semantic"]
+MODES = ["vector", "hierarchy", "full", "semantic", "decompose", "semantic_decompose"]
+# Stage 3 ablation pairs (decompose = hierarchy + DECOMPOSES_INTO route,
+# semantic_decompose = semantic + DECOMPOSES_INTO route) are compared only
+# when those runs exist.
 PAIRS = [("vector", "hierarchy"), ("vector", "full"), ("hierarchy", "full"),
-         ("vector", "semantic"), ("hierarchy", "semantic")]
+         ("vector", "semantic"), ("hierarchy", "semantic"),
+         ("hierarchy", "decompose"), ("semantic", "semantic_decompose")]
 
 
 def latest_run(mode):
@@ -101,7 +105,7 @@ def main():
     parser.add_argument("--boot", type=int, default=10000)
     parser.add_argument("--perm", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--split", choices=["dev", "heldout", "test"],
+    parser.add_argument("--split", choices=["dev", "heldout", "test", "bat"],
                         help="only questions of this split (heldout = written after the search fixes; test = written before Stage 2.5 code)")
     args = parser.parse_args()
 
@@ -110,7 +114,10 @@ def main():
         raise SystemExit("Need golden runs for vector and at least one graph mode.")
     rng = random.Random(args.seed)
     results = []
-    for sets in ([], ["platoon"], ["company"], ["cross"]):
+    present = {r["set"] for run in runs.values() for r in run["rows"]}
+    for sets in ([], ["platoon"], ["company"], ["cross"], ["battalion"], ["cross_bat"]):
+        if sets and sets[0] not in present:
+            continue
         results += compare(runs, args.metric, sets, rng, args.boot, args.perm, args.split)
 
     out_path = os.path.join(EVAL_RESULTS_DIR, f"significance_{args.metric}{'_' + args.split if args.split else ''}.json")

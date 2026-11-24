@@ -54,3 +54,37 @@ def test_entities_are_per_document_and_linked_to_a_concept(graph):
 def test_every_chunk_hangs_off_the_hierarchy(graph):
     assert _one(graph, """
         MATCH (c:Chunk) WHERE NOT ()-[:HAS_CHUNK]->(c) RETURN count(c)""") == 0
+
+
+# --- Stage 3: cross-echelon links ---------------------------------------------
+
+def _echelon_rank():
+    import json
+    from config import MANIFEST_PATH, ECHELON_ORDER
+    with open(MANIFEST_PATH, encoding="utf-8") as f:
+        return {d["file"]: ECHELON_ORDER.index(d["echelon"]) for d in json.load(f)}
+
+
+def test_subordinate_echelon_goes_one_level_down(graph):
+    rank = _echelon_rank()
+    for r in graph._run("""MATCH (a:Document)-[:SUBORDINATE_ECHELON]->(b:Document)
+                           RETURN a.source_file AS a, b.source_file AS b"""):
+        assert rank[r["b"]] == rank[r["a"]] + 1, (r["a"], r["b"])
+
+
+def test_decomposes_into_links_adjacent_echelons_with_evidence(graph):
+    """Every DECOMPOSES_INTO edge goes from a heading of one manual to a heading
+    of the manual exactly one echelon below, passed the confidence gate, and
+    carries a quote from each side (the graph must not invent structure)."""
+    from preprocessing.build_echelon_links import DECOMPOSES_MIN_CONFIDENCE
+    rank = _echelon_rank()
+    rows = graph._run("""MATCH (a)-[r:DECOMPOSES_INTO]->(b)
+                         RETURN a.source_file AS a, b.source_file AS b,
+                                r.confidence AS c, r.evidence_parent AS ep,
+                                r.evidence_child AS ec,
+                                (a:Section OR a:Subsection) AND (b:Section OR b:Subsection) AS headings""")
+    for r in rows:
+        assert r["headings"]
+        assert rank[r["b"]] == rank[r["a"]] + 1, (r["a"], r["b"])
+        assert r["c"] >= DECOMPOSES_MIN_CONFIDENCE
+        assert r["ep"] and r["ec"]
