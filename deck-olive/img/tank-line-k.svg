@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 170" width="1760" height="680" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- gun barrel -->
+  <rect x="292" y="47" width="140" height="9" rx="4.5"/>
+  <rect x="356" y="44" width="22" height="15" rx="3"/>
+  <line x1="432" y1="51.5" x2="440" y2="51.5"/>
+  <!-- turret -->
+  <path d="M118 74 L134 44 L252 44 L296 58 L304 74 Z"/>
+  <rect x="166" y="37" width="34" height="7" rx="2"/>
+  <rect x="214" y="39" width="22" height="5" rx="2"/>
+  <line x1="142" y1="44" x2="130" y2="12"/>
+  <!-- hull -->
+  <path d="M26 104 L42 74 L296 74 L340 66 L382 104 Z"/>
+  <line x1="60" y1="88" x2="120" y2="88"/>
+  <rect x="300" y="78" width="30" height="10" rx="2"/>
+  <!-- track -->
+  <rect x="18" y="100" width="376" height="52" rx="26"/>
+  <!-- road wheels -->
+  <circle cx="64" cy="126" r="16"/><circle cx="64" cy="126" r="6"/>
+  <circle cx="108" cy="126" r="16"/><circle cx="108" cy="126" r="6"/>
+  <circle cx="152" cy="126" r="16"/><circle cx="152" cy="126" r="6"/>
+  <circle cx="196" cy="126" r="16"/><circle cx="196" cy="126" r="6"/>
+  <circle cx="240" cy="126" r="16"/><circle cx="240" cy="126" r="6"/>
+  <circle cx="284" cy="126" r="16"/><circle cx="284" cy="126" r="6"/>
+  <circle cx="328" cy="126" r="16"/><circle cx="328" cy="126" r="6"/>
+  <!-- sprockets -->
+  <circle cx="34" cy="118" r="9"/>
+  <circle cx="372" cy="118" r="9"/>
+  <!-- ground line -->
+  <line x1="0" y1="162" x2="440" y2="162" stroke-dasharray="6 8" stroke-width="1.5"/>
+</svg>

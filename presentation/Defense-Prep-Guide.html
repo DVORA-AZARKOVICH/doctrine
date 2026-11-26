@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defense Prep Guide</title>
+<style>
+  :root { --text:#1F2A37; --muted:#5B6B7F; --teal:#2A9D8F; --tint:#DDF1EE; --card:#F3F6F9; --line:#E2E8F0; --coral:#E07A5F; --coraltint:#FBE3DA; --orange:#F2A65A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--text); font-family:"Segoe UI", Arial, sans-serif; font-size:13.5px; line-height:1.55; }
+  .page { max-width: 820px; margin: 0 auto; padding: 32px 28px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 34px 0 10px; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: 6px; page-break-after: avoid; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .slide { background: var(--card); border-radius: 10px; padding: 12px 16px; margin: 10px 0; page-break-inside: avoid; }
+  .slide .head { display:flex; gap:10px; align-items:baseline; }
+  .num { background: var(--teal); color:#fff; border-radius: 6px; padding: 0 8px; font-weight: 600; font-size: 12px; }
+  .time { margin-inline-start:auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .lbl { font-weight: 600; }
+  .say { direction: ltr; text-align: left; background:#fff; border:1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0 2px; font-style: italic; }
+  .tip { background: var(--tint); border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+  .warn { background: var(--coraltint); border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+  ul { margin: 4px 0; padding-inline-start: 20px; }
+  li { margin: 2px 0; }
+  .en { direction: ltr; unicode-bidi: embed; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: right; vertical-align: top; }
+  th { background: var(--card); }
+  .qa { border:1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; page-break-inside: avoid; }
+  .q { font-weight: 600; }
+  .q .en { font-weight: 600; }
+  .a { margin-top: 4px; }
+  .box3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { background: var(--card); border-radius: 10px; padding: 10px; text-align:center; }
+  .kpi b { display:block; font-size: 20px; color: var(--teal); }
+  @media print { .page { padding: 0 6px; } h2 { margin-top: 22px; } }
+  @media (max-width: 600px) { .box3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>הכנה להגנה: מעבר על כל שקף</h1>
+<p class="sub">Hierarchical Agentic Graph RAG for Military Doctrine · 35 שקפים · 30 דקות כולל שאלות</p>
+
+<h2>שלושה משפטים שחייבים לצאת מהחדר</h2>
+<div class="box3">
+  <div class="kpi"><b>הבעיה</b>אותה פעולה מופיעה כמעט מילה במילה בכמה דרגים, ו-RAG רגיל מערבב ביניהם.</div>
+  <div class="kpi"><b>הפתרון</b>כל מקטע יודע את מקומו בעץ; Graph RAG ו-Semantic routing מעל וקטורים; סוכן שעונה דרג-דרג ומצטט עמוד.</div>
+  <div class="kpi"><b>ההערכה</b>+0.048 recall@5 מובהק (p=0.016), נמדד ביושר: פיצולים, רישום מקדים, וגם מה שלא עבד.</div>
+</div>
+
+<h2>חלוקת זמן מומלצת (כ-28 דקות בלי דילוגים; עם רשימת הדילוג כ-26)</h2>
+<table>
+  <tr><th>חלק</th><th>שקפים</th><th>זמן</th></tr>
+  <tr><td>פתיחה: מוטיבציה, בעיה, תרשים התקיפה האווירית, דרישות, קורפוס, שכבות ה-RAG</td><td>1–14</td><td>10 דק'</td></tr>
+  <tr><td>השיטה: ארכיטקטורה, עץ, הקשר, גרף, סוכן, אחזור</td><td>15–30</td><td>12 דק'</td></tr>
+  <tr><td>הערכה ותוצאות</td><td>31–35</td><td>4.5 דק'</td></tr>
+  </table>
+<div class="tip"><span class="lbl">אם הזמן נלחץ:</span> מדלגים על 9 (What each layer adds), 23 (guardrails) ו-24 (קישורי דרגים). כל אחד חוסך כ-40 שניות בלי לפגוע בסיפור.</div>
+
+<h2>פתיחה</h2>
+
+<div class="slide"><div class="head"><span class="num">1</span><h3>Hierarchical Agentic Graph RAG for Military Doctrine</h3><span class="time">30 שנ'</span></div>
+<span class="lbl">מה להגיד:</span> שם, מנחה, נושא במשפט אחד. אין צורך להסביר את הכותרת, השקפים הבאים עושים את זה.
+<div class="say">“My project is a question-answering system over military doctrine that keeps echelons apart and cites every answer down to the page.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">2</span><h3>Why I built this</h3><span class="time">1 דק'</span></div>
+<span class="lbl">המסר:</span> הפרויקט נולד מצורך אמיתי בעבודה. היה עלייך ללמוד איך מחלקות, פלוגות וגדודים פועלים לפי תורת הלחימה. התשובות פזורות על פני מאות עמודים, בספר נפרד לכל דרג.
+<ul><li><b>Fast:</b> תשובה בשניות, במקום שעות של קריאה.</li><li><b>Precise:</b> הקטע המדויק והעמוד שלו, כדי שאפשר לבדוק.</li><li><b>Right echelon:</b> התשובה של היחידה שעליה שאלת, ולא של זו שמעליה או מתחתיה.</li></ul>
+<div class="say">“This started from a need at work: I had to learn how platoons, companies and battalions operate by doctrine, and get the exact, correct answer for each echelon, fast.”</div>
+<div class="tip">לספר את זה בגוף ראשון ובקצרה. סיפור אישי פותח טוב, והשקף הבא מראה בדיוק למה זה קשה.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">3</span><h3>Same name, different drill</h3><span class="time">1.5 דק'</span></div>
+<span class="lbl">המסר:</span> אותו שם תרגולת, "React to air attack", מופיע בכמה דרגים, ובכל דרג התוכן שונה לגמרי.
+<ul><li><b>פלוגה</b> (<span class="en">ATP 3-90.1</span>, פרק 7, עמ' 168): התרגולת של הצוות הלוחם. הטריגר הוא זיהוי מטוסים, מסוקים או כטב"מים. הצעדים: דיווח מגע, פריסה או עצירה עם מרווח של לפחות 100 מטר בין רכבים, והיכונות לירי בפקודת המפקד. אם הצוות בנתיב התקיפה, עוברים להגנה אווירית אקטיבית עם אש מרוכזת.</li><li><b>גדוד</b> (<span class="en">ATP 3-90.5</span>, פרק 2, עמ' 66): אחת מתרגולות מוצב הפיקוד (CP battle drills). מי שמגיב הוא מוצב הפיקוד, והצעדים מוגדרים ב-TACSOP של היחידה.</li></ul>
+<div class="say">“Same drill name, completely different content. A flat RAG returns whichever passage scores higher; a commander needs the one for their echelon.”</div>
+<div class="warn">אם ישאלו "איפה הצעדים של הגדוד?": ספר הגדוד רק מונה את התרגולת ברשימת תרגולות ה-CP, ואומר שהיחידה מגדירה אותן ב-TACSOP. זו בדיוק הנקודה: גם "אין פירוט בספר, זה בנוהל היחידה" היא תשובה נכונה לדרג הזה.</div>
+<div class="tip">זה השקף הכי חשוב בפתיחה. לעצור ולתת לוועדה לקרוא את שני הכרטיסים.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">4</span><h3>How each echelon reacts to an air attack</h3><span class="time">1.5 דק'</span></div>
+<span class="lbl">המסר:</span> אותו אירוע, שלוש תגובות שונות לגמרי. לקרוא את התרשים מלמעלה למטה, נתיב אחרי נתיב.
+<ul>
+<li><b>גדוד</b> (<span class="en">ATP 3-90.5</span>, עמ' 66): התקיפה היא על מוצב הפיקוד. ה-CP מגיב, והצעדים מוגדרים ב-TACSOP של היחידה.</li>
+<li><b>פלוגה</b> (<span class="en">ATP 3-90.1</span>, עמ' 168–169): כשמזהים כלי טיס, עוברים להגנה פסיבית: דיווח מגע, פיזור במרווח 100 מטר והיכונות לירי בפקודה. אם המפקד קובע שהצוות בנתיב התקיפה, עוברים להגנה אקטיבית: אש מרוכזת ("wall of steel"), תנועה בזווית 45° הרחק מנתיב הטיסה, עצירה לפחות 60 שניות אחרי המטוס האחרון, ו-SPOTREP למפקד הכוח.</li>
+<li><b>מחלקה</b> (<span class="en">ATP 3-20.15</span>, עמ' 163–164): קודם הסתרה והסוואה. סטטוס בקרת האש (free / tight / hold) מגיע ממפקד הפלוגה. מקלעים יורים באש מרוכזת לנקודת כיוון בפקודת מפקד המחלקה, והתותח מכוון למרכז המטרה.</li>
+</ul>
+<span class="lbl">שני החיצים בין הנתיבים</span> הם קשרים שכתובים במפורש בספרים:
+<ul><li><b>חץ כתום, למעלה:</b> ה-SPOTREP של הפלוגה עולה למפקד ה-task force, כלומר לדרג הגדוד.</li><li><b>חץ כחול, למטה:</b> מפקד הפלוגה מפעיל את תרגולת react to air attack של כל אחת מהמחלקות.</li></ul>
+<div class="say">“One event, three echelons, three different responses, and the manuals themselves link them: the company reports up to the task force and triggers each platoon's drill.”</div>
+<div class="tip">זה גם גשר טבעי לשלב 3 (קישורי דרגים): בדיוק את הקשרים האלה המערכת מנסה לייצג בגרף.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">5</span><h3>What the system has to do</h3><span class="time">45 שנ'</span></div>
+ארבע דרישות: ציטוט עד העמוד, הפרדת דרגים, הבחנה בין battle drill לנוהל טקטי, עברית ואנגלית. ועוד כלל הנדסי: הוספת ספר היא שינוי קונפיגורציה, לא קוד.
+<div class="tip">לחבר: "הדרישה האחרונה הוכחה בפועל, התחלנו מספר אחד והגענו לשבעה."</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">6</span><h3>The corpus at a glance</h3><span class="time">20 שנ'</span></div>
+7 ספרים, 2 זרועות, 3,118 מקטעים, 3 דרגים: גדוד, פלוגה, מחלקה. רק להקריא את המספרים ולהמשיך.
+<div class="warn">אם ישאלו "ומה עם חטיבה?": בתעופה יש ספר אחד של חטיבות (FM 3-04.111), אבל המערכת לא מתייחסת לחטיבה כדרג מלא. היא לא בסדר הדרגים של החיפוש מלמעלה למטה, והמילה brigade לא משמשת לסינון, כי "brigade combat team" נפוץ בשאלות שריון.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">7</span><h3>Seven manuals, two branches</h3><span class="time">45 שנ'</span></div>
+<ul><li>שריון הוא הלב: ספר אחד לכל דרג, גדוד, פלוגה, מחלקה.</li><li>תעופה נוספה כדי לבדוק אם המערכת מוכללת לזרוע אחרת. בתעופה אין ספר נפרד לכל דרג: FM 3-04.111 הוא ספר החטיבה; FM 3-04.126 (מסוקי תקיפה וסיור) ו-FM 3-04.113 (מסוקי שירות ותובלה) הם ספרי גדוד שמכסים גם את הפלוגות והמחלקות שלהם; FM 3-04 מכסה את כל הדרגים.</li></ul>
+<div class="warn">אם שואלים על סיווג: כל הספרים פומביים (Distribution A, US Army).</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">8</span><h3>Five RAG techniques in one system</h3><span class="time">30 שנ'</span></div>
+<span class="lbl">המסר:</span> תרשים בלבד, בלי הסברים. השאלה נכנסת מלמעלה לסוכן, והוא משתמש בשכבות שמתחתיו. בבסיס: שבעת הספרים.
+<div class="say">“The system layers five RAG techniques on top of the manuals. The agent at the top receives the question and decides how to use the layers below.”</div>
+<div class="tip">לא להסביר כאן כל שכבה. רק להצביע מלמטה למעלה ולהמשיך לשקף הבא.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">9</span><h3>What each layer adds</h3><span class="time">1.5 דק'</span></div>
+חמש קופסאות, משמאל לימין מהיסוד ועד השכבה שעונה:
+<ul>
+<li><b>Hierarchical RAG:</b> המקטעים נחתכים לפי עץ התוכן, וכל מקטע שומר את הכתובת שלו (breadcrumb). זה מה שמאפשר ציטוט מדויק והפרדה בין דרגים.</li>
+<li><b>Contextual RAG:</b> בזמן בניית המאגר Claude כותב לכל מקטע משפט הקשר, שמוטמע יחד עם הטקסט. recall@5 עלה מ-0.56 ל-0.63.</li>
+<li><b>Graph RAG:</b> גרף ב-Neo4j מוסיף מקטעים קשורים אחרי החיפוש הווקטורי: מאותו סעיף, ממושגים משותפים, ומקישורי הדרגים.</li>
+<li><b>Semantic routing:</b> וקטור לכל סעיף (הנתיב + המשפט הראשון), כדי ששאלה בניסוח אחר תגיע לסעיף הנכון. זו השכבה עם הרווח המובהק: +0.048, p=0.016.</li>
+<li><b>Agentic RAG:</b> קיים מהשלב הראשון, והכלים נוספו לאורך הפרויקט (שמונה היום). לכל שאלה הסוכן בוחר כלי ופילטרים: חיפוש בדרג אחד, חיפוש נפרד לכל דרג בשאלת השוואה, חיפוש מלמעלה למטה מהגדוד, שליפת סעיף שלם, או סירוב.</li>
+</ul>
+<div class="say">“In the next slides I'll go through these layers one by one.”</div>
+<div class="warn">אם ישאלו על סדר העבודה בפועל: הסוכן קיים מההתחלה. Contextual RAG נעשה מיד אחרי הבסיס, על הספר הראשון. אחריו Graph RAG, ואחריו Semantic routing. הגדוד והתעופה הם הרחבות של הקורפוס (שקף 7).</div>
+</div>
+
+<h2>השיטה</h2>
+
+<div class="slide"><div class="head"><span class="num">10</span><h3>System architecture</h3><span class="time">1.5 דק'</span></div>
+<span class="lbl">המסר:</span> כל המערכת בתרשים אחד. כל רכיב בקופסה משלו, ועל כל חץ כתוב איזה מודל עושה את השלב: <b style="color:#C26A1B">Claude Opus 4.8</b> בכתום, <b style="color:#1F7A70">text-embedding-3-large</b> בטורקיז, ו-code כשאין מודל.
+<ul>
+<li><b>OFFLINE, פעם אחת לכל ספר:</b> PDF → (code) עץ תוכן, מקטעים ו-breadcrumbs → (Claude) משפט הקשר לכל מקטע → (embedding) Chunk index. במקביל, Claude בונה את תוכן הגרף (תרגולות, ישויות, קשרים, קישורי דרגים) ל-Neo4j, ומהגרף נבנה ה-Semantic routing index (embedding).</li>
+<li><b>STORES:</b> Neo4j, Semantic routing index ו-Chunk index. המאגרים שמחברים בין ה-offline ל-online.</li>
+<li><b>ONLINE, לכל שאלה:</b> שאלה → הסוכן (Claude) → בוחר כלי ופילטרים → החיפוש מטמיע את השאלה (embedding) וקורא מהמאגרים → התוצאות חוזרות לסוכן → הסוכן כותב תשובה עם ציטוט עמוד (Claude).</li>
+</ul>
+<div class="say">“Offline, once per manual, we build three stores; online, per question, the agent searches them. On each arrow you can see which model does that step.”</div>
+<div class="warn">אם ישאלו: בגלל מגבלת קרדיט, ההקשרים, הישויות ואימות הקישורים של הגדוד והתעופה נעשו בסוכני Claude Code עם אותם prompts, וגם ריצת השופט האחרונה. פיילוט שנרשם מראש מדד פער של −0.031 ב-recall@5 (p=0.058).</div>
+<div class="tip">השקפים 11–14 מראים את אותו תרשים בדיוק, נבנה שלב אחרי שלב.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">11</span><h3>How the system grew 1/4 · Stage 1: Hierarchical RAG</h3><span class="time">30 שנ'</span></div>
+ארבעה שקפים עם אותו תרשים בדיוק; בכל אחד נוסף רכיב אחד, מסומן במסגרת כתומה ובתגית NEW. להעביר מהר, כמו אנימציה.
+<ul><li>הבסיס: PDF → מקטעים עם breadcrumb → הטמעת הטקסט → Chunk index. הסוכן קיים כבר כאן, והוא קורא לחיפוש וקטורי.</li></ul>
+<div class="say">“We started with chunks that keep their breadcrumb, plain vector search, and the agent on top from day one.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">12</span><h3>How the system grew 2/4 · Stage 1.5: Contextual RAG</h3><span class="time">30 שנ'</span></div>
+<ul><li><b>חדש:</b> משפט הקשר לכל מקטע (Claude). אותו אינדקס מקטעים נבנה מחדש עם ההקשר. זה לא אינדקס חדש.</li><li><b>תוצאה:</b> recall@5 עלה מ-0.56 ל-0.63.</li></ul>
+<div class="say">“First improvement: a context sentence for every chunk, so the same index now knows what each chunk is about.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">13</span><h3>How the system grew 3/4 · Stage 2: Graph RAG</h3><span class="time">30 שנ'</span></div>
+<ul><li><b>חדש:</b> גרף ב-Neo4j, שמוסיף מקטעים קשורים בכל חיפוש. הסעיפים נבחרים לפי מילים משותפות לשאלה ולכותרת (לקסיקלי).</li><li><b>תוצאה:</b> +0.13 ב-dev, אבל רק +0.01 ב-validation, כי שאלות בניסוח אחר לא חולקות מילים עם הכותרות.</li></ul>
+<div class="say">“The graph helped on dev, but matching sections by title words failed on paraphrased questions.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">14</span><h3>How the system grew 4/4 · Stage 2.5: Semantic routing</h3><span class="time">40 שנ'</span></div>
+<ul><li><b>חדש:</b> אינדקס שני, ה-Semantic routing index: וקטור אחד לכל סעיף (נתיב + משפט ראשון), שנבנה מהגרף. הסעיף נבחר לפי משמעות, והגרף מוסיף מקטעים מתוכו.</li><li><b>תוצאה:</b> +0.048 recall@5 על כל 251 השאלות, p=0.016.</li></ul>
+<div class="say">“So we added a second index, one vector per section, and matched sections by meaning instead of words.”</div>
+<div class="warn">אם ישאלו מה רץ היום: Semantic routing נמדד בהערכה, אבל הגדרת ברירת המחדל במערכת עדיין לקסיקלית. כדאי לומר את זה בעצמך.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">15</span><h3>Hierarchical RAG · How the hierarchy is extracted</h3><span class="time">1 דק'</span></div>
+<span class="lbl">המסר:</span> ההיררכיה נלקחת מתוכן העניינים, אבל לכל PDF צריך דרך אחרת להגיע אליו:<ul><li><b>מחלקה (ATP 3-20.15):</b> יש סימניות PDF בשלוש רמות, וקוראים אותן ישירות.</li><li><b>פלוגה (ATP 3-90.1):</b> הסימניות שטוחות, רק פרקים. לכן מפענחים את עמודי תוכן העניינים המודפס, וממפים את מספרי העמודים המודפסים (c-n) לעמודי ה-PDF דרך סימניות הפרקים. יוצא 8 פרקים, 39 סעיפים, 137 תת-סעיפים.</li><li><b>גדוד (ATP 3-90.5):</b> אין סימניות בכלל. הפרקים מזוהים מתוויות העמוד הרצות ("3-1" ליד "Chapter 3"), והסעיפים מתוכן העניינים המודפס. יוצא 15 חלקים, 39 סעיפים, 163 תת-סעיפים.</li></ul>אחר כך: כריכה, מפתח ומילון מוסרים, והמקטעים נחתכים (כ-500 טוקנים, חפיפה של 50, חיתוך בכותרות שבטקסט). כל מקטע מקבל breadcrumb ותיוג סוג תוכן. הכול קוד, בלי מודל.<div class="say">“Whatever the PDF looks like, every manual ends up as the same three-level tree.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">16</span><h3>Hierarchical RAG · Every chunk knows where it lives</h3><span class="time">1 דק'</span></div>
+<span class="lbl">המסר:</span> אותה תרגולת יושבת במקומות שונים לגמרי בכל ספר. בפלוגה: Augmenting Combat Power › Protection › Coordinate Air and Missile Defense, עמ' 168. במחלקה: Offense › Execute/Assess › Battle Drills, עמ' 47.<div class="say">“Same name, different place, different answer. Every chunk carries its full path, so retrieval and citation can tell them apart.”</div><div class="tip">זה הרעיון הטכני המרכזי. כדאי לחזור אליו בתשובות לשאלות.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">17</span><h3>Hierarchical RAG · Result</h3><span class="time">45 שנ'</span></div>
+<span class="lbl">המדידה הראשונה (שלב 1, יולי, ספר המחלקה, 11 שאלות):</span> הפרק הנכון והעמוד הנכון היו בחמש התוצאות הראשונות ב-11 מתוך 11, precision@5 של 0.60, ושאלה מחוץ לקורפוס סורבה.<ul><li><b>מה ההיררכיה מאפשרת בהמשך:</b> ציטוט עד העמוד (grounding 56/56), והפרדה בין דרגים.</li></ul><div class="warn">לומר בכנות: זה היה baseline. לא הרצנו השוואה מול חלוקה שטוחה, ולכן אין מספר של "היררכי מול שטוח".</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">18</span><h3>Contextual RAG · How it works</h3><span class="time">1 דק'</span></div>
+<span class="lbl">ארבעה צעדים:</span> Claude קורא את הפרק (פעם אחת, כקידומת שמורה ב-cache) → כותב משפט או שניים לכל מקטע → ההקשר והטקסט מוטמעים יחד ל-Chunk index → בתשובה מצוטט רק הטקסט המקורי, אף פעם לא ההקשר.<ul><li>הדוגמה בשקף אמיתית: המקטע מעמ' 168 בספר הפלוגה, וההקשר ש-Claude כתב לו בפועל.</li></ul><div class="say">“A chunk cut from the middle of a chapter doesn't say what it's about; a context sentence fixes that before embedding.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">19</span><h3>Contextual RAG · A real question</h3><span class="time">1 דק'</span></div>
+<span class="lbl">המסר:</span> אותם מקטעים, אותה שאלה, רק ההקשר השתנה. שאלה אמיתית מההשוואה של שלב 1.5, בעברית: "מהי המשימה הבסיסית של מחלקת הטנקים?". העמודים הרלוונטיים הם 11 (פתיחת פרק 1: "close with and destroy the enemy") ו-27–28 (תפקיד המחלקה בפרק 2).
+<ul><li><b>בלי הקשר:</b> 2 מתוך 3 העמודים בחמש הראשונות, והראשון במקום 3. עמודים 31 ו-35, לא רלוונטיים, מעליו.</li>
+<li><b>עם הקשר:</b> 3 מתוך 3, במקומות 1–3.</li>
+<li><b>למה:</b> ההקשר ש-Claude כתב לעמוד 11 אומר במפורש "the tank platoon's fundamental mission", וזה עוזר לשאלה בעברית להתאים למקטע באנגלית.</li></ul>
+<div class="say">“Same chunks, same question; only the context sentence changed, and all three relevant pages moved to the top.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">20</span><h3>Contextual RAG · Result</h3><span class="time">45 שנ'</span></div>
+<span class="lbl">אותם מקטעים, עם הקשר ובלי (ספר המחלקה, 10 שאלות):</span> recall@5 עלה מ-0.56 ל-0.63 (+12%), MRR מ-0.85 ל-0.90, hit@1 מ-0.80 ל-0.90.<div class="warn">מדגם קטן, אינדיקציה ולא הוכחה. לומר את זה בעצמך.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">21</span><h3>Graph RAG · What is in the graph</h3><span class="time">1 דק'</span></div>
+היררכיה בצד שמאל: Document › Chapter › Section › Subsection › Chunk. מה-Chunk יוצאים Entity ו-Drill. ישות נשמרת לכל ספר בנפרד, וה-Concept המשותף הוא הגשר בין הספרים.
+</div>
+
+<div class="slide"><div class="head"><span class="num">22</span><h3>Graph RAG · How it is used in every search</h3><span class="time">45 שנ'</span></div>
+ארבעה שלבים בכל חיפוש: חיפוש וקטורי, Routing (Lexical routing, ובשכבה 4 Semantic routing), Graph RAG מוסיף מקטעים קשורים, ודירוג מחדש. הווקטור הוא העוגן, והגרף רק מוסיף.
+</div>
+
+<div class="slide"><div class="head"><span class="num">23</span><h3>Graph RAG · Guardrails learned from errors</h3><span class="time">45 שנ'</span></div>
+ארבעה כללים שנולדו מניתוח שגיאות ולא תוכננו מראש. הגרף עצמו גרם לבלבול דרגים דרך כותרות משותפות כמו ACTIONS ON CONTACT.<div class="say">“The graph only adds; it never demotes a strong vector hit.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">24</span><h3>Graph RAG · Echelon links</h3><span class="time">45 שנ'</span></div>
+קישורי DECOMPOSES_INTO: משימת גדוד מתפרקת לפלוגה, ומשם למחלקה. 23 קישורים אומתו, עם דיוק של כ-0.91.
+</div>
+
+<div class="slide"><div class="head"><span class="num">25</span><h3>Graph RAG · Result</h3><span class="time">1 דק'</span></div>
+<ul><li><b>תיקן את הכשל שהוביל אליו:</b> השאלה "offensive tasks a tank platoon can conduct" עלתה מ-recall 0 ל-0.67.</li><li><b>עזר ב-dev ולא ב-validation:</b> +0.13 (p=0.0002) לעומת +0.01 (p=0.49).</li><li><b>ישויות ה-LLM לא הוסיפו לאחזור.</b></li><li><b>קישורי הדרגים:</b> אפס השפעה על האחזור (p=0.63). נשארו להסבר.</li></ul><div class="say">“Lexical routing needs the question to share words with a section title. That is why we built semantic routing.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">26</span><h3>Semantic routing · How it works</h3><span class="time">1 דק'</span></div>
+<span class="lbl">ארבעה צעדים:</span> השאלה מוטמעת (text-embedding-3-large) → מושווית ל-780 הווקטורים של ה-Semantic routing index (נתיב הסעיף + המשפט הראשון) → נבחר הסעיף הכי קרוב (אחד בלבד, דמיון של לפחות 0.50, כוונן על dev) → Graph RAG מוסיף את המקטעים שלו, עם אותם guardrails.<ul><li><b>ההבדל מ-Lexical routing:</b> בוחר סעיף לפי משמעות, גם בלי מילים משותפות.</li><li>הפרוטוקול וסט test טרי נרשמו ב-git לפני הקוד.</li></ul>
+</div>
+
+<div class="slide"><div class="head"><span class="num">27</span><h3>Semantic routing · A real validation question</h3><span class="time">1 דק'</span></div>
+שאלה אמיתית מה-validation: "Why are units vulnerable when one unit moves through another unit's positions…". התשובה בספר המחלקה, עמ' 112, בסעיף PASSAGE OF LINES › PLANNING CONSIDERATIONS.<ul><li><b>וקטורים בלבד:</b> הביאו את עמ' 109 של ספר <b>הפלוגה</b> באותו נושא, ולא את עמוד המחלקה. recall 0.</li><li><b>Lexical routing:</b> אין אף מילה משותפת לשאלה ולכותרת. recall 0.</li><li><b>Semantic routing:</b> מצא את הסעיף לפי משמעות, ועמ' 112 נכנס לחמש הראשונות. recall 1.0.</li></ul><div class="tip">הדוגמה מראה גם את בעיית הדרגים: הטעות של הווקטורים הייתה אותו נושא מהדרג הלא נכון.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">28</span><h3>Semantic routing · Result</h3><span class="time">1 דק'</span></div>
+<ul><li><b>2 ספרים:</b> test (הקריטריון שנרשם מראש) +0.088, p=0.14, לא הושג. validation +0.048, p=0.007.</li><li><b>7 ספרים:</b> כל 251 השאלות +0.048, p=0.016. armored (שאלות מספר הגדוד) +0.144, p=0.035. מול Lexical routing +0.048, p=0.001.</li></ul><div class="warn">נמדד בהערכה, אבל ברירת המחדל במערכת עדיין Lexical routing. לומר את זה בעצמך.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">29</span><h3>Agentic RAG · The agent decides the path</h3><span class="time">45 שנ'</span></div>
+<span class="lbl">המסר:</span> הסוכן הוא לולאה, לא צינור קבוע. לכל שאלה הוא בוחר נתיב, מריץ חיפוש, קורא את התוצאות, ושואל את עצמו אם יש לו מספיק. אם לא, הוא מנסה שוב: מנסח מחדש, מחפש בדרג אחר, או בוחר נתיב אחר. כשיש לו מספיק, הוא עונה עם ציטוט עמוד, או מסרב אם התשובה לא בקורפוס.
+<ul><li><b>הנתיבים:</b> חיפוש בדרג אחד עם פילטר, חיפוש בכל דרג מלמעלה למטה, שליפת סעיף שלם, מעקב אחרי קישורי הדרגים בגרף, וסירוב.</li>
+<li><b>לא הסוכן מפעיל את הגרף:</b> הווקטורים, ה-routing והגרף רצים אוטומטית בתוך כל חיפוש. הסוכן מחליט רק איפה לחפש ומתי לעצור.</li></ul>
+<div class="say">“The agent picks a path, reads what comes back, and tries again if it isn't enough. The graph and routing run inside every search; the agent decides where to look and when to stop.”</div>
+<div class="tip">אם ישאלו על הכלים עצמם: יש שמונה, ושמותיהם בהערות הדובר. אין צורך להציג אותם.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">30</span><h3>Agentic RAG · Three rules every answer follows</h3><span class="time">40 שנ'</span></div>
+דרג אחד בכל פעם (ואז "משותף" ו"הבדלים"), סירוב כשהתשובה לא בקורפוס, ציטוט תמיד. שלושת הכללים נבדקים בהמשך על ידי ה-Judge.
+</div>
+
+<div class="slide"><div class="head"><span class="num">31</span><h3>How we measured</h3><span class="time">1 דק'</span></div>
+<ul><li><b>251 שאלות אחזור</b> (40 בעברית). פגיעה נחשבת רק אם הספר והעמוד נכונים.</li><li><b>56 תשובות</b> נשפטו על ידי LLM.</li><li><b>מובהקות:</b> bootstrap מזווג ומבחן תמורות.</li></ul>
+<span class="lbl">שלושה כללי משמעת להזכיר:</span>
+<ul><li>הפרוטוקול נרשם ב-git לפני הקוד.</li><li>הכוונון נעשה על dev בלבד.</li><li>שאלות ה-test נכתבו בפרפרזה, בלי מילות הכותרת.</li></ul>
+<div class="warn">לספר ביוזמתך: בהתחלה המטריקה בדקה רק מספר עמוד, ולכן הייתה מנופחת. תיקנו ומדדנו הכול מחדש. זה מראה יושרה מדעית.</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">32</span><h3>Retrieval: recall@5 by split</h3><span class="time">1.5 דק'</span></div>
+להסביר את המקרא: אפור הוא וקטור בלבד, כחול הוא Graph RAG עם Lexical routing, טורקיז הוא Graph RAG עם Semantic routing.
+<ul><li><b>dev:</b> הסט שעליו כווננו, ולכן אסור להסיק ממנו. הלקסיקלי מנצח רק שם.</li><li><b>armored:</b> (שאלות מספר הגדוד) הסמנטי בולט (0.67 מול 0.52).</li><li><b>aviation:</b> הווקטור לבדו הכי טוב, כי הניתוב כוונן על שריון.</li></ul>
+<div class="say">“Semantic routing is the best configuration overall, and the lexical version only won on the split it was tuned on.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">33</span><h3>Results · LLM-as-a-judge</h3><span class="time">1 דק'</span></div>
+<ul><li>faithfulness 4.16 מתוך 5.</li><li>completeness 5.0.</li><li>grounding נכון ב-56 מתוך 56.</li><li>כל 6 השאלות שמחוץ לקורפוס סורבו כראוי.</li></ul>
+<span class="lbl">למה 4.16 ולא יותר:</span> השופט קשוח בכוונה. עובדה נכונה שלא הופיעה במקטעים שאוחזרו מורידה ציון. בגרסה הראשונה השופט נתן 4.96 לכולם ולא הבדיל בין תצורות, אז החמרנו אותו.
+</div>
+
+<div class="slide"><div class="head"><span class="num">34</span><h3>Results · Honest findings</h3><span class="time">1.5 דק'</span></div>
+<span class="lbl">המסר:</span> שש כותרות בלבד, מה שלא הלך לפי התוכנית. לומר משפט אחד על כל אחת:
+<ul>
+<li><b>The metric was inflated:</b> בהתחלה פגיעה נספרה לפי מספר עמוד בלבד, כך שעמוד 44 בספר הפלוגה נספר כפגיעה בשאלה על המחלקה. תיקנו, ומדדנו הכול מחדש.</li>
+<li><b>A dev gain did not generalize:</b> הגרף עם Lexical routing נתן +0.13 ב-dev ורק +0.01 ב-validation. זה הוביל ל-Semantic routing.</li>
+<li><b>LLM entities did not help retrieval:</b> הגרף המלא לא היה טוב יותר מגרף עם ההיררכיה בלבד. ערך הישויות הוא הגשר בין הספרים.</li>
+<li><b>Echelon links: a null result:</b> 23 קישורים, דלילים מדי לשיפור האחזור (p=0.63). נשארו להסבר.</li>
+<li><b>A new branch hurt the old one:</b> הוספת התעופה הורידה את ה-recall בשאלות שריון ב-0.046 (p&lt;0.001). הפתרון: פילטר זרוע.</li>
+<li><b>API credit ran out:</b> העיבוד של הגדוד והתעופה, וריצת השופט האחרונה, נעשו ב-Claude Code עם אותם prompts. הפער נמדד: −0.031 (p=0.058).</li>
+</ul>
+<div class="say">“These are the things that didn't go as planned; each one was measured and reported, not hidden.”</div>
+</div>
+
+<div class="slide"><div class="head"><span class="num">35</span><h3>Thank you · Questions?</h3><span class="time">—</span></div>
+לסכם בשלושה משפטים: הבעיה (אותה פעולה בכמה דרגים), הפתרון (היררכיה, הקשר, גרף עם Semantic routing וסוכן), וההערכה (כנה ומובהקת, כולל מה שלא עבד). אחר כך להשאיר את השקף פתוח בזמן השאלות.
+</div>
+<h2>שאלות צפויות ותשובות</h2>
+
+<div class="qa"><div class="q">אם הבעיה היא הדרג, למה לא פשוט לחפש רק בספר של אותו דרג?</div>
+<div class="a">כי ברוב המקרים המערכת לא יודעת באיזה דרג לחפש:
+<ul><li><b>השאלה לא מציינת דרג.</b> "מהם שלבי actions on contact?" לא אומרת מחלקה או פלוגה.</li><li><b>שאלות חוצות-דרגים.</b> "מה ההבדל בין פלוגה למחלקה?" או "איך משימת גדוד מתפרקת?" צריכות כמה ספרים בבת אחת, עם שיוך נכון לכל דרג.</li><li><b>ספר לא מכסה רק את הדרג שלו.</b> ספר הפלוגה מדבר גם על מחלקות, ובתעופה ספר אחד מכסה מחטיבה ועד מחלקה.</li><li><b>כשהדרג ידוע, המערכת כן מסננת.</b> זה ה-echelon scoping (שקף 23), והסוכן גם מסנן לפי דרג בעצמו (שקף 29).</li></ul>
+המשפט לסיום: "המחקר הוא לא פילטר או בלי פילטר, אלא איך לענות נכון כשהפילטר לא מספיק."</div></div>
+
+<div class="qa"><div class="q">למה לא מספיק RAG רגיל עם פילטר מטא-דאטה לפי דרג?</div>
+<div class="a">פילטר עובד רק כשהשאלה מציינת דרג במפורש, וגם אז צריך לדעת איזה ספר שייך לאיזה דרג. רוב השאלות לא מציינות, ושאלות חוצות-דרגים צריכות את שני הספרים יחד. ה-breadcrumb והגרף נותנים את המבנה גם בלי פילטר. וכשהשאלה כן מציינת דרג, המערכת משתמשת בזה (echelon scoping).</div></div>
+
+<div class="qa"><div class="q">אם test לא מובהק, איך אפשר לטעון שהשיטה עובדת?</div>
+<div class="a">הכיוון חיובי בכל פיצול שריון, והרווח על כל 251 השאלות מובהק (p=0.016). מול Lexical routing הוא מובהק גם על validation (p=0.007). test קטן מדי (n=30) והרווח-סמך רחב. אני לא טוענת שהקריטריון הראשי הושג, אני מדווחת שהוא לא הושג.</div></div>
+
+<div class="qa"><div class="q">למה ב-validation יש רק +0.008 מול וקטור, כשבעבר היה +0.048?</div>
+<div class="a">אחרי הוספת תעופה יש הרבה יותר עמודים מתחרים, וההערכה רצה בלי פילטר זרוע, כלומר המקרה הגרוע. על אותו קורפוס עם 3 ספרים הרווח היה +0.054 (p=0.016).</div></div>
+
+<div class="qa"><div class="q">אפשר לסמוך על LLM ששופט תשובות של LLM?</div>
+<div class="a">זו מגבלה אמיתית. מה שעשינו כדי לצמצם אותה: השופט רואה את המקטעים שאוחזרו בפועל ולא ידע כללי, הפלט מובנה לפי סכמה, והוא הוחמר כדי לא להיתקע בתקרה. מה שחסר הוא אימות מול מתייגים אנושיים, וזה צעד הבא טבעי.</div></div>
+
+<div class="qa"><div class="q">איך נבנו שאלות ה-golden ומי קבע את התשובות הנכונות?</div>
+<div class="a">שאלה אחת לכל תת-סעיף שלא היה מכוסה. העמודים הנכונים נקבעו לפי טווח העמודים של הסעיף בתוכן העניינים המודפס. שאלות validation ו-test נכתבו בפרפרזה, בלי מילות הכותרת, ולפני שהרצנו עליהן אחזור.</div></div>
+
+<div class="qa"><div class="q">למה שני מאגרים (Chroma ו-Neo4j) ולא אחד?</div>
+<div class="a">בקנה מידה הזה Chroma פשוט ושקוף. ההפרדה מאפשרת להחליף את מנוע הווקטורים בלי לגעת בגרף. החיבור ביניהם הוא <span class="en">chunk_id</span> יציב.</div></div>
+
+<div class="qa"><div class="q">למה הישויות שחולצו לא עזרו?</div>
+<div class="a">הווקטור כבר מוצא את המקטע עצמו, והתאמת ישויות מוסיפה בעיקר רעש. הערך שלהן הוא ה-Concept שמחבר ספרים, ועליו נבנו קישורי הדרגים.</div></div>
+
+<div class="qa"><div class="q">מה ההבדל בין "agentic" לבין pipeline רגיל?</div>
+<div class="a">ב-pipeline הסדר קבוע: חיפוש ואז תשובה. כאן המודל בוחר בכל צעד כלי מתוך שמונה: לחפש, לדפדף בעץ, לשלוף סעיף שלם, לפצל לפי דרג או לסרב. הוא חוזר על זה עד שיש לו מספיק.</div></div>
+
+<div class="qa"><div class="q">איך עובדת העברית?</div>
+<div class="a">מודל ה-embedding של OpenAI רב-לשוני, כך ששאלה בעברית מוצאת מקור באנגלית. מילות הדרג בעברית (פלוגה, מחלקה, גדוד) מזוהות לצורך echelon scoping. 40 משאלות ה-golden בעברית.</div></div>
+
+<div class="qa"><div class="q">מה עם הזיות?</div>
+<div class="a">grounding נכון ב-56 מתוך 56, וכל השאלות שמחוץ לקורפוס סורבו. הנקודה החלשה היא faithfulness: התשובות מוסיפות לפעמים ידע דוקטרינרי נכון שלא היה במקטעים. השופט מעניש על זה בכוונה.</div></div>
+
+<div class="qa"><div class="q">מה עם שימוש אמיתי בצבא? סיווג ומודלים בענן?</div>
+<div class="a">כל הספרים כאן פומביים. בפריסה אמיתית צריך מודלים מקומיים. הארכיטקטורה מאפשרת להחליף את מודל השפה ואת מנוע ה-embedding, כי הם מבודדים בקונפיגורציה.</div></div>
+
+<div class="qa"><div class="q">חלק מהעיבוד נעשה ב-Claude Code. זה לא פוגע בתוקף?</div>
+<div class="a">זה מתועד בקבצי provenance, ומדדנו את הפער בפיילוט שנרשם מראש: −0.031 recall@5 (p=0.058). כלומר הפגיעה קטנה, ואם יש הטיה, היא נגד התוצאות של גדוד ותעופה ולא בעדן.</div></div>
+
+<div class="qa"><div class="q">למה k=5?</div>
+<div class="a">זה בערך מה שהסוכן קורא בפועל בכל חיפוש, והוא ערך מקובל. אותו k שימש בכל התצורות, כך שההשוואה הוגנת.</div></div>
+
+<h2>מילון מונחים קצר</h2>
+<table>
+  <tr><th>מונח</th><th>הסבר במשפט</th></tr>
+  <tr><td class="en">recall@5</td><td>איזה חלק מהעמודים הנכונים הופיע בחמש התוצאות הראשונות.</td></tr>
+  <tr><td class="en">hit@1 / MRR</td><td>האם התוצאה הראשונה נכונה / כמה גבוה מופיעה התוצאה הנכונה הראשונה.</td></tr>
+  <tr><td class="en">dev / validation / test</td><td>סט לכוונון / סט בדיקה שנכתב אחרי הכוונון / סט טרי שנכתב לפני הקוד ונבדק פעם אחת.</td></tr>
+  <tr><td class="en">95% CI</td><td>טווח שבו הרווח האמיתי נמצא בסבירות גבוהה. אם הוא כולל 0, הרווח לא מובהק.</td></tr>
+  <tr><td class="en">paired bootstrap</td><td>דגימה חוזרת של אותן שאלות כדי להעריך את פיזור ההפרש בין שתי תצורות.</td></tr>
+  <tr><td class="en">pre-registration</td><td>כתיבת ההשערה והקריטריון לפני הרצת הניסוי, כדי שלא יהיה אפשר לכוונן בדיעבד.</td></tr>
+  <tr><td class="en">breadcrumb</td><td>הנתיב המלא של מקטע: ספר › פרק › סעיף › תת-סעיף › עמוד.</td></tr>
+  <tr><td class="en">Contextual RAG</td><td>משפט הקשר שנכתב לכל מקטע ומוטמע יחד איתו.</td></tr>
+  <tr><td class="en">semantic routing</td><td>התאמת השאלה לסעיף לפי משמעות, בעזרת ה-Semantic routing index (וקטור לכל סעיף). ההפך: Lexical routing, לפי מילים זהות בכותרת.</td></tr>
+  <tr><td class="en">echelon scoping</td><td>שאלה שמזכירה דרג אחד מקבלת רק את הספר של אותו דרג.</td></tr>
+</table>
+
+<h2>טיפים להצגה</h2>
+<ul>
+  <li>לתרגל פעם אחת עם שעון. בלי דילוגים ההרצאה כ-28 דקות, כמעט כל הזמן שיש. התוכנית: לדלג על שלושת השקפים ברשימת הדילוג, ולעבור מהר על רצף "How the system grew" (כ-20 שניות לשקף). כך יוצא כ-26 דקות, ונשארות כ-4 לשאלות.</li>
+  <li>בכל שקף לומר קודם את המסר, ורק אחר כך את הפרטים.</li>
+  <li>שקפים 2 (מוטיבציה), 3–4 (הבעיה והתרשים), 16 (breadcrumbs), 27 (הדוגמה של Semantic routing) ו-28 (התוצאה של Semantic routing) הם עמודי התווך. עליהם לא לוותר ולא למהר.</li>
+  <li>על שאלה שאין לך תשובה עליה: "זו שאלה טובה. זה לא נמדד, וזה כיוון מתאים להמשך." עדיף על ניחוש.</li>
+  <li>הערות הדובר בקובץ ה-PowerPoint כוללות את כל המספרים. אפשר להציג ב-Presenter View ולראות אותן על המסך שלך.</li>
+</ul>
+
+</div>
+</body>
+</html>

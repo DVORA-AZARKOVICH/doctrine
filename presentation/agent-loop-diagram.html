@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Loop Diagram</title>
+<style>
+  :root { --text:#1F2A37; --muted:#5B6B7F; --teal:#2A9D8F; --tint:#DDF1EE; --card:#F3F6F9; --line:#CBD5E1; --orange:#F2A65A; --otint:#FCE9D6; --blue:#5B9BD5; --btint:#E3EEF9; --lav:#9B8EC7; --ltint:#ECE8F6; --coral:#E07A5F; --ctint:#FBE3DA; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--text); font-family:"Segoe UI", Arial, sans-serif; font-size:15px; line-height:1.45; }
+  .page { width: 1400px; padding: 28px 32px 32px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .row { display:flex; gap: 24px; align-items: stretch; }
+  .panel { background: var(--card); border-radius: 14px; padding: 16px 18px; }
+  .panel h2 { margin: 0 0 12px; font-size: 17px; color: var(--teal); }
+  .col { display:flex; flex-direction:column; align-items:center; }
+  .node { background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; text-align:center; width: 100%; }
+  .node b { display:block; }
+  .node small { color: var(--muted); font-size: 13px; }
+  .q { border-color: var(--orange); }
+  .agent { background: var(--orange); border-color: var(--orange); color:#fff; }
+  .agent small { color:#fff; opacity:.9; }
+  .decide { background: var(--otint); border-color: var(--orange); }
+  .tool { background: var(--btint); border-color: var(--blue); }
+  .ans { background: var(--tint); border-color: var(--teal); }
+  .arrow { color: var(--muted); font-size: 20px; line-height: 1; margin: 3px 0; }
+  .loopwrap { position: relative; width: 100%; display:flex; flex-direction:column; align-items:center; }
+  .loopnote { position:absolute; left: -8px; top: 34px; bottom: 34px; width: 30px; border: 2px dashed var(--orange); border-right: none; border-radius: 12px 0 0 12px; }
+  .looplabel { position:absolute; left: 4px; writing-mode: vertical-rl; transform: translate(-100%, -50%) rotate(180deg) !important; top: 50%; transform: translate(-100%, -50%); color: #B7791F; font-weight: 600; font-size: 13px; white-space: nowrap; direction: rtl; }
+  .side { font-size: 13px; color: var(--muted); background:#fff; border:1px dashed var(--line); border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; width: 100%; }
+  .step { display:flex; gap:10px; align-items:flex-start; background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; width:100%; }
+  .num { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; }
+  .step.auto { border-color: var(--lav); background: var(--ltint); }
+  .step.auto .num { background: var(--lav); }
+  .tag { display:inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-inline-start: 6px; vertical-align: 1px; }
+  .t-agent { background: var(--otint); color:#B7791F; }
+  .t-code { background: var(--ltint); color:#6B5CA5; }
+  .t-user { background: var(--btint); color:#2F6FA8; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background:#fff; border-radius: 10px; overflow:hidden; }
+  th, td { border-bottom: 1px solid #E2E8F0; padding: 7px 10px; text-align: right; vertical-align: top; }
+  th { background: #EAF0F5; font-weight: 700; }
+  td.en, .en { direction: ltr; unicode-bidi: embed; font-family: Consolas, monospace; font-size: 13px; }
+  .who { display:flex; gap: 12px; }
+  .who .w { flex:1; background:#fff; border-radius:10px; padding:10px 12px; border:1.5px solid var(--line); }
+  .who .w b { display:block; margin-bottom: 4px; }
+  .yes { border-color: var(--teal); }
+  .no { border-color: var(--coral); background: var(--ctint); }
+  .legend { display:flex; gap:16px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>איך הסוכן עונה: הלולאה, הפילטרים ומה קורה בתוך החיפוש</h1>
+  <p class="sub">מי מחליט מה: <span class="tag t-agent">הסוכן מחליט</span> <span class="tag t-code">הקוד, אוטומטית</span> <span class="tag t-user">המשתמש, אופציונלי</span></p>
+
+  <div class="row">
+    <!-- A: agent loop -->
+    <div class="panel" style="flex: 0 0 470px;">
+      <h2>א. לולאת הסוכן</h2>
+      <div class="col">
+        <div class="side">אופציונלי: המשתמש בוחר טווח (<span class="en">/scope company</span> או כפתור ב-web) <span class="tag t-user">משתמש</span><br>→ לשאלה נוספת השורה <span class="en">[Search scope: from company down]</span></div>
+        <div class="node q"><b>שאלה</b><small>בעברית או באנגלית</small></div>
+        <div class="arrow">↓</div>
+        <div class="node agent"><b>Claude Opus 4.8: הסוכן</b><small>קורא את השאלה + הוראות ה-system prompt</small></div>
+        <div class="arrow">↓</div>
+        <div class="loopwrap">
+          <div class="loopnote"><span style="position:absolute; top:-11px; right:-9px; color:#F2A65A; font-size:16px;">▶</span><div class="looplabel">חוזר שוב</div></div>
+          <div class="node decide"><b>מחליט: איזה כלי, ואילו פילטרים</b><small>בכל סבב מחדש <span class="tag t-agent">סוכן</span></small></div>
+          <div class="arrow">↓</div>
+          <div class="node tool"><b>קורא לכלי</b><small>למשל <span class="en">search_doctrine(query, echelon="platoon")</span> ← ראו ב׳</small></div>
+          <div class="arrow">↓</div>
+          <div class="node"><b>מקבל תוצאות</b><small>מקטעים + breadcrumb + עמוד</small></div>
+          <div class="arrow">↓</div>
+          <div class="node decide"><b>יש מספיק מידע?</b><small>לא ← מנסח מחדש / כלי אחר / דרג אחר</small></div>
+        </div>
+        <div class="arrow">↓ כן</div>
+        <div class="node ans"><b>תשובה עם ציטוט עמוד</b><small>או: "לא נמצא בקורפוס"</small></div>
+      </div>
+    </div>
+
+    <!-- B: inside search_doctrine -->
+    <div class="panel" style="flex: 1;">
+      <h2>ב. מה קורה בתוך <span class="en">search_doctrine</span>, בסדר קבוע</h2>
+      <div class="col" style="gap:8px;">
+        <div class="step"><div class="num">1</div><div><b>פילטרים מהסוכן?</b> <span class="tag t-agent">סוכן</span><br><small>אם כן: החיפוש כולו מוגבל לספרים המתאימים, כולל הגרף.</small></div></div>
+        <div class="step"><div class="num">2</div><div><b>חיפוש וקטורי ב-ChromaDB</b> <span class="tag t-code">קוד</span><br><small>הווקטור של השאלה מול 3,118 וקטורי המקטעים (Contextual RAG כבר בפנים).</small></div></div>
+        <div class="step auto"><div class="num">3</div><div><b>אין פילטר דרג? בדיקת מילות דרג בשאלה</b> <span class="tag t-code">קוד</span><br><small>"פלוגה" / "company" וכו׳. דרג אחד בלבד ← הגרף רשאי להוסיף רק מהספר שלו. משפיע רק על הגרף, לא על החיפוש הווקטורי.</small></div></div>
+        <div class="step auto"><div class="num">4</div><div><b>ניתוב לפי כותרות + הרחבה בגרף (Neo4j)</b> <span class="tag t-code">קוד</span><br><small>מקטעים מאותו סעיף, מכותרות מתאימות ומישויות. כרגע ניתוב <b>לקסיקלי</b>; הסמנטי נמדד אבל לא מופעל כברירת מחדל.</small></div></div>
+        <div class="step"><div class="num">5</div><div><b>דירוג מחדש עם guardrails</b> <span class="tag t-code">קוד</span><br><small>לא מורידים פגיעה וקטורית חזקה, עד 6 תוספות, בלי עמודים כפולים ← התוצאות חוזרות לסוכן (א).</small></div></div>
+        <div class="side" style="margin-top:2px;">אם Neo4j לא זמין: שלבים 3–4 מדולגים, ונשאר חיפוש וקטורי בלבד.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top: 22px;">
+    <!-- C: filters -->
+    <div class="panel" style="flex: 1.35;">
+      <h2>ג. הפילטרים שהסוכן יכול לבחור ב-<span class="en">search_doctrine</span></h2>
+      <table>
+        <tr><th>פילטר</th><th>ערכים</th><th>מתי הסוכן בוחר בו (דוגמה)</th></tr>
+        <tr><td class="en">echelon</td><td class="en">battalion · company · platoon · brigade</td><td>"איך <b>מחלקה</b> מגיבה לתקיפה אווירית?" ← <span class="en">platoon</span></td></tr>
+        <tr><td class="en">branch</td><td class="en">armor · aviation</td><td>שאלה על מסוקים ← <span class="en">aviation</span>; על טנקים ← <span class="en">armor</span></td></tr>
+        <tr><td class="en">source</td><td>ספר מסוים</td><td>"מה כתוב ב-<span class="en">ATP 3-90.1</span> על..." ← <span class="en">atp3_90x1.pdf</span></td></tr>
+        <tr><td class="en">content_type</td><td class="en">battle_drill · tactical_procedure · general</td><td>"אילו <b>תרגולות</b>..." ← <span class="en">battle_drill</span></td></tr>
+        <tr><td class="en">chapter</td><td>שם פרק</td><td>"בפרק ההגנה..." ← <span class="en">Chapter 4</span></td></tr>
+      </table>
+      <div class="legend">ובשאלת השוואה ("פלוגה לעומת מחלקה"): שתי קריאות נפרדות, אחת לכל דרג. בטווח "מגדוד ומטה": <span class="en">search_echelon_hierarchy</span>.</div>
+    </div>
+
+    <!-- D: where the agent ran -->
+    <div class="panel" style="flex: 1;">
+      <h2>ד. איפה הסוכן רץ ואיפה לא</h2>
+      <div class="who" style="flex-direction:column;">
+        <div class="w yes"><b>המערכת בפועל (CLI / web client)</b>הסוכן המלא: לולאה, כלים ופילטרים (א + ב).</div>
+        <div class="w yes"><b>שופט ה-LLM (56 שאלות)</b>הסוכן המלא עם אותם כלים ופילטרים, ואז Claude שופט את התשובה.</div>
+        <div class="w no"><b>מדידת ה-golden (251 שאלות)</b>בלי סוכן ובלי פילטרים: השאלה נשלחת ישר ל-<span class="en">search_doctrine</span> (רק ב׳). מודד את מנוע החיפוש עצמו, במקרה הגרוע.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
